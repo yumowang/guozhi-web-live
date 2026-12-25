@@ -1,0 +1,23 @@
+{
+  "name": "果知 · 区域品牌选果指南",
+  "short_name": "果知",
+  "description": "区域公用品牌特色农产品选购指导与文化传播平台：品牌品质卡、偏好测试、按人群选果，数据均标注来源。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#d9581e",
+  "lang": "zh-CN",
+  "categories": ["food", "shopping", "lifestyle"],
+  "shortcuts": [
+    { "name": "测一测口味", "short_name": "测一测", "url": "./#/quiz", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "品牌品质卡", "short_name": "品牌卡", "url": "./#/brands", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "存储与挑选", "short_name": "存储", "url": "./#/keep", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
