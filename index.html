@@ -793,7 +793,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.opt:focus-vi
 <body data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.2</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.3</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn">🔍</button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE">🌙</button>
@@ -846,7 +846,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.2',
+  version:'v3.3',
   verifiedAt:'2026-12-25',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -863,6 +863,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-26',ver:'v3.3',scope:'交互与展示层 + 巡检发布层',target:'价格自查判定、品牌详情价格卡、对比页价格行、来源页价格口径卡、60 秒演示路线、官方巡检文件',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源均 0 改动；价格自查由 v3.2 的「元/kg折算中值判定」改为总价优先：净重 2.5–5kg 时直接对照参考总价区间（低于下限→低价预警；区间内→正常；高于上限→看礼盒/精品溢价），元/kg 仅辅助，不再用中值把正常高价判成偏低端；净重低于 2.5kg 或高于 5kg 时提示超出参考净重范围、不直接对比整箱总价，只给元/kg粗参考并提示同规格核对；对比页价格行新增「价格自查」入口，演示路线第 4 步加自查入口、第 5 步加口径入口；来源页新增「价格口径与复核说明」卡；官方来源巡检脚本/清单/快照/GitHub Actions 工作流推入发布仓；sw.js 缓存升 guozhi-v24。',basis:'沿用既有 34 品牌 priceNote（市场常见区间，非官方数据；31 整箱、3 礼盒，参考净重均为 2.5–5kg）；判定规则为编辑整理的透明度边界，未新增市场采样；核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）第 7、13 条，中国政府网国务院公报 https://www.gov.cn/gongbao/content/2022/content_5699926.htm 。'},
   {date:'2026-12-26',ver:'v3.2',scope:'交互与展示层',target:'品牌详情价格参考区、存储挑选页买前价格提示',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源均 0 改动；新增「价格区间与低价自查」卡：从既有 priceNote 解析整箱/礼盒参考区间（元 / 2.5-5kg），按最宽口径粗算元/kg 区间；输入总价与净重后在浏览器本地判四档：低于折算下限（低价预警）、贴近下限（偏低端提示）、区间内、高于上限；附 6 条低价核对清单；存储挑选页新增「买前看价格」卡；不改写/不新增官方价格数据，不做实时比价、不称假货；sw.js 缓存升 guozhi-v23。',basis:'沿用既有 34 品牌 priceNote（市场常见区间，非官方数据）；核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）第 7、13 条，中国政府网国务院公报 https://www.gov.cn/gongbao/content/2022/content_5699926.htm 。'},
   {date:'2026-12-26',ver:'v3.1',scope:'品种科普层',target:'四品类品种科普 34→46（苹果、梨、柑橘、桃各 +3）',change:'新增苹果 瑞阳 / 瑞香红 / 维纳斯黄金（威海金）；梨 翠冠 / 红香酥 / 山农酥；柑橘 春见（耙耙柑）/ 爱媛38号（果冻橙）/ 不知火（丑橘、丑柑）；桃 中油桃4号（中油4号）/ 金霞油蟠 / 映霜红。已有品种条目、品牌原始数值、文化条目、方法学来源均未改；搜索新增别名（耙耙柑→春见、丑橘/丑柑→不知火、果冻橙→爱媛38号、威海金→维纳斯黄金、中油4号→中油桃4号）；sw.js 缓存升 guozhi-v22。',basis:'每个新品种均标注 A/B 来源：地方标准 DB3710/T 129-2020、DB3707/T 066-2022；团体标准 T/MSAH 002-2020；品种登记 GPD桃(2018)320049；中国农业科学院官网、西北农林科技大学新闻网、山东农业大学、日本农研机构 NARO 与《果树学报》《园艺学报》《落叶果树》等；详见《新增品种资料核实表-v3.1.md》。'},
   {date:'2026-12-26',ver:'v3.0',scope:'视觉与信息设计层',target:'全局主题、顶栏、首页 Hero、四品类总览、探索更多、品牌预览卡',change:'界面视觉与首页排版升级（不改品牌数值 / 文化条目 / 来源 / 功能逻辑）：新增首页 Hero 数据规模与来源信任标签、两列入口网格与两列产地卡预览；sw.js 缓存升 guozhi-v21。',basis:'不涉及数据与口径变更；沿用 v2.6 品牌数据（verifiedAt 2026-12-25）、v2.8 文化层（cultureVerifiedAt 2026-12-26）与 v2.9 工具核对（toolsVerifiedAt 2026-12-26）。'},
@@ -2199,7 +2200,7 @@ function dataIdCardHTML(b){
     +'<div class="prov-year">数据版本：'+escHTML(b.pro.dataYear||'—')+' · 本页最近核对 '+DATA_META.verifiedAt+' · 下次复核 '+DATA_META.nextReview+'（核对日期 ≠ 具体批次实测）</div></div></details>'
     +'<p class="prov-boundary"><b>边界：</b>0-5 分风格值、调音台与雷达图都是编辑参考值，不是感官实验室实测；价格带与区间为市场常见参考，不是实时报价；标准现行性与来源原文以「数据来源」页及每周官方巡检为准。</p></div>';
 }
-/* ===== v3.2：价格区间解析与低价自查（不改 priceNote 原始值，只在浏览器本地粗算） ===== */
+/* ===== v3.2/v3.3：价格区间解析与自查（不改 priceNote 原始值，只在浏览器本地粗算；v3.3 改为总价优先） ===== */
 const PRICE_REGULATION_URL='https://www.gov.cn/gongbao/content/2022/content_5699926.htm';
 function fmtPriceNum(n){return String(Math.round(n*10)/10);}
 function parsePriceRef(b){
@@ -2210,20 +2211,28 @@ function parsePriceRef(b){
   if(!(low>0&&high>low&&wMin>0&&wMax>=wMin))return null;
   const kind=/礼盒/.test(note)?'礼盒':'整箱';
   const perKgLow=low/wMax,perKgHigh=high/wMin;
-  return {low:low,high:high,wMin:wMin,wMax:wMax,kind:kind,perKgLow:perKgLow,perKgHigh:perKgHigh,midKg:(perKgLow+perKgHigh)/2};
+  return {low:low,high:high,wMin:wMin,wMax:wMax,kind:kind,perKgLow:perKgLow,perKgHigh:perKgHigh};
+}
+function goPriceMethod(){
+  setView('sources');
+  setTimeout(function(){
+    const el=document.getElementById('priceMethod');
+    if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){el.scrollIntoView();}}
+  },90);
 }
 function priceGuardCardHTML(b){
   const r=parsePriceRef(b);
   if(!r)return '';
   const lowTxt=fmtPriceNum(r.perKgLow),highTxt=fmtPriceNum(r.perKgHigh);
+  const lowTotal=fmtPriceNum(r.low),highTotal=fmtPriceNum(r.high),wMinTxt=fmtPriceNum(r.wMin),wMaxTxt=fmtPriceNum(r.wMax);
   return '<div class="card price-guard" id="priceGuardCard" data-brand="'+escAttr(b.id)+'"><h2>💰 价格区间与低价自查 <small>市场常见区间 · 非官方定价</small></h2>'
    +'<div class="pg-top">'
-   +'<div class="pg-box"><span class="k">卡片原口径</span><div class="v">'+escHTML(r.low+'–'+r.high+' 元/'+r.kind)+'</div><span class="s">'+escHTML(r.kind+'净重参考 '+fmtPriceNum(r.wMin)+'–'+fmtPriceNum(r.wMax)+'kg；市场常见区间，非官方统计、非实时报价')+'</span></div>'
-   +'<div class="pg-box"><span class="k">折成每公斤粗区间</span><div class="v">约 '+lowTxt+'–'+highTxt+' 元/kg</div><span class="s">按“总价下限÷最大重量、总价上限÷最小重量”取最宽范围粗算，不是精确行情</span></div>'
+   +'<div class="pg-box"><span class="k">卡片原口径（优先）</span><div class="v">'+escHTML(r.low+'–'+r.high+' 元/'+r.kind)+'</div><span class="s">'+escHTML(r.kind+'净重参考 '+wMinTxt+'–'+wMaxTxt+'kg；市场常见区间，非官方统计、非实时报价')+'</span></div>'
+   +'<div class="pg-box"><span class="k">折成每公斤粗区间（辅助）</span><div class="v">约 '+lowTxt+'–'+highTxt+' 元/kg</div><span class="s">按“总价下限÷最大净重、总价上限÷最小净重”取最宽范围；净重在 '+wMinTxt+'–'+wMaxTxt+'kg 内优先对照总价，不拿它硬判偏低端</span></div>'
    +'</div>'
-   +'<p class="pg-lead">低于区间下限<b>不一定是假货</b>，但明显偏离常见市场区间，先别急着下单；用下面的自查把“你看到的总价 ÷ 净重”折成元/kg 粗对照。</p>'
-   +'<div class="pg-form"><label class="pg-field">你看到的总价（元）<input id="pgPrice" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 39.9"></label><label class="pg-field">标示净重（kg）<input id="pgWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 5"></label><button class="btn primary" type="button" onclick="runPriceCheck(\''+escAttr(b.id)+'\')">算一算是否偏低</button></div>'
-   +'<div id="pgResult" class="pg-result" role="status" aria-live="polite">输入总价和净重后点「算一算」；只填价格不填净重无法判断。计算只在本机浏览器进行，不上传、不保存。</div>'
+   +'<p class="pg-lead">先看总价：净重在 <b>'+wMinTxt+'–'+wMaxTxt+'kg</b> 内，直接用你看到的总价对照参考总价区间（'+lowTotal+'–'+highTotal+' 元/'+r.kind+'）；净重超出这个范围时，不直接和整箱总价比，只做元/kg 粗参考。低于总价下限<b>不一定是假货</b>，先别急着下单，按下面清单核对。</p>'
+   +'<div class="pg-form"><label class="pg-field">你看到的总价（元）<input id="pgPrice" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 59.9"></label><label class="pg-field">标示净重（kg）<input id="pgWeight" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 5"></label><button class="btn primary" type="button" onclick="runPriceCheck(\''+escAttr(b.id)+'\')">对照参考区间</button></div>'
+   +'<div id="pgResult" class="pg-result" role="status" aria-live="polite">输入总价和净重后点「对照参考区间」；净重 '+wMinTxt+'–'+wMaxTxt+'kg 时优先比总价，超出范围只做元/kg粗参考。只填价格不填净重无法判断。计算只在本机浏览器进行，不上传、不保存。</div>'
    +'<details class="pg-tips"><summary>价格明显偏低时，先核对这 6 件事</summary><ul>'
    +'<li><b>净重还是毛重：</b>纸箱、冰袋、泡沫箱是否算进重量；先问清“净重多少 kg”。</li>'
    +'<li><b>规格与等级：</b>果径/单果重、几级果、是否混装小果次果；按《明码标价和禁止价格欺诈规定》第 7 条，规格、产地、等级不同应分别标示。</li>'
@@ -2232,7 +2241,7 @@ function priceGuardCardHTML(b){
    +'<li><b>运费与附加条件：</b>是否不包邮、预售、拼团、先涨后降、低价引流后加价；按第 13 条网络销售也应明码标价。</li>'
    +'<li><b>凭证与售后：</b>保留商品页、订单、聊天记录和开箱视频；货不对板按平台规则申请售后。</li>'
    +'</ul></details>'
-   +'<p class="pg-src">参考口径来自本页原有 <code>priceNote</code>（市场常见区间，非官方数据）；核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条。价格随季节、地区、渠道、等级波动，本工具不做实时比价。</p></div>';
+   +'<p class="pg-src">参考口径来自本页原有 <code>priceNote</code>（市场常见区间，非官方数据，非实时行情）；核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条。价格随季节、地区、渠道、等级波动，本工具不做实时比价。<button type="button" class="prov-link" onclick="goPriceMethod()">查看价格口径与复核说明 ↗</button></p></div>';
 }
 function runPriceCheck(id){
   const b=F().brands.find(function(x){return x.id===id;});
@@ -2244,32 +2253,54 @@ function runPriceCheck(id){
   const weight=Number(String((wEl&&wEl.value)||'').replace(',','.'));
   if(!r||!(price>0)||!(weight>0)||!isFinite(price)||!isFinite(weight)){
     out.className='pg-result warn';
-    out.innerHTML='<span class="pg-tag">请补充：</span>总价和净重都要填大于 0 的数字（例如总价 59、净重 5），只填价格不填净重无法判断。';
+    out.innerHTML='<span class="pg-tag">请补充：</span>总价和净重都要填大于 0 的数字（例如总价 59.9、净重 5），只填价格不填净重无法判断。';
     return;
   }
-  const unit=price/weight,unitTxt=fmtPriceNum(unit),rangeTxt=fmtPriceNum(r.perKgLow)+'–'+fmtPriceNum(r.perKgHigh)+' 元/kg';
+  const unit=price/weight,unitTxt=fmtPriceNum(unit);
+  const totalRangeTxt=fmtPriceNum(r.low)+'–'+fmtPriceNum(r.high)+' 元/'+r.kind;
+  const kgRangeTxt=fmtPriceNum(r.perKgLow)+'–'+fmtPriceNum(r.perKgHigh)+' 元/kg';
+  const inW=weight>=r.wMin&&weight<=r.wMax;
   let cls='ok',tag='',body='';
-  if(unit<r.perKgLow){
-    cls='low';tag='⚠️ 低于参考区间折算下限';
-    body='你填的折合约 <b>'+unitTxt+' 元/kg</b>，低于最宽松口径的参考下限（约 '+rangeTxt+'）。<b>不一定是假货</b>，但价格明显偏离常见市场区间，先别急着下单，按下面清单核对：<ul><li>净重是否缩水（含箱重/冰袋当净重）</li><li>果径、等级是否降级，或混装小果、次果</li><li>是否临期、冷库尾货、过季果</li><li>是否用普通果冒充地理标志产区/品种</li><li>是否不包邮、预售、拼团或先涨后降</li><li>店铺是否明确写规格、产地、等级和售后</li></ul><span style="display:block;margin-top:6px;font-size:12px;color:var(--ink3)">核对完仍说不清来源与规格，就别因为便宜下单；保留商品页和聊天记录。</span>';
-  } else if(unit<r.midKg){
-    cls='warn';tag='🟠 贴近下限（偏低端，仍在区间内）';
-    body='你填的折合约 <b>'+unitTxt+' 元/kg</b>，落在参考区间 '+rangeTxt+' 的偏低一端。可能是促销、小果、冷库货或渠道让利；仍建议核对净重、果径等级、新鲜度与是否包邮，别只看总价。';
-  } else if(unit<=r.perKgHigh){
-    cls='ok';tag='✅ 落在参考区间内';
-    body='你填的折合约 <b>'+unitTxt+' 元/kg</b>，落在参考区间 '+rangeTxt+' 内。价格正常不代表一定好吃，仍以净重、果径等级、产地和新鲜度为准。';
+  if(!inW){
+    cls='warn';tag='🟠 净重超出参考范围（只作元/kg粗参考）';
+    let rel='';
+    if(unit<r.perKgLow)rel='低于最宽口径的元/kg折算下限（约 '+kgRangeTxt+'）';
+    else if(unit<=r.perKgHigh)rel='落在最宽松口径的元/kg粗区间（约 '+kgRangeTxt+'）内';
+    else rel='高于最宽口径的元/kg折算上限（约 '+kgRangeTxt+'）';
+    body='卡片参考是 <b>'+totalRangeTxt+'</b>，对应净重 <b>'+fmtPriceNum(r.wMin)+'–'+fmtPriceNum(r.wMax)+'kg</b>；你填的净重 <b>'+fmtPriceNum(weight)+' kg</b> 不在这个范围，<b>不能直接和整箱/礼盒总价比</b>。仅按元/kg粗算，你折合约 <b>'+unitTxt+' 元/kg</b>，'+rel+'。建议先问清是净重还是含箱毛重，再按同规格、同净重核对。';
+  } else if(price<r.low){
+    cls='low';tag='⚠️ 低于参考总价下限';
+    body='你填的 <b>'+fmtPriceNum(price)+' 元 / '+fmtPriceNum(weight)+'kg</b>，低于参考总价下限 <b>'+fmtPriceNum(r.low)+' 元/'+r.kind+'</b>（原口径 '+totalRangeTxt+'，折合约 '+unitTxt+' 元/kg）。<b>不一定是假货</b>，但价格明显偏离常见市场区间，先别急着下单，按下面清单核对：<ul><li>净重是否缩水（含箱重/冰袋当净重）</li><li>果径、等级是否降级，或混装小果、次果</li><li>是否临期、冷库尾货、过季果</li><li>是否用普通果冒充地理标志产区/品种</li><li>是否不包邮、预售、拼团或先涨后降</li><li>店铺是否明确写规格、产地、等级和售后</li></ul><span style="display:block;margin-top:6px;font-size:12px;color:var(--ink3)">核对完仍说不清来源与规格，就别因为便宜下单；保留商品页和聊天记录。</span>';
+  } else if(price<=r.high){
+    cls='ok';tag='✅ 落在参考总价区间内';
+    body='你填的 <b>'+fmtPriceNum(price)+' 元 / '+fmtPriceNum(weight)+'kg</b>，落在参考总价区间 <b>'+totalRangeTxt+'</b> 内（净重在 '+fmtPriceNum(r.wMin)+'–'+fmtPriceNum(r.wMax)+'kg 参考范围内）。折合约 <b>'+unitTxt+' 元/kg</b>，仅作跨规格辅助比较。价格在区间内不代表一定好吃，仍以净重、果径等级、产地和新鲜度为准。';
   } else {
-    cls='high';tag='🔵 高于参考区间上限';
-    body='你填的折合约 <b>'+unitTxt+' 元/kg</b>，高于参考区间 '+rangeTxt+'。先确认是否礼盒、精品大果、空运/顺丰、有机/绿色认证等溢价，再决定值不值；高价不等于一定更好。';
+    cls='high';tag='🔵 高于参考总价上限';
+    body='你填的 <b>'+fmtPriceNum(price)+' 元 / '+fmtPriceNum(weight)+'kg</b>，高于参考总价上限 <b>'+fmtPriceNum(r.high)+' 元/'+r.kind+'</b>（原口径 '+totalRangeTxt+'，折合约 '+unitTxt+' 元/kg）。先确认是否礼盒、精品大果、空运/顺丰、有机/绿色认证等溢价，再决定值不值；高价不等于一定更好。';
   }
   out.className='pg-result '+cls;
-  out.innerHTML='<span class="pg-tag">'+tag+'</span>'+body+'<div style="margin-top:6px;font-size:11.5px;color:var(--ink3)">按你输入的总价 '+fmtPriceNum(price)+' 元 ÷ 净重 '+fmtPriceNum(weight)+' kg；参考区间来自本页 priceNote 粗算，不是实时行情。</div>';
+  out.innerHTML='<span class="pg-tag">'+tag+'</span>'+body+'<div style="margin-top:6px;font-size:11.5px;color:var(--ink3)">按你输入的总价 '+fmtPriceNum(price)+' 元 ÷ 净重 '+fmtPriceNum(weight)+' kg 折合；净重在 '+fmtPriceNum(r.wMin)+'–'+fmtPriceNum(r.wMax)+'kg 时优先对照总价（'+totalRangeTxt+'），超出范围才只用元/kg粗参考。参考区间来自本页 priceNote，不是实时行情。</div>';
 }
 function priceAdviceHTML(){
-  return '<div class="card price-guard" id="priceAdvice"><h2>💰 买前看价格 <small>低于区间下限先别急着下单</small></h2>'
-   +'<p class="pg-lead">每个品牌详情页都有参考区间（整箱/礼盒 2.5–5kg 的市场常见区间，非官方定价、非实时报价）。把“总价 ÷ 净重”折成元/kg 后粗对照：</p>'
-   +'<div class="pg-steps"><b>低于区间下限：</b>明显偏离常见市场区间，不等于一定是假货，但先核对净重、果径等级、新鲜度、品种产地、运费与促销条件；<br><b>贴近下限：</b>可能是促销、小果、冷库货或渠道让利，按需买但仍要核对规格；<br><b>高于上限：</b>确认是否礼盒、精品大果、空运等溢价，高价不等于一定更好。</div>'
-   +'<p class="pg-src">核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条：同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；网络销售应明码标价。具体品牌的自查入口在品牌详情页。</p></div>';
+  return '<div class="card price-guard" id="priceAdvice"><h2>💰 买前看价格 <small>先对总价 · 低价先核对</small></h2>'
+   +'<p class="pg-lead">每个品牌详情页都有参考区间（整箱/礼盒 2.5–5kg 的市场常见区间，非官方定价、非实时报价）。自查顺序改为<b>总价优先、元/kg 辅助</b>：</p>'
+   +'<div class="pg-steps"><b>净重在 2.5–5kg：</b>直接用总价对照参考总价区间——低于下限预警，区间内正常，高于上限先看是否礼盒、精品大果、空运等溢价；元/kg 只作辅助折算，不再拿“中值”硬判偏低端；<br><b>净重超出 2.5–5kg：</b>不直接和整箱/礼盒总价比，只给元/kg粗参考并提示按同规格核对；<br><b>低于下限：</b>不等于一定是假货，先核对净重/含箱、果径等级、新鲜度、品种产地、运费与促销条件。</div>'
+   +'<p class="pg-src">核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条：同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；网络销售应明码标价。具体品牌的自查入口在品牌详情页；完整口径见 <button type="button" class="prov-link" onclick="goPriceMethod()">价格口径与复核说明 ↗</button></p></div>';
+}
+function priceMethodHTML(){
+  const refs=[];
+  Object.keys(FRUITS).forEach(function(fk){FRUITS[fk].brands.forEach(function(b){const r=parsePriceRef(b);if(r)refs.push(r);});});
+  const n=refs.length,nBox=refs.filter(function(r){return r.kind==='整箱';}).length,nGift=n-nBox;
+  const wMin=Math.min.apply(null,refs.map(function(r){return r.wMin;})),wMax=Math.max.apply(null,refs.map(function(r){return r.wMax;}));
+  const wTxt=fmtPriceNum(wMin)+'–'+fmtPriceNum(wMax);
+  return '<div class="card" id="priceMethod"><h2>🏷️ 价格口径与复核说明 <small>非官方 · 非实时 · 只作粗筛</small></h2>'
+   +'<div class="prov-meta"><span class="prov-chip">最近复核 '+DATA_META.toolsVerifiedAt+'</span><span class="prov-chip">下次复核 '+DATA_META.nextReview+'</span><span class="prov-chip">来源：'+n+' 个品牌卡既有 priceNote</span><span class="prov-chip warn">非政府定价 / 非实时比价</span></div>'
+   +'<div class="gl-item"><div class="gl-t">① 区间从哪来</div><div class="gl-d">来自 '+n+' 个品牌详情卡的 <code>priceNote</code>（'+nBox+' 个整箱、'+nGift+' 个礼盒，卡片参考净重均为 '+wTxt+'kg），例如“整箱参考 50–100 元 / 2.5–5kg”。这是<b>编辑整理的常见市场参考区间</b>，不是政府定价、不是产区收购价，也没有做标准化市场抽样或电商实时抓价；原始 <code>priceNote</code> / <code>priceBand</code> 数值未改。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">② 怎么判断（v3.3 总价优先）</div><div class="gl-d"><b>净重 '+wTxt+'kg：</b>先拿你看到的总价对照参考总价区间——低于下限 → 低价预警；在区间内 → 价格正常；高于上限 → 先看是否礼盒、精品大果、空运等溢价。<b>元/kg 只作辅助显示</b>，不再用“折算中值”把正常高价误判成偏低端。<br><b>净重低于 '+fmtPriceNum(wMin)+'kg 或高于 '+fmtPriceNum(wMax)+'kg：</b>不能直接和整箱/礼盒总价比；只按最宽口径（总价下限÷最大净重 到 总价上限÷最小净重）给出元/kg粗参考，并提示按同规格核对。<br><b>净重不明：</b>先问清“净重多少 kg”；把纸箱/冰袋当净重会低估实际元/kg。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">③ 适用边界</div><div class="gl-d">只用于下单前发现“价格明显偏离常见区间”的粗筛，<b>不是价格欺诈认定、不是真伪鉴定、不构成交易定价建议</b>。低于下限不等于假货，可能对应小果、冷库尾货、临期清仓、产地直发、渠道促销或不包邮；高价也不等于更好。价格随季节、城市、渠道、等级和运费波动，本站不提供实时价格、库存或比价。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">④ 法规依据（只支撑明码标价，不提供价格区间）</div><div class="gl-d"><a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）</a>第 7 条要求同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；第 13 条要求网络销售明码标价。具体参考区间仍是编辑整理值，法规不是价格来源。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">⑤ 多久复核一次 / 怎么纠错</div><div class="gl-d">最近复核 '+DATA_META.toolsVerifiedAt+'，下次复核 '+DATA_META.nextReview+'（与季度复核同步）；官方来源每周巡检只查标准和公告是否变化，不会自动改价格。若你所在城市同规格常见价明显偏离卡片区间，请走下方「发现错误或过时？」入口，附<b>日期、城市/渠道、同规格净重与商品链接或价签</b>，维护者核对后再改 <code>priceNote</code> 并升版。</div></div>'
+   +'</div>';
 }
 function proDetails(b){
   const F0=F();
@@ -2325,7 +2356,7 @@ function renderCompare(){
     +row('可溶性固形物 SSC',b=>b.pro.ssc)
     +row('可滴定酸 TA',b=>b.pro.ta)
     +row(F().firmLabel==='紧实'?'果肉紧实度（参考）':'果实硬度',b=>b.pro.firmness)
-    +row('价格参考',b=>b.priceNote)
+    +row('价格参考',b=>b.priceNote+'<div style="margin-top:6px"><button class="prov-link" type="button" onclick="goDetail(\''+b.id+'\')">价格自查 ›</button></div>')
     +row('耐储性',b=>capNames(F().cap[b.id]===undefined?2:F().cap[b.id]))
     +row('适合场景',b=>b.bestFor.map(x=>'<span class="chip fresh">'+x+'</span>').join(' '))
     +row('主要来源',b=>'<span class="src-line">'+b.pro.sources.map(s=>lvBadge(s.level)+s.text.split('（')[0].split('，')[0]).join('<br>')+'</span>')
@@ -2381,8 +2412,8 @@ function renderDemo(){
   +'<div class="demo-step"><span class="demo-num">1</span><div class="demo-body"><div class="dt">选一个品类开始</div><div class="dd">四品类已收录 34 个品牌、'+VCOUNT+' 个品种；点任意品类会直接进入该品类的口味测评（以桃为例也可）。</div><div class="demo-actions">'+catBtns+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">2</span><div class="demo-body"><div class="dt">6 道题测口味</div><div class="dd">甜酸偏好、口感（脆 / 软）、香气、预算与用途；可切「专业问法」看 JAR / CATA 依据，当前品类为 '+F().emoji+' '+F().name+'。</div><div class="demo-actions"><button class="btn ghost" onclick="restartQuiz()">以当前品类（'+F().name+'）重新测评</button><button class="btn ghost" onclick="setView(\'quiz\')">继续查看测评</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">3</span><div class="demo-body"><div class="dt">看推荐结果与排除项</div><div class="dd">结果页可切换「不要太酸 / 不要太甜 / 不要偏软」实时重排，并可复制文案或生成分享卡片。</div><div class="demo-actions">'+step3+'</div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">4</span><div class="demo-body"><div class="dt">2-3 个品牌并排对比</div><div class="dd">对比页叠加雷达图与专业指标（SSC / TA / 硬度或脆度 / 固酸比），差异一眼可见。</div><div class="demo-actions"><button class="btn ghost" onclick="setView(\'compare\')">打开品牌对比</button><button class="btn ghost" onclick="setView(\'brands\')">浏览品牌卡</button></div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页自动聚合四品类 34 个品牌的来源，并列出 10 条方法学文献与最近一次官方巡检结果。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">直达官方巡检卡</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">4</span><div class="demo-body"><div class="dt">2-3 个品牌并排对比</div><div class="dd">对比页叠加雷达图与专业指标（SSC / TA / 硬度或脆度 / 固酸比），价格行旁可进入品牌详情做「总价优先、元/kg辅助」的价格自查。</div><div class="demo-actions"><button class="btn ghost" onclick="setView(\'compare\')">打开品牌对比</button><button class="btn ghost" onclick="setView(\'brands\')">浏览品牌卡</button><button class="btn ghost" onclick="goDetail(\''+F().brands[0].id+'\')">看价格自查（'+F().brands[0].name+'）</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页自动聚合四品类 34 个品牌的来源，并列出 10 条方法学文献、价格口径说明与最近一次官方巡检结果。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">直达官方巡检卡</button><button class="btn ghost" onclick="goPriceMethod()">看价格口径说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">6</span><div class="demo-body"><div class="dt">发现变化后怎么处理</div><div class="dd">每周一自动巡检 15 个官方来源，只生成报告 / Issue、不自动写入数值；发现数据过时或有误，可在品牌详情/来源页提交预填 GitHub Issue（带页面、版本、当前记录与核对清单），或复制带页面定位的纠错模板反馈。</div><div class="demo-actions"><a class="btn ghost" href="'+escAttr(correctionIssueURL())+'" target="_blank" rel="noopener">GitHub Issue 纠错 ↗</a><button class="btn ghost" onclick="copyFeedbackLink()">复制纠错反馈模板</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div></div></div>'
   +'</div>'
   +'<div class="card"><h2>演示要点 <small>评委可能关心的 4 件事</small></h2>'
@@ -2965,7 +2996,7 @@ function theoryRefsHTML(){
 }
 function updateMetaHTML(){
   return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对沿用 v2.6（2026-12-25，未改原始数值）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 共 34 个品牌，'+VCOUNT+' 个品种，四品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对沿用 v2.6（2026-12-25，未改原始数值）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 共 34 个品牌，'+VCOUNT+' 个品种，四品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓，仍不改任何品牌原始数值与 priceNote；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
   +'<div class="gl-item"><div class="gl-t">最近一次自动巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；下次自动巡检：下周一 06:00（北京时间），结果同步写入 <code>data/official-update-report.json</code>。</div></div>'
   +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">首批监测 '+DATA_META.watchCount+' 个官方来源/机构入口，清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>）。</div></div>'
   +'<div class="gl-item"><div class="gl-t">发现变更后怎么处理</div><div class="gl-d">'+DATA_META.policy+' 自动巡检不修改页面、不提交数值；变化先进入巡检报告，再由维护者核对原文、更新标准号/指标/来源、升版发布。</div></div>'
@@ -2976,7 +3007,7 @@ function recordReviewHTML(){
   const rows=Object.keys(FRUITS).map(function(fk){
     const F0=FRUITS[fk];
     return F0.brands.map(function(b){
-      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+DATA_META.verifiedAt+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+DATA_META.verifiedAt+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
+      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+DATA_META.verifiedAt+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+DATA_META.verifiedAt+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明，仍不改 priceNote / priceBand 与品牌原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
     }).join('');
   }).join('');
   return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>34 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：最近核对均为 '+DATA_META.verifiedAt+'，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
@@ -3073,10 +3104,12 @@ function renderSources(){
   return '<div class="hero"><div class="eyebrow">数据来源 · 📚</div><h1 style="font-size:22px">每一条数据都有出处</h1><p>本平台的原则：能查到官方标准、政府文件、学术报告的，标 A/B 并写明出处；查不到的如实标注"待核实"，不编造。测评题目设计引用 JAR / CATA 与 Harker 等（2002、2008、2024）文献；风格分值明确标为编辑参考值；官方来源每周自动巡检，核对原文后才升版。</p></div>'
   +updateMetaHTML()
   +dataLedgerHTML()
+  +priceMethodHTML()
   +recordReviewHTML()
   +correctionCardHTML()
   +theoryRefsHTML()
   +'<div class="card"><h2>数据说明与更新记录</h2><ul class="sources-list">'
+  +'<li><b>2026-12-26 · v3.3</b>：价格判定修正 + 价格口径说明 + 官方巡检落地上线（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 修正 v3.2 价格自查判定：净重 2.5–5kg 时改为<b>总价优先</b>对照参考总价区间（低于下限预警 / 区间内正常 / 高于上限提示看礼盒与精品溢价），元/kg 只作辅助，不再用折算中值把正常高价误判成偏低端；净重低于 2.5kg 或高于 5kg 时不直接对比整箱总价，只给元/kg粗参考并提示按同规格核对；② 品牌详情价格卡、存储挑选页「买前看价格」、品牌对比表均加价格自查入口/口径指引；③ 来源页新增「🏷️ 价格口径与复核说明」卡：写明区间来自 34 个品牌卡既有 priceNote（编辑整理常见参考，非官方定价、非实时比价、未做标准化市场抽样）、总价优先的判定公式、净重边界、法规只支撑明码标价、复核日期与纠错方式；④ 60 秒演示路线第 4 步加入价格自查入口；⑤ 官方来源巡检脚本、清单、快照与 GitHub Actions 工作流推入发布仓（每周一 06:00 北京时间自动运行，发现变化只生成报告/Issue，人工核对原文后才升版）；缓存升 guozhi-v24。</li>'
   +'<li><b>2026-12-26 · v3.2</b>：价格区间与低价自查（品牌原始数值、priceNote/priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 品牌详情在「数据身份证」后新增「💰 价格区间与低价自查」：显示卡片原口径（整箱/礼盒 X–Y 元）并按最宽口径粗算元/kg 参考区间；输入你看到的总价与净重后，本地判断四档——低于折算下限（低价预警，不等于假货，附 6 条核对清单）、贴近下限、区间内、高于上限；输入只在本机计算，不上传、不保存；② 品牌详情与存储挑选页补 6 条低价核对清单（净重/毛重、规格等级、新鲜度、品种产地、运费与附加条件、凭证售后）；③ 存储挑选页新增「买前看价格」卡；④ 核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）第 7、13 条；缓存升 guozhi-v23。</li>'
   +'<li><b>2026-12-26 · v3.1</b>：品种科普扩充（品牌原始数值、已有品种、文化条目、方法学来源 0 改动，不新增顶部 tab）：① 四品类品种科普 34→46，各新增 3 个：苹果 瑞阳、瑞香红、维纳斯黄金（威海金）；梨 翠冠、红香酥、山农酥；柑橘 春见（耙耙柑）、爱媛38号（果冻橙）、不知火（丑橘、丑柑）；桃 中油桃4号（中油4号）、金霞油蟠、映霜红；② 每个新品种逐条标注成熟期、来源、口感、代表产区、选购提示与 A/B 来源，覆盖地方标准、团体标准、品种登记、高校/农科院与期刊；③ 搜索新增俗称别名：耙耙柑→春见，丑橘/丑柑→不知火，果冻橙→爱媛38号，威海金→维纳斯黄金，中油4号→中油桃4号；“茂谷柑/红美人（爱媛28号）”等仍保留暂未收录提示；④ 首页、搜索页、演示页与来源页的品种数改为动态显示（34 品牌 / 46 品种）；缓存升 guozhi-v22。</li>'
   +'<li><b>2026-12-26 · v3.0</b>：视觉设计升级「果物志」（不改任何品牌数值、文化条目、来源与功能逻辑，不新增第 9 个顶部 tab）：① 色彩与字体系统更新：米纸底色 + 柿红主色 + 松绿辅助色，标题改用衬线宋体风格、正文保持无衬线，统一卡片圆角 / 描边 / 阴影；② 顶栏重做：品牌印章图标 + 版本胶囊、果品切换改为轻量分段控件、主导航 active 改为柿红渐变胶囊；③ 首页信息编排升级：Hero 改为深柿红主视觉卡（季节果图标 + 品牌 / 品种 / 来源 / 离线四条信任标签），四品类总览强调当前品类、当季果单统一节气卡片、探索更多改为两列瓷贴网格（≤600px 单列）、区域品牌预览改为两列产地卡并加箭头引导；④ 深色模式同步适配，保留键盘焦点可见与 reduced-motion；sw.js 缓存升 guozhi-v21。</li>'
