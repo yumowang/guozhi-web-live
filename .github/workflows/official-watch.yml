@@ -33,7 +33,35 @@ jobs:
           path: data/official-update-report.json
           if-no-files-found: warn
 
-      - name: 发现页面变化时创建或追加 Issue（只提醒，不自动写入数值）
+      - name: 写入 Actions 运行摘要（始终显示变化与错误）
+        if: always()
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const p = 'data/official-update-report.json';
+          const out = process.env.GITHUB_STEP_SUMMARY;
+          if (!out) process.exit(0);
+          if (!fs.existsSync(p)) { fs.appendFileSync(out, '## 官方来源巡检\n\n未生成巡检报告，请查看运行日志。\n'); process.exit(0); }
+          const r = JSON.parse(fs.readFileSync(p, 'utf8'));
+          const s = r.summary || {};
+          const changed = (r.items || []).filter(x => x.status === 'changed');
+          const errors = (r.items || []).filter(x => x.status === 'error');
+          const lines = [
+            '## 官方来源巡检结果',
+            '',
+            '> 只发现并提示变化，**不自动写入任何数值**；核对原文并升版后再发布。',
+            '',
+            `- 检查时间（UTC）：${r.generatedAt || '-'}`,
+            `- 清单：${s.checked || 0} 项；变化 **${s.changed || 0}**；不变 ${s.unchanged || 0}；错误 ${s.errors || 0}`,
+            '',
+            ...(changed.length ? ['### 待人工核对的变化', '', ...changed.map(x => `- **${x.name}**（${x.url}）\n  - 哈希：\`${String(x.previousHash || '').slice(0, 12)}\` → \`${String(x.hash || '').slice(0, 12)}\`；HTTP ${x.httpStatus || '-'}`), ''] : []),
+            ...(errors.length ? ['### 本次未抓取成功的来源（不影响工作流，请人工补查）', '', ...errors.map(x => `- **${x.name}**（${x.url}）\n  - 错误：${x.error || '未知'}${x.httpStatus ? '；HTTP ' + x.httpStatus : ''}`), ''] : []),
+            `完整报告见本次运行的 Artifact：\`official-update-report.json\`。`
+          ];
+          fs.appendFileSync(out, lines.join('\n') + '\n');
+          NODE
+
+      - name: 发现页面变化时创建或追加 Issue（只提醒，不自动写入数值；仓库未开启 Issues 时降级为警告）
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -60,10 +88,11 @@ jobs:
           fs.writeFileSync('issue-body.md', body);
           NODE
           if [ -s issue-body.md ]; then
-            NUM=$(gh issue list --state open --search '官方来源巡检：发现待核对变更' --json number --jq '.[0].number // empty')
-            if [ -n "$NUM" ]; then
-              gh issue comment "$NUM" --body-file issue-body.md
+            if ! NUM=$(gh issue list --state open --search '官方来源巡检：发现待核对变更' --json number --jq '.[0].number // empty' 2>/dev/null); then
+              echo "::warning::仓库未开启 Issues 或无法读取 Issue 列表；本次不创建 Issue，变化与错误已写入 Job Summary 和 Artifact。"
+            elif [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --body-file issue-body.md || echo "::warning::Issue 评论失败；变化与错误已写入 Job Summary 和 Artifact。"
             else
-              gh issue create --title "官方来源巡检：发现待核对变更（$(date -u +%F)）" --body-file issue-body.md
+              gh issue create --title "官方来源巡检：发现待核对变更（$(date -u +%F)）" --body-file issue-body.md || echo "::warning::仓库未开启 Issues 或创建失败；变化与错误已写入 Job Summary 和 Artifact。"
             fi
           fi
