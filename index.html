@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" data-page-node-id="BoecUQl7mfkqUJIsBe8err">
 <title>果知 · 区域品牌选果指南</title>
 <meta name="theme-color" content="#bf4310" data-page-node-id="ZETEErajxoT4vVuM4eSTqc">
-<meta name="description" content="果知 · 选果指南：6 道题测出口味最合拍的苹果/梨/柑橘/桃产区品牌，覆盖 10 个苹果产区、8 个梨产区、8 个柑橘产区与 8 个桃产区，附品种科普、跨品类搜索、口感雷达、SSC/TA/硬度等专业指标、本机档案备份与可核验来源。">
+<meta name="description" content="果知 · 选果指南：6 道题测出口味最合拍的苹果/梨/柑橘/桃/葡萄产区品牌，覆盖 10 个苹果产区、8 个梨产区、8 个柑橘产区、8 个桃产区与 6 个葡萄产区共 40 个品牌，附品种科普、跨品类搜索、口感雷达、SSC/TA/硬度等专业指标、本机档案备份与可核验来源。">
 <meta property="og:title" content="果知 · 区域品牌选果指南">
-<meta property="og:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃产区品牌；34 个品牌 + 46 个品种全局搜索，数据均标注来源与证据等级。">
+<meta property="og:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃/葡萄产区品牌；40 个品牌 + 56 个品种全局搜索，数据均标注来源与证据等级。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yumowang.github.io/guozhi-web-live/">
 <meta property="og:image" content="https://yumowang.github.io/guozhi-web-live/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="果知 · 选果指南：懂品牌，也懂你的口味；苹果、梨、柑橘、桃四品类，34 个区域品牌与 46 个品种。">
+<meta property="og:image:alt" content="果知 · 选果指南：懂品牌，也懂你的口味；苹果、梨、柑橘、桃、葡萄五品类，40 个区域品牌与 56 个品种。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="果知 · 区域品牌选果指南">
-<meta name="twitter:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃产区品牌；数据均标注来源与证据等级。">
+<meta name="twitter:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃/葡萄产区品牌；数据均标注来源与证据等级。">
 <meta name="twitter:image" content="https://yumowang.github.io/guozhi-web-live/og-image.png">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json" data-page-node-id="Q6ZTDsMVKbAVmLwN4gT6o8">
@@ -606,8 +606,8 @@ header.top{background:rgba(245,239,227,.82);backdrop-filter:saturate(1.35) blur(
 .user-btn{padding:8px 14px;font-size:12.5px;font-weight:600;border:1px solid var(--line-strong);background:rgba(255,253,248,.86);color:var(--ink);box-shadow:0 3px 10px -8px rgba(73,47,22,.35);transition:border-color .18s,color .18s,background .18s}
 .user-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--card)}
 .fruit-row{padding:0 16px 8px}
-.fruit-switch{width:min(100%,460px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:rgba(232,220,203,.55);border:1px solid rgba(216,198,174,.5);padding:4px;border-radius:16px}
-.fs-btn{padding:7px 4px;border-radius:12px;font-size:13px;color:var(--ink2);transition:background .18s,color .18s,box-shadow .18s}
+.fruit-switch{width:min(100%,560px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:rgba(232,220,203,.55);border:1px solid rgba(216,198,174,.5);padding:4px;border-radius:16px}
+.fs-btn{padding:7px 2px;border-radius:12px;font-size:12.5px;color:var(--ink2);transition:background .18s,color .18s,box-shadow .18s}
 .fs-btn:hover{background:rgba(255,253,248,.66);color:var(--ink)}
 .fs-btn.on{background:var(--card);color:var(--brand-deep);font-weight:700;box-shadow:0 4px 12px -8px rgba(73,47,22,.45),inset 0 0 0 1px rgba(180,65,18,.12)}
 nav.tabs{padding:0 14px 10px;gap:4px 6px}
@@ -636,7 +636,7 @@ nav.tabs a.on{background:linear-gradient(135deg,#aa3b10 0%,#c6531e 100%);color:#
 .card>h2::before{content:"";width:4px;height:18px;border-radius:4px;background:linear-gradient(180deg,#dc6d32,var(--brand));flex-shrink:0}
 .card h2 small{font-family:var(--sans);font-weight:500;color:var(--ink3);font-size:11.5px;letter-spacing:0}
 #catOverview{background:linear-gradient(180deg,var(--card) 0%,#fcf5e9 100%)}
-.cat-grid{gap:12px;margin-top:14px}
+.cat-grid{gap:12px;margin-top:14px}.cat-grid .cat-card:last-child:nth-child(odd){grid-column:1/-1}
 .cat-card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 15px 13px;box-shadow:0 6px 16px -16px rgba(73,47,22,.35);transition:transform .18s,box-shadow .18s,border-color .18s}
 .cat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .18s}
 .cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--line-strong)}
@@ -807,7 +807,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.opt:focus-vi
 <body data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.4</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.5</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn">🔍</button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE">🌙</button>
@@ -820,6 +820,7 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.opt:focus-vi
       <button class="fs-btn" id="fsPear" onclick="setFruit('pear')" data-page-node-id="h5rnUOXYlPGYi24bOJLOrU">🍐 梨</button>
       <button class="fs-btn" id="fsCitrus" onclick="setFruit('citrus')">🍊 柑橘</button>
       <button class="fs-btn" id="fsPeach" onclick="setFruit('peach')">🍑 桃</button>
+      <button class="fs-btn" id="fsGrape" onclick="setFruit('grape')">🍇 葡萄</button>
     </div>
   </div>
   <nav class="tabs" id="tabs" aria-label="主导航" data-page-node-id="g6NXOWahS66wp2DH97roC6"></nav>
@@ -860,7 +861,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.4',
+  version:'v3.5',
   verifiedAt:'2026-12-25',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -878,6 +879,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-26',ver:'v3.5',scope:'品类扩容层',target:'新增第五水果品类「葡萄」：6 个地理标志/区域品牌（吐鲁番、敦煌、大泽山、萧县、浦江、宾川）、10 个葡萄品种、7 条葡萄文化条目、12 个月当季提示、营养基线、4 类人群、存储与挑选、货架速查、测评题与十二月令果历，并接入搜索别名/拼音与四品类文案改五品类',change:'苹果、梨、柑橘、桃已有品牌、品种、文化、priceNote/priceBand 与数值 0 改动；新增葡萄品牌 6 个（吐鲁番、敦煌、大泽山、萧县、浦江、宾川），全部标注 A 级标准/公告或名特优新检测与 B 级文献来源，标准未设项写“标准未设”，未把苹果硬度区间套到葡萄；新增葡萄品种 10 个（巨峰、夏黑、阳光玫瑰、玫瑰香、无核白、红地球、金手指、醉金香、克瑞森、泽香）；新增葡萄文化 7 条（张骞通西域、凉州词、吐鲁番、敦煌、大泽山农谚、宾川早熟、七夕葡萄架民俗）并按 A/B/C 标证据等级；新增 GRAPE_MONTHS / GRAPE_SEASON / GRAPE_BASELINE / GRAPE_PERSONAS / GRAPE_KEEP / GRAPE_Q / GRAPE_TIMELINE / SHELF_PICK.grape / SHELF_STORE.grape / SCORE_RULES.grape / firmBands.grape / CULTURE_MONTH_PICKS.grape / CULTURE_MONTH_DEFAULT.grape；搜索新增 葡萄/提子/红提/巨峰/阳光玫瑰/夏黑/克瑞森/无核白/玫瑰香/金手指/泽香/醉金香 等别名与拼音；sw.js 缓存升 guozhi-v26；目标规模 5 品类 / 40 品牌 / 56 品种 / 64 条文化。',basis:'逐品牌来源见《葡萄品类资料核实表-v3.5.md》与各品牌 pro.sources：GB/T 19585-2008《地理标志产品 吐鲁番葡萄》、GB/T 19970-2026、吐鲁番市人民政府 2026-07-03 开园指导价通知；原质检总局 2012 年第 222 号公告、DB62/T 2387-2013 与《寒旱农业科学》2022 敦煌红地球评价；DB3702/T 24.1/24.2-2023《地理标志产品 大泽山葡萄》；DB34/T 3333-2019《地理标志产品 萧县葡萄》（备案号 65069-2019）；国家知识产权局公告第 640 号《浦江葡萄地理标志产品保护要求》与 DB3307/T 110-2020；全国名特优新农产品（宾川克瑞森葡萄，2025-10-13 检测）与大理州农业农村局（宾川阳光玫瑰，2026-09）；GB/T 47149-2026《农产品等级规格 鲜食葡萄》；营养基线用中国食物成分表（第 6 版）葡萄均值、Atkinson 等 2008 GI 约 53；DB31/T 1441.1-2023 与大理州农业农村局贮藏参数。价格区间均为市场常见参考（非官方数据），2026 吐鲁番开园价 8-12 元/kg 为产地收购参考、不写成零售价。'},
   {date:'2026-12-26',ver:'v3.4',scope:'交互与展示层 + PWA 更新层',target:'我的买前清单（#/buylist）、品牌详情/推荐/货架速查/调音台/对比入口、Service Worker 更新提示、来源页 Actions 运行状态只读展示',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源与 15 项巡检清单数量均 0 改动；新增「我的买前清单」（本机 localStorage 保存，最多 3 个品牌，不新增顶部 tab）：从货架速查、6 题推荐、调音台、对比表、品牌详情一键加入；清单页汇总参考价与净重、当月供应、怎么挑/怎么放、6 项买前核对，并可对每个品牌做价格自查（复用 v3.3 总价优先规则）；支持保存 PNG 图片、打印、复制文字与清空；对比页原本已支持 2-3 个品牌，本版在对比列头补「加入买前清单」入口；PWA 新增「发现新版本，立即刷新」提示条（Service Worker 更新改为等待用户确认后 skipWaiting，首次安装仍自动激活）；来源页新增只读读取 GitHub Actions 最近一次官方巡检运行状态（失败不影响内置巡检记录）；sw.js 缓存升 guozhi-v25。',basis:'买前清单仅复用既有品牌 name / regionShort / mainVariety / priceNote / tags，以及既有 SHELF_PICK、SHELF_STORE、cap 耐储等级与 KEEP 现有说明，不新增任何品牌数据；价格自查沿用 v3.3 evalPriceCheck 总价优先规则与《明码标价和禁止价格欺诈规定》第 7、13 条；Actions 状态来自公开 GitHub REST API 只读查询，不写入仓库、不自动改数值。'},
   {date:'2026-12-26',ver:'v3.3',scope:'交互与展示层 + 巡检发布层',target:'价格自查判定、品牌详情价格卡、对比页价格行、来源页价格口径卡、60 秒演示路线、官方巡检文件',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源均 0 改动；价格自查由 v3.2 的「元/kg折算中值判定」改为总价优先：净重 2.5–5kg 时直接对照参考总价区间（低于下限→低价预警；区间内→正常；高于上限→看礼盒/精品溢价），元/kg 仅辅助，不再用中值把正常高价判成偏低端；净重低于 2.5kg 或高于 5kg 时提示超出参考净重范围、不直接对比整箱总价，只给元/kg粗参考并提示同规格核对；对比页价格行新增「价格自查」入口，演示路线第 4 步加自查入口、第 5 步加口径入口；来源页新增「价格口径与复核说明」卡；官方来源巡检脚本/清单/快照/GitHub Actions 工作流推入发布仓；sw.js 缓存升 guozhi-v24。',basis:'沿用既有 34 品牌 priceNote（市场常见区间，非官方数据；31 整箱、3 礼盒，参考净重均为 2.5–5kg）；判定规则为编辑整理的透明度边界，未新增市场采样；核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）第 7、13 条，中国政府网国务院公报 https://www.gov.cn/gongbao/content/2022/content_5699926.htm 。'},
   {date:'2026-12-26',ver:'v3.2',scope:'交互与展示层',target:'品牌详情价格参考区、存储挑选页买前价格提示',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源均 0 改动；新增「价格区间与低价自查」卡：从既有 priceNote 解析整箱/礼盒参考区间（元 / 2.5-5kg），按最宽口径粗算元/kg 区间；输入总价与净重后在浏览器本地判四档：低于折算下限（低价预警）、贴近下限（偏低端提示）、区间内、高于上限；附 6 条低价核对清单；存储挑选页新增「买前看价格」卡；不改写/不新增官方价格数据，不做实时比价、不称假货；sw.js 缓存升 guozhi-v23。',basis:'沿用既有 34 品牌 priceNote（市场常见区间，非官方数据）；核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）第 7、13 条，中国政府网国务院公报 https://www.gov.cn/gongbao/content/2022/content_5699926.htm 。'},
@@ -902,10 +904,10 @@ const METHOD_REFS=[
  {tag:'感官·甜酸',title:'仪器指标与甜酸感知',cite:'Harker FR, Marsh KB, Young H, Murray SH, Gunson FA, Walker SB. Sensory interpretation of instrumental measurements 2: Sweet and acid taste of apple fruit. Postharvest Biology and Technology, 2002, 24(3):241-250.',doi:'10.1016/S0925-5214(01)00157-0',url:'https://doi.org/10.1016/S0925-5214(01)00157-0',note:'TA 是酸味感知最佳预测指标（中位评价员 r=0.86），可察觉差异约 0.08% TA；°Brix 预测甜味能力有限（r=0.41），约 1°Brix 以上差异才可被察觉——SSC 高不等于一定甜。以上为苹果试验结果；柑橘、桃无同口径公开阈值，仅用于说明仪器指标的局限。'},
  {tag:'感官·消费',title:'苹果食用品质标准',cite:'Harker FR, Kupferman EM, Marin AB, Gunson FA, Triggs CM. Eating quality standards for apples based on consumer preferences. Postharvest Biology and Technology, 2008, 50(1):70-78.',doi:'10.1016/j.postharvbio.2008.03.020',url:'https://doi.org/10.1016/j.postharvbio.2008.03.020',note:'5 个苹果品种分别测试、每个评价日 100+ 美国消费者：硬度是消费者接受度的首要食用品质因素，但确有偏好软苹果的人；硬度×SSC×TA 组合对应接受度 43%-90%。'},
  {tag:'感官·消费',title:'苹果 CATA 与消费选择',cite:'Harker FR, Roigard CM, Colonna AE, Jin D, Ryan G, Chheang SL, Hedderley DI, Dalziel P. The relative importance of postharvest eating quality and sustainability attributes for apple fruit: A case study using new sensory–consumer approaches. Postharvest Biology and Technology, 2024, 217:113099.',doi:'10.1016/j.postharvbio.2024.113099',url:'https://doi.org/10.1016/j.postharvbio.2024.113099',note:'用 CATA 描述词与消费者接受度/选择实验研究苹果食用品质；本 App 的 CATA 选项与属性加权借用其方法框架，不代表本 App 推荐算法经过同等验证。'},
- {tag:'营养·GI',title:'国际血糖生成指数表',cite:'Atkinson FS, Foster-Powell K, Brand-Miller JC. International Tables of Glycemic Index and Glycemic Load Values: 2008. Diabetes Care, 2008, 31(12):2281-2283.',doi:'10.2337/dc08-1239',url:'https://doi.org/10.2337/dc08-1239',note:'苹果 GI 36±3、橙 GI 43±3；低 GI 只说明升糖速度相对慢，不等于可以无限量吃，份量仍要计入全天。桃 GI 约 28 来自国内卫生健康部门科普转引（B 级、原始试验条件未核），不计入本表。'},
+ {tag:'营养·GI',title:'国际血糖生成指数表',cite:'Atkinson FS, Foster-Powell K, Brand-Miller JC. International Tables of Glycemic Index and Glycemic Load Values: 2008. Diabetes Care, 2008, 31(12):2281-2283.',doi:'10.2337/dc08-1239',url:'https://doi.org/10.2337/dc08-1239',note:'苹果 GI 36±3、橙 GI 43±3、葡萄 GI 约 53；低 GI 只说明升糖速度相对慢，不等于可以无限量吃，份量仍要计入全天。桃 GI 约 28 来自国内卫生健康部门科普转引（B 级、原始试验条件未核），不计入本表。'},
  {tag:'营养·膳食',title:'中国居民膳食指南（2022）',cite:'中国营养学会. 中国居民膳食指南（2022）. 北京: 人民卫生出版社, 2022.',doi:'',url:'http://dg.cnsoc.org/',note:'成人每日水果 200-350g、天天吃水果、果汁不能代替鲜果；人群建议在此框架下给一般性提示，不构成个体化营养处方。'},
  {tag:'贮藏',title:'USDA 商业贮藏手册（AH-66）',cite:'Gross KC, Wang CY, Saltveit M (eds). The Commercial Storage of Fruits, Vegetables, and Florist and Nursery Stocks. USDA Agriculture Handbook Number 66. Washington, DC: USDA Agricultural Research Service, 2016.',doi:'',url:'https://www.ars.usda.gov/arsuserfiles/oc/np/CommercialStorage/CommercialStorage.pdf',note:'采后贮藏权威综述：低温、高湿与乙烯管理可延缓呼吸、失水与软化；本页的家庭冰箱温度（苹果 0-4℃、梨 0-2℃）是家庭操作参考，不是商业或官方数值；桃的商业贮藏参数引 GB/T 26904-2020《桃贮藏技术规程》。'},
- {tag:'数据口径',title:'中国食物成分表（标准版第6版）',cite:'杨月欣 主编. 中国食物成分表（标准版第6版）. 北京: 北京大学医学出版社, 2018.',doi:'',url:'',note:'苹果/梨/橙/桃的能量、碳水、钾、维C 等基线数值来源；不同版本与品种存在差异，已在各条目逐项标注（桃引中国疾控中心营养与健康所查询平台/第6版）。'}
+ {tag:'数据口径',title:'中国食物成分表（标准版第6版）',cite:'杨月欣 主编. 中国食物成分表（标准版第6版）. 北京: 北京大学医学出版社, 2018.',doi:'',url:'',note:'苹果/梨/橙/桃/葡萄的能量、碳水、钾、维C 等基线数值来源；不同版本与品种存在差异，已在各条目逐项标注（桃引中国疾控中心营养与健康所查询平台/第6版）。'}
 ];
 /* ================= v2.7 货架速查 / 别名搜索 / 包装核验静态配置 =================
    - 均为展示层与检索层配置，不改动任何品牌原始数值；
@@ -929,31 +931,34 @@ const SEARCH_ALIASES={
   '温州蜜柑':['宫川温州蜜柑','本地早'],
   '耙耙柑':['春见'],'春见':['春见'],'不知火':['不知火'],'丑橘':['不知火'],'丑柑':['不知火'],'果冻橙':['爱媛38号'],'爱媛38号':['爱媛38号'],
   '中油4号':['中油桃4号'],'威海金':['维纳斯黄金（威海金）'],'维纳斯黄金':['维纳斯黄金（威海金）'],
-  '水蜜桃':['阳山水蜜桃','奉化水蜜桃','龙泉驿水蜜桃'],'黄桃':['炎陵黄桃','奉贤黄桃'],'鹰嘴桃':['连平鹰嘴蜜桃'],'大桃':['平谷大桃'],'佛桃':['肥城桃']
+  '水蜜桃':['阳山水蜜桃','奉化水蜜桃','龙泉驿水蜜桃'],'黄桃':['炎陵黄桃','奉贤黄桃'],'鹰嘴桃':['连平鹰嘴蜜桃'],'大桃':['平谷大桃'],'佛桃':['肥城桃'],
+  '提子':['葡萄','红地球（红提）'],'红提':['红地球（红提）'],'巨峰':['巨峰','浦江葡萄','萧县葡萄'],'阳光玫瑰':['阳光玫瑰','宾川葡萄','萧县葡萄'],'夏黑':['夏黑','浦江葡萄','萧县葡萄'],'克瑞森':['克瑞森（无核）','宾川葡萄'],'无核白':['无核白','吐鲁番葡萄','敦煌葡萄'],'玫瑰香':['玫瑰香','大泽山葡萄','萧县葡萄'],'金手指':['金手指','大泽山葡萄'],'泽香':['泽香','大泽山葡萄'],'醉金香':['醉金香','浦江葡萄','萧县葡萄']
 };
 const PINYIN_ALIASES={
   'pingguo':'苹果','hongfushi':'红富士','luochuan':'洛川','yantai':'烟台','akesu':'阿克苏','jingning':'静宁','lingbao':'灵宝','huaniu':'花牛','qingyang':'庆阳','zhaotong':'昭通','yanyuan':'盐源','jixian':'吉县',
   'li':'梨','korla':'库尔勒','dangshan':'砀山','qiuyue':'秋月','huangguanli':'黄冠梨','laiyang':'莱阳','nanguo':'南果','xixian':'隰县','zhaoxian':'赵县',
   'gannan':'赣南','fengjie':'奉节','zigui':'秭归','lianjiang':'廉江','nanfeng':'南丰','huangyan':'黄岩','sihui':'四会','wuming':'武鸣','wogan':'沃柑','shatangju':'沙糖桔',
-  'tao':'桃','shuimitao':'水蜜桃','huangtao':'黄桃','yingzuitao':'连平鹰嘴蜜桃','pinggu':'平谷','yangshan':'阳山','fenghua':'奉化','longquanyi':'龙泉驿','yanling':'炎陵','feicheng':'肥城','fengxian':'奉贤','lianping':'连平'
+  'tao':'桃','shuimitao':'水蜜桃','huangtao':'黄桃','yingzuitao':'连平鹰嘴蜜桃','pinggu':'平谷','yangshan':'阳山','fenghua':'奉化','longquanyi':'龙泉驿','yanling':'炎陵','feicheng':'肥城','fengxian':'奉贤','lianping':'连平','putao':'葡萄','tizi':'提子','yangguangmeigui':'阳光玫瑰','jufeng':'巨峰','xiahei':'夏黑','keruisen':'克瑞森','wuhébai':'无核白','meiguixiang':'玫瑰香'
 };
 const NOT_COVERED=[
   {terms:['茂谷柑','红美人','爱媛28','爱媛28号','大雅柑','明日见'],cat:'柑橘',note:'这些属于柑橘里的其他杂柑品种：本站已收录春见（耙耙柑）、不知火、爱媛38号（果冻橙）等，但茂谷柑、红美人（爱媛28号）、大雅柑、明日见等尚未录入；不把红美人硬归到爱媛38号上。',suggest:['春见（耙耙柑）','不知火（丑橘、丑柑）','爱媛38号（果冻橙）','沃柑']},
   {terms:['柚子','蜜柚','沙田柚','柠檬','金桔'],cat:'柑橘',note:'柚子、柠檬、金桔与已收录的甜橙/宽皮柑橘不是同一类，本站暂未覆盖；后续扩品类时会单独立卡。',suggest:['脐橙','沃柑','四会沙糖桔','黄岩蜜橘']},
-  {terms:['车厘子','樱桃'],cat:'其他水果',note:'本站只覆盖苹果、梨、柑橘、桃四类，暂未收录樱桃/车厘子，不会把它归到苹果或桃里凑结果。',suggest:['红富士','库尔勒香梨','沃柑','阳山水蜜桃']},
-  {terms:['阳光玫瑰','葡萄','提子','草莓','蓝莓','西瓜','甜瓜','哈密瓜','猕猴桃','奇异果','芒果','香蕉','榴莲','荔枝','龙眼','菠萝','火龙果'],cat:'其他水果',note:'该关键词不在当前四品类（苹果、梨、柑橘、桃）范围内，暂未收录，避免给出错误匹配。',suggest:['红富士','库尔勒香梨','沃柑','阳山水蜜桃']}
+  {terms:['车厘子','樱桃'],cat:'其他水果',note:'本站只覆盖苹果、梨、柑橘、桃、葡萄五类，暂未收录樱桃/车厘子，不会把它归到苹果或桃里凑结果。',suggest:['红富士','库尔勒香梨','沃柑','阳山水蜜桃']},
+  {terms:['草莓','蓝莓','西瓜','甜瓜','哈密瓜','猕猴桃','奇异果','芒果','香蕉','榴莲','荔枝','龙眼','菠萝','火龙果'],cat:'其他水果',note:'该关键词不在当前五品类（苹果、梨、柑橘、桃、葡萄）范围内，暂未收录，避免给出错误匹配。',suggest:['红富士','库尔勒香梨','沃柑','阳山水蜜桃','巨峰葡萄']}
 ];
 const SHELF_PICK={
   apple:'硬实有弹性、果柄新鲜、掂着沉；红富士看条纹红，不一味求全红',
   pear:'硬实有弹性、果梗完整、掂着沉；梨皮薄，别选有碰压伤的',
   citrus:'果皮紧实有弹性、果蒂青绿、掂着沉；砂糖橘/蜜橘别选发软渗水的',
-  peach:'果形完整、无软塌渗水；软桃闻香，硬桃轻按微弹不塌陷'
+  peach:'果形完整、无软塌渗水；软桃闻香，硬桃轻按微弹不塌陷',
+  grape:'果梗青绿、果粉完整、果粒紧实不掉粒；红地球/克瑞森看穗形紧实，无核白/玫瑰香闻香看果粉，别选渗汁掉粒的'
 };
 const SHELF_STORE={
   apple:'先吃碰伤/软果，冷藏前别水洗；别和香蕉、绿叶菜混放',
   pear:'软物逐个隔垫，先吃碰伤果，冷藏前别水洗；别和苹果混放',
   citrus:'先吃发软/破皮果，剥前冲一下果皮；冷藏别放冷冻层',
-  peach:'软桃 0-2℃ 冷藏 1-2 天，硬桃/脆桃常温 3-5 天；冷藏前别水洗、别叠压'
+  peach:'软桃 0-2℃ 冷藏 1-2 天，硬桃/脆桃常温 3-5 天；冷藏前别水洗、别叠压',
+  grape:'买回别水洗、先冷藏并尽快吃；整串别堆压，吃多少洗多少，发霉、酒味、渗汁的整串丢弃'
 };
 const SHELF_SCENES=[
   {k:'daily',t:'日常自吃',hint:'顺口、新鲜、性价比优先'},
@@ -1311,6 +1316,65 @@ bad:[{ic:'⚠️',t:'霉变腐烂——整个丢弃',d:'桃肉软、水分高，
 tip:'🍑 小贴士：软桃买回冷藏 1-2 天、硬桃常温 3-5 天；桃毛敏感者削皮，碰伤果先吃；发霉、酒味、核部发霉的整颗丢弃。',
 src:'上海市市场监管局《吃完「桃」气满满，这份鲜桃食用指南请收好》（2026-07：软桃 0-2℃ 冷藏、硬桃/脆桃室温 3-5 天、不建议刚买即冷藏软桃）；GB/T 26904-2020《桃贮藏技术规程》（库温 0-1℃、RH 90%-95%、贮藏用果硬度≥5.5 kg/cm²）；T/SDYY 102-2022《肥城桃贮藏技术规程》（8 月下旬-9 月上旬采收、SSC≥13.0%，白里硬度≥5.0、红里≥4.0 kg/cm²）；北京积水潭医院科普（2026-06，桃过敏/花粉-食物过敏综合征）；其余为常见家庭做法与民间经验，标注为经验者不构成标准判断。'
 };
+/* ================= 葡萄数据层（v3.5，地理标志公告、地方标准与名特优新核实版 2026-12-26） ================= */
+const GRAPE_BRANDS=[
+{verifiedAt:'2026-12-26',id:'tlf',name:'吐鲁番葡萄',region:'新疆维吾尔自治区吐鲁番市',regionShort:'新疆·吐鲁番',mainVariety:'无核白',harvestNote:'2026 年建议 7 月 1 日开园；GB/T 19585-2008 采收期 7 月中旬-9 月下旬',freshMonths:[7,8,9],storageMonths:[10,11],priceBand:2,priceNote:'整箱参考 40-90 元 / 2.5-5kg（市场常见区间，非官方数据；2026 开园指导价 8-12 元/kg 为产地收购参考，非零售价）',profile:{sweet:5,sour:2.3,firm:3.7,aroma:3.2},tags:['很甜','皮薄肉脆','无核','汁水足'],traits:'吐鲁番盆地年日照 2912-3062 小时、年降水 8-28 毫米，天山冰雪融水灌溉；无核白果粒椭圆形、黄绿色、皮薄肉脆。GB/T 19585-2008 规定果实可溶性固形物 18%-23%、总酸 0.4%-0.8%；特/一/二级 SSC≥20%/18%/16%、总酸≤0.6%/0.7%/0.8%。',bestFor:['家人日常吃','老人孩子吃','送人','烘焙榨汁'],story:'吐鲁番是我国古老葡萄产区之一，无核白兼作鲜食与制干。2026 年吐鲁番葡萄产业协会通知建议 7 月 1 日开园，按 GB/T 19970-2026《无核白葡萄》与 GB/T 19585-2008 分特级、一级、二级，开园参考、指导价分别≥12、10、8 元/kg（产地收购口径）。',pro:{ssc:'18%-23%（标准果实特性）；特/一/二级≥20%/18%/16%（GB/T 19585-2008）；2026 开园要求≥17%',ta:'0.4%-0.8%（标准果实特性）；特/一/二级≤0.6%/0.7%/0.8%',firmness:'标准未设硬度（GB/T 19585-2008 以粒重、穗重、SSC、总酸分级；感官描述“皮薄肉脆”）',ratio:'按特级门槛估算 ≥33.3（20%/0.6%）；按一级 ≥25.7（18%/0.7%）',sources:[{text:'GB/T 19585-2008《地理标志产品 吐鲁番葡萄》：无核白果实 SSC 18%-23%、总酸 0.4%-0.8%；特/一/二级 SSC≥20%/18%/16%、总酸≤0.6%/0.7%/0.8%；采收 7 月中旬-9 月下旬',level:'A'},{text:'吐鲁番市人民政府《关于〈2026年吐鲁番葡萄成熟季开园指导价格〉的通知》（2026-07-03，吐鲁番葡萄产业协会）：建议 7 月 1 日开园，参照 GB/T 19970-2026《无核白葡萄》，特/一/二级开园指导价≥12/10/8 元/kg',level:'A'},{text:'GB/T 19970-2026《无核白葡萄》（2026 年开园通知引用的国家标准）',level:'A'}],dataYear:'2008 国标 + 2026 开园指导价'},uncertainty:'国标数值是分级门槛，不等于每串实测；2026 指导价为产地开园收购参考，不是零售价；无核白粒小、皮薄易压伤，买回别堆压。'},
+{verifiedAt:'2026-12-26',id:'dunhuang',name:'敦煌葡萄',region:'甘肃省酒泉市敦煌市',regionShort:'甘肃·敦煌',mainVariety:'无核白、红地球',harvestNote:'无核白 8 月中旬-9 月上旬，红地球 9 月中旬-10 月上旬（2012 年第 222 号公告）',freshMonths:[8,9,10],storageMonths:[11,12,1],priceBand:2,priceNote:'整箱参考 40-100 元 / 2.5-5kg（市场常见区间，非官方数据）',profile:{sweet:4.5,sour:2.5,firm:4.2,aroma:3.5},tags:['脆甜','耐储运','果粉足','汁水足'],traits:'敦煌地处河西走廊西端，海拔 1100-1200 米，光热充足、昼夜温差大，祁连山冰雪融水灌溉。2012 年第 222 号公告保护品种为无核白与红地球：无核白含糖量 18%-23%、含酸量 0.3%-0.5%；红地球含糖量 17%-20%、含酸量 0.4%-0.6%，红地球耐贮耐运。',bestFor:['家人日常吃','送人','烘焙榨汁'],story:'2012 年原质检总局第 222 号公告批准“敦煌葡萄”实施地理标志产品保护；甘肃省地方标准 DB62/T 2387-2013 规范其质量。2022 年《寒旱农业科学》对敦煌红地球的评价显示：平均穗重 1225.6 g、单粒重 10.0 g、可溶性固形物 19.56%、可滴定酸 0.32%、果实硬度 4.1 kg/cm²。',pro:{ssc:'无核白 18%-23%，红地球 17%-20%（2012 年第 222 号公告）；2022 年评价红地球实测 19.56%',ta:'无核白 0.3%-0.5%，红地球 0.4%-0.6%（公告）；2022 年评价红地球实测 0.32%',firmness:'公告未设硬度；2022 年评价红地球实测 4.1 kg/cm²',ratio:'按公告门槛估算：红地球 ≥28.3（17%/0.6%），无核白 ≥36（18%/0.5%）；2022 年红地球实测估算约 61',sources:[{text:'原国家质量监督检验检疫总局 2012 年第 222 号公告《敦煌葡萄地理标志产品保护要求》：品种无核白、红地球；无核白含糖量 18%-23%、含酸量 0.3%-0.5%；红地球含糖量 17%-20%、含酸量 0.4%-0.6%；成熟期无核白 8 月中旬-9 月上旬、红地球 9 月中旬-10 月上旬',level:'A'},{text:'甘肃省地方标准 DB62/T 2387-2013《地理标志产品 敦煌葡萄》',level:'A'},{text:'《寒旱农业科学》2022《甘肃特色优势农产品——敦煌红地球葡萄系统评价》（甘肃省农业科学院）：平均穗重 1225.6 g、单粒重 10.0 g、可溶性固形物 195.6 g/kg、可滴定酸 3.2 g/kg、硬度 4.1 kg/cm²',level:'B'}],dataYear:'2012 公告 + 2013 地标 + 2022 评价'},uncertainty:'公告为保护门槛值；无核白与红地球熟期、口感差异大，买时问清品种；红地球较耐贮运，无核白皮薄易压伤；评价数据为当年样品均值，不代表每批。'},
+{verifiedAt:'2026-12-26',id:'dazeshan',name:'大泽山葡萄',region:'山东省青岛市平度市大泽山镇',regionShort:'山东·平度',mainVariety:'玫瑰香、金手指、泽香、红地球',harvestNote:'品种熟期接力，通常 9-10 月集中上市（标准未单列采收日期）',freshMonths:[9,10],storageMonths:[11],priceBand:2,priceNote:'整箱参考 50-110 元 / 2.5-5kg（市场常见区间，非官方数据）',profile:{sweet:4.5,sour:2.6,firm:4.5,aroma:4.6},tags:['玫瑰香浓','脆','风味足','很甜'],traits:'青岛平度大泽山传统葡萄产区。DB3702/T 24.2-2023 规定：玫瑰香紫红至紫黑、肉质稍脆多汁、浓玫瑰香味；金手指黄白色、硬而脆、冰糖和牛奶味；泽香金黄色、肉质脆、玫瑰香味；红地球艳红色、硬而脆、清甜。玫瑰香/金手指/泽香 SSC≥17%，红地球≥16%；标准未设总酸。',bestFor:['家人日常吃','送人','老人孩子吃','烘焙榨汁'],story:'大泽山葡萄获地理标志产品保护，民间有“西有吐鲁番，东有大泽山”之说。青岛市地方标准 DB3702/T 24.1-2023（生产技术规程）与 DB3702/T 24.2-2023（质量标准）对玫瑰香、金手指、泽香、红地球四个品种的感官、穗重、粒重和可溶性固形物作出规定。',pro:{ssc:'玫瑰香、金手指、泽香 ≥17%；红地球 ≥16%（DB3702/T 24.2-2023）',ta:'标准未设总酸',firmness:'标准未设硬度（感官描述：玫瑰香“肉质稍脆”、金手指“硬而脆”、泽香“肉质脆”、红地球“硬而脆”）',ratio:'标准未设固酸比，且无总酸要求，无法按标准计算',sources:[{text:'青岛市地方标准 DB3702/T 24.2-2023《地理标志产品 大泽山葡萄 第 2 部分：质量标准》（2023-11-26 实施）：玫瑰香/金手指/泽香 SSC≥17%、红地球≥16%，并规定穗重、粒重与感官特征；未设总酸与硬度',level:'A'},{text:'青岛市地方标准 DB3702/T 24.1-2023《地理标志产品 大泽山葡萄 第 1 部分：生产技术规程》（保护范围以第 4 章为准）',level:'A'}],dataYear:'2023 地方标准'},uncertainty:'四个品种风味差异很大（玫瑰香浓香、金手指脆甜、泽香玫瑰香、红地球清甜），购买时看清品种；标准未设总酸与硬度，口感描述来自感官标准；9-10 月为品种熟期与当地物候概括，具体以当年气候为准。'},
+{verifiedAt:'2026-12-26',id:'xiaoxian',name:'萧县葡萄',region:'安徽省宿州市萧县',regionShort:'安徽·萧县',mainVariety:'玫瑰香、巨峰、夏黑、醉金香、阳光玫瑰',harvestNote:'品种接力，通常 7-9 月成熟；标准要求按品种色香味适时采收',freshMonths:[7,8,9],storageMonths:[10],priceBand:1,priceNote:'整箱参考 30-70 元 / 2.5-5kg（市场常见区间，非官方数据）',profile:{sweet:4.3,sour:2.7,firm:4.1,aroma:4.3},tags:['玫瑰香','酸甜适口','风味足','很甜'],traits:'DB34/T 3333-2019 规定萧县葡萄果穗完整、松紧适度、果粒均匀、果肉细腻、糖酸比协调、酸甜适口；玫瑰香型包括玫瑰香、巨玫瑰、阳光玫瑰，巨峰系包括巨峰、夏黑、醉金香。理化指标：可溶性固形物≥15.0%，可滴定酸 0.3%-0.7%。',bestFor:['家人日常吃','送人','烘焙榨汁'],story:'萧县葡萄获地理标志产品保护。安徽省地方标准 DB34/T 3333-2019《地理标志产品 萧县葡萄》由萧县市场监督管理局提出，2019-07-01 发布、2019-09-01 实施；标准规定保护范围、立地条件、品种要求、栽培管理、感官与理化指标。',pro:{ssc:'≥15.0%（DB34/T 3333-2019）',ta:'0.3%-0.7%（DB34/T 3333-2019）',firmness:'标准未设硬度（感官描述“果肉细腻”）',ratio:'按门槛估算：21.4-50（15%/0.7% 至 15%/0.3%）',sources:[{text:'安徽省地方标准 DB34/T 3333-2019《地理标志产品 萧县葡萄》（2019-07-01 发布，2019-09-01 实施）：品种分玫瑰香型与巨峰系；SSC≥15.0%、可滴定酸 0.3%-0.7%；未设硬度',level:'A'},{text:'全国标准信息公共服务平台：DB34/T 3333-2019 备案号 65069-2019，起草单位萧县市场监督管理局、安徽省萧县园艺总场',level:'A'}],dataYear:'2019 地方标准'},uncertainty:'标准未分品种设置指标，一穗一风味；玫瑰香型与巨峰系差异大，买时问清品种；7-9 月为品种接力概括，标准只要求按品种成熟度采收；可滴定酸以柠檬酸还是酒石酸计应以标准文本为准，此处按标准原文数值呈现。'},
+{verifiedAt:'2026-12-26',id:'pujiang',name:'浦江葡萄',region:'浙江省金华市浦江县',regionShort:'浙江·浦江',mainVariety:'巨峰、夏黑、醉金香',harvestNote:'大棚品种接力，通常 7-9 月按 SSC 采收（DB3307/T 110-2020）',freshMonths:[7,8,9],storageMonths:[],priceBand:2,priceNote:'整箱参考 40-90 元 / 2.5-5kg（市场常见区间，非官方数据）',profile:{sweet:4.5,sour:2.4,firm:3.9,aroma:4.2},tags:['清甜多汁','皮薄','风味足','很甜'],traits:'浦江以大棚避雨栽培为主，主栽巨峰、夏黑、醉金香等。DB3307/T 110-2020 规定按 SSC 采收：巨峰≥18%、夏黑≥17%、醉金香≥17%；2025 年国家知识产权局第 640 号公告认定浦江葡萄地理标志产品：可溶性固形物≥17.8%、总酸≤0.8%。',bestFor:['家人日常吃','老人孩子吃','送人'],story:'浦江葡萄获国家知识产权局地理标志产品认定（公告第 640 号）。地方标准 DB3307/T 110-2020《“浦江葡萄”生产技术规程》规范大棚栽培、疏果与采收；公告明确品质指标：可溶性固形物≥17.8%、总酸≤0.8%。',pro:{ssc:'≥17.8%（第 640 号公告）；按品种采收门槛：巨峰≥18%、夏黑≥17%、醉金香≥17%（DB3307/T 110-2020）',ta:'≤0.8%（第 640 号公告）',firmness:'标准未设硬度（品种口感：巨峰多汁偏软、夏黑硬脆、醉金香软硬适中）',ratio:'按公告门槛估算 ≥22.3（17.8%/0.8%）',sources:[{text:'国家知识产权局地理标志产品认定公告第 640 号《浦江葡萄地理标志产品保护要求》：品种巨峰、夏黑、醉金香、巨峰优株等；可溶性固形物≥17.8%、总酸≤0.8%',level:'A'},{text:'金华市地方标准 DB3307/T 110-2020《“浦江葡萄”生产技术规程》：选择巨峰、夏黑、醉金香等品种；按 SSC 采收，巨峰≥18%、夏黑≥17%、醉金香≥17%；大棚避雨栽培',level:'A'},{text:'人民网上海频道《各种上海本地葡萄都是什么味道?应该怎么选?》（2024-07）：夏黑硬脆有草莓香、巨峰甜酸多汁、醉金香软硬适中带茉莉香、金手指硬脆冰糖牛奶味（品种通用描述，B 级）',level:'B'}],dataYear:'2020 地方标准 + 2025 地理标志公告'},uncertainty:'大棚栽培可提早上市，具体采收期随品种与当年温湿度变化；公告与 DB3307 指标为门槛值；巨峰、夏黑、醉金香口感差异明显；不耐久贮，建议 1-2 周内吃完。'},
+{verifiedAt:'2026-12-26',id:'binchuan',name:'宾川葡萄',region:'云南省大理白族自治州宾川县',regionShort:'云南·宾川',mainVariety:'阳光玫瑰、克瑞森',harvestNote:'大棚阳光玫瑰 4-5 月、露天阳光玫瑰 7-8 月；克瑞森 7-8 月',freshMonths:[4,5,7,8],storageMonths:[],priceBand:2,priceNote:'整箱参考 60-120 元 / 2.5-5kg（市场常见区间，非官方数据）',profile:{sweet:4.8,sour:1.7,firm:4.6,aroma:4.2},tags:['很甜','脆爽','无核','玫瑰香'],traits:'宾川地处金沙江干热河谷，昼夜温差可达 12-15℃，葡萄可错峰上市。全国名特优新（2025）宾川克瑞森实测：可溶性固形物 19.4%、总酸 0.488%、维生素C 11.9 mg/100g、花青素 17.1 mg/100g、平均单果重 7.4 g，果肉紧实无核；大理州农业农村局 2026 年公布宾川阳光玫瑰：可溶性固形物 18.3%、总酸 0.190%、固酸比 96.3、平均单粒重 15.5 g。',bestFor:['家人日常吃','送人','老人孩子吃'],story:'宾川是云南早熟鲜食葡萄主产区。克瑞森葡萄 2025 年入选全国名特优新农产品名录（农业农村部农产品质量安全中心，报告日期 2025-10-13）；阳光玫瑰入选大理州名特优新农产品展播（2026-09）。宾川县融媒体中心介绍：克瑞森 2004 年引入宾川，7 月上中旬成熟；阳光玫瑰 2014 年引入宾川，大棚 4-5 月、露天 7-8 月采收。',pro:{ssc:'克瑞森 19.4%（2025 全国名特优新实测）；阳光玫瑰 18.3%（大理州农业农村局 2026）',ta:'克瑞森 0.488%；阳光玫瑰 0.190%',firmness:'检测报告未列硬度；感官描述：克瑞森“果肉质地紧实、入口脆爽”、阳光玫瑰“脆爽”',ratio:'克瑞森按实测估算约 39.8（19.4%/0.488%）；阳光玫瑰官方公布固酸比 96.3',sources:[{text:'全国名特优新农产品名录收集登录信息系统《宾川克瑞森葡萄》（2025-10-13 评价鉴定报告）：可溶性固形物 19.4%、总酸 0.488%、维生素C 11.9 mg/100g、花青素 17.1 mg/100g、平均单果重 7.4 g；收获时间 7-8 月',level:'A'},{text:'大理州农业农村局《名特优新农产品——宾川阳光玫瑰葡萄》（2026-09，中共大理州委宣传部展播）：可溶性固形物 18.3%、总酸 0.190%、固酸比 96.3、平均单粒重 15.5 g；大棚 4-5 月、露天 7-8 月采收；0-4℃ 冷藏 10-15 天、常温 2-3 天',level:'A'},{text:'宾川县融媒体中心《宾川 15 个品种优质葡萄》（2026-04）：克瑞森 2004 年引入、7 月上中旬成熟；阳光玫瑰亲本安芸津 21 号×白南、2014 年引入宾川、大棚 6 月下旬上市（B 级，成熟期与州农业农村局口径略有差异，本页以州农业农村局 4-5 月大棚口径为准）',level:'B'}],dataYear:'2025 名特优新检测 + 2026 官方展播'},uncertainty:'克瑞森与阳光玫瑰风味、熟期不同；检测为当年样品实测，批次有差异；阳光玫瑰大棚 4-5 月与露天 7-8 月为官方展播口径，个别报道写 6 月下旬，买时以当年实际成熟度为准；葡萄沾水易腐烂掉粒，买回不水洗冷藏、尽快吃。'}
+];
+const GRAPE_MONTHS=[{m:1,s:'小寒 · 大寒',l:'鲜葡萄淡季，多为冷库红提、克瑞森尾货或进口提子；看果梗青绿、果粉完整，别买掉粒渗汁的。'},{m:2,s:'立春 · 雨水',l:'春节前后礼盒葡萄多为冷库红地球或进口提子；葡萄怕压，买回冷藏并尽快吃。'},{m:3,s:'惊蛰 · 春分',l:'大棚早熟葡萄萌芽，市面仍以冷库/进口为主；想吃鲜果可等 4 月宾川大棚阳光玫瑰。'},{m:4,s:'清明 · 谷雨',l:'云南宾川大棚阳光玫瑰开始采收，是全国最早的一批鲜食葡萄；买回先冷藏。'},{m:5,s:'立夏 · 小满',l:'宾川大棚阳光玫瑰尾声，注意价格与批次；早熟夏黑尚未大量上市。'},{m:6,s:'芒种 · 夏至',l:'葡萄开花坐果期，市面鲜果少；冷库红地球要检查果梗是否干枯、果粒是否掉粒。'},{m:7,s:'小暑 · 大暑',l:'吐鲁番无核白 7 月 1 日开园，宾川克瑞森与露天阳光玫瑰上市，鲜食葡萄季开启。'},{m:8,s:'立秋 · 处暑',l:'吐鲁番无核白、敦煌无核白、宾川露天阳光玫瑰集中上市；高温天买回先冷藏。'},{m:9,s:'白露 · 秋分',l:'吐鲁番尾季，大泽山玫瑰香/金手指、敦煌红地球、萧县与浦江品种接力；果粉完整是新鲜标志。'},{m:10,s:'寒露 · 霜降',l:'敦煌红地球、大泽山晚熟红地球收尾，鲜食葡萄进入尾声；果梗变褐、掉粒的不要囤。'},{m:11,s:'立冬 · 小雪',l:'鲜葡萄淡季，以冷库红地球与进口提子为主；冷藏别水洗，吃多少洗多少。'},{m:12,s:'大雪 · 冬至',l:'冬季礼盒葡萄多为冷库红地球；挑果梗青绿、果粒紧实不脱粒的，礼盒注意净重与品种标注。'}];
+const GRAPE_SEASON=[{id:'binchuan',label:'宾川葡萄',win:'大棚 4-5 月 / 露天 7-8 月'},{id:'tlf',label:'吐鲁番葡萄',win:'7 月上旬 - 9 月'},{id:'pujiang',label:'浦江葡萄',win:'7 月 - 9 月（大棚）'},{id:'xiaoxian',label:'萧县葡萄',win:'7 月 - 9 月'},{id:'dunhuang',label:'敦煌葡萄',win:'8 月中旬 - 10 月上旬'},{id:'dazeshan',label:'大泽山葡萄',win:'9 月 - 10 月'}];
+const GRAPE_CULTURE=[
+{id:'grapeZhangqian',bid:'',type:'史料',t:'张骞通西域与葡萄入中原',x:'《史记·大宛列传》载大宛“以蒲陶为酒……汉使取其实来，于是天子始种苜蓿、蒲陶肥饶地”。葡萄（蒲陶）经西域传入中原，葡萄园与葡萄酒随之出现在汉代记述中。',src:'西汉 · 司马迁《史记·大宛列传》'},
+{id:'grapeLiangzhou',bid:'',type:'文学',t:'“葡萄美酒夜光杯”',x:'唐 · 王翰《凉州词》：“葡萄美酒夜光杯，欲饮琵琶马上催。”葡萄与葡萄酒是唐代边塞诗中的常见意象，也印证了葡萄栽培与酿酒在西域地区的普及。',src:'唐 · 王翰《凉州词》'},
+{id:'grapeTurpan',bid:'tlf',type:'科学',t:'火洲吐鲁番：无核白与开园指导价',x:'吐鲁番年日照约 2912-3062 小时、年降水约 8-28 毫米，天山冰雪融水灌溉，利于糖分积累。GB/T 19585-2008 规定无核白可溶性固形物 18%-23%、总酸 0.4%-0.8%；2026 年吐鲁番葡萄产业协会发布开园指导价：特级≥12 元/kg、一级≥10 元/kg、二级≥8 元/kg，建议 7 月 1 日开园。',src:'GB/T 19585-2008《地理标志产品 吐鲁番葡萄》；吐鲁番市人民政府《关于〈2026年吐鲁番葡萄成熟季开园指导价格〉的通知》（2026-07-03）'},
+{id:'grapeDunhuang',bid:'dunhuang',type:'史料',t:'丝路重镇敦煌的无核白与红地球',x:'敦煌地处河西走廊西端、古丝绸之路要冲，光热充足、昼夜温差大，是葡萄栽培的适宜区。2012 年第 222 号公告批准“敦煌葡萄”地理标志保护，保护品种为无核白与红地球：无核白含糖量 18%-23%、含酸量 0.3%-0.5%；红地球含糖量 17%-20%、含酸量 0.4%-0.6%。',src:'原国家质量监督检验检疫总局 2012 年第 222 号公告；甘肃省地方标准 DB62/T 2387-2013；《寒旱农业科学》2022 年敦煌红地球系统评价'},
+{id:'grapeDazeshan',bid:'dazeshan',type:'农谚',ev:'C',t:'“西有吐鲁番，东有大泽山”',x:'山东平度大泽山是传统玫瑰香葡萄产区，民间以“西有吐鲁番，东有大泽山”形容两大葡萄产区。当地标准 DB3702/T 24.2-2023 收录玫瑰香、金手指、泽香、红地球四个品种：玫瑰香浓玫瑰香、金手指冰糖牛奶味、红地球清甜；前三者 SSC≥17%，红地球≥16%。',folk:'西有吐鲁番，东有大泽山。',now:'是产区口碑的民间说法，不是品种或等级标准；大泽山葡萄的品质与等级以 DB3702/T 24.2-2023 及包装标注为准。',src:'民间农谚（口口相传）；青岛市地方标准 DB3702/T 24.2-2023《地理标志产品 大泽山葡萄 第 2 部分：质量标准》'},
+{id:'grapeBinchuan',bid:'binchuan',type:'科学',ev:'B',t:'金沙江干热河谷：宾川早熟葡萄',x:'宾川地处金沙江干热河谷，昼夜温差可达 12-15℃，葡萄可错峰上市：大棚阳光玫瑰 4-5 月采收、露天 7-8 月，克瑞森 7-8 月。全国名特优新 2025 年检测：克瑞森可溶性固形物 19.4%、总酸 0.488%；大理州农业农村局 2026 年公布阳光玫瑰可溶性固形物 18.3%、总酸 0.190%。',src:'全国名特优新农产品名录（宾川克瑞森葡萄，2025）；大理州农业农村局（2026-09，宾川阳光玫瑰葡萄）'},
+{id:'grapeQixi',bid:'',type:'民俗',ev:'C',t:'七夕葡萄架下“听悄悄话”',x:'民间传说七夕夜牛郎织女在葡萄架下相会，蹲在葡萄架旁能听见两人说话。这是七夕乞巧习俗的地方变体，多见于当代民俗记述，未见古籍出处。',folk:'七夕晚上在葡萄架下听牛郎织女说悄悄话。',now:'是七夕的浪漫想象，没有科学依据，葡萄架也不会传声；当作节日文化趣闻即可，别把传说当事实。',src:'民间口传与当代七夕民俗记述（无典籍出处，按 C 级民俗收录）'}
+];
+const GRAPE_BASELINE=[
+{key:'energy',n:'能量',v:'约 184 kJ（约 44 kcal）',note:'能量密度不高，但葡萄一口一个，很容易在聊天时吃多。',level:'A',src:'中国食物成分表（标准版第 6 版），中国疾控中心营养与健康所，2018——葡萄（均值）'},
+{key:'water',n:'水分',v:'约 88.7 g',note:'含水量高，口感多汁；但不能替代喝水。',level:'A',src:'同上'},
+{key:'carb',n:'碳水化合物',v:'约 10.3 g',note:'以葡萄糖、果糖为主，消化吸收快；控糖人群要算进一天水果总量。',level:'A',src:'同上'},
+{key:'fiber',n:'膳食纤维',v:'约 0.4 g',note:'纤维主要在果皮里，吐皮吃会损失大部分纤维与多酚。',level:'A',src:'同上'},
+{key:'vc',n:'维生素C',v:'约 4.0 mg',note:'在常见水果中偏低，不夸大；鲜枣、猕猴桃远高于葡萄。',level:'A',src:'同上'},
+{key:'poly',n:'多酚类（原花青素、白藜芦醇等）',v:'主要存在于果皮与籽',note:'吃葡萄吐皮会损失大部分多酚；葡萄酒不能替代鲜果，且酒精有害健康。',level:'B',src:'葡萄多酚公开综述与《中国居民膳食指南（2022）》'},
+{key:'gi',n:'血糖生成指数（GI）',v:'约 53（低 GI 范围）',note:'品种、成熟度与份量都会影响血糖反应；一次建议 100-150 g。',level:'A',src:'Atkinson FS, Foster-Powell K, Brand-Miller JC. International Tables of Glycemic Index and Glycemic Load Values: 2008. Diabetes Care, 2008, 31(12): 2281-2283'}
+];
+const GRAPE_PERSONAS=[
+{id:'grape_family',emoji:'👨‍👩‍👧',name:'全家日常',focus:['水分 88.7g','能量约 44kcal','膳食纤维 0.4g'],summary:'葡萄水分高、能量不算高，但糖以葡萄糖、果糖为主，入口又方便，很容易一盆接一盆。买回家按小碗分装，比整串放着更不容易吃超。',recommends:[{id:'tlf',reason:'无核白皮薄肉脆、清甜少酸，老人孩子都好入口。'},{id:'dazeshan',reason:'玫瑰香/金手指香气足，一家人分着吃有记忆点。'},{id:'xiaoxian',reason:'玫瑰香型与巨峰系都有，酸甜适口、价格带更亲民。'}],tips:['吃多少洗多少，洗过的当天吃完','整串流水冲洗后摘粒，别把整串泡水里','一天水果 200-350g，葡萄别当零食无限吃'],caution:'本页为常识性参考，不构成营养处方。'},
+{id:'grape_elder',emoji:'👴',name:'老人孩子 / 牙口不好',focus:['无核好入口','果粒软硬','防噎呛'],summary:'无核白、夏黑等无核品种更适合老人和孩子；但葡萄圆滑、整粒入口有噎呛风险，低龄儿童一定要对半切或切四瓣，不要整粒喂。',recommends:[{id:'tlf',reason:'无核白无核、皮薄肉脆，甜度高、酸度低。'},{id:'dunhuang',reason:'无核白清香爽口；红地球粒大肉脆，可切片给大孩子。'},{id:'pujiang',reason:'夏黑无核硬脆、醉金香软硬适中，可按咀嚼能力选。'}],tips:['低龄儿童对半切或切四瓣，坐稳后再吃','老人牙口不好可选夏黑、无核白，或做成葡萄泥','别在跑跳、躺卧时吃整粒葡萄'],caution:'吞咽困难、术后或戴假牙人群请遵医嘱处理食物质地；整粒葡萄对低龄儿童有噎呛风险。'},
+{id:'grape_slim',emoji:'⚖️',name:'控糖减脂人群',focus:['GI 约 53','碳水 10.3g/100g','份量控制'],summary:'葡萄 GI 约 53、属于低 GI 范围，但糖吸收快、又好吃，关键在份量：一次 100-150g（约一小碗 10-15 颗大粒），放在两餐之间吃。',recommends:[{id:'tlf',reason:'无核白粒小，按颗数容易控制；甜度高，别一次吃一整串。'},{id:'dunhuang',reason:'红地球粒大肉脆，慢慢吃有满足感。'},{id:'binchuan',reason:'克瑞森无核脆爽；阳光玫瑰甜度更高，份量要更紧。'}],tips:['一次 100-150g，别抱盆吃','不喝葡萄汁：纤维少、糖吸收更快','搭配无糖酸奶或一小把坚果，别和甜饮料一起吃'],caution:'糖尿病患者的份量与时机应结合血糖监测，遵内分泌科或临床营养师意见。'},
+{id:'grape_gift',emoji:'🎁',name:'送礼待客',focus:['果粉完整','果梗青绿','穗形与净重'],summary:'葡萄礼盒看三样：果梗青绿、果粉完整、果粒紧实不掉粒；品种名与净重要写清楚。礼盒包装好看不等于更好吃，送人前先看是否耐放。',recommends:[{id:'dazeshan',reason:'金手指/玫瑰香香气有辨识度，适合送喜欢风味的人。'},{id:'binchuan',reason:'阳光玫瑰、克瑞森甜度高、卖相好；注意早熟批次价格高。'},{id:'dunhuang',reason:'红地球耐贮运、穗形大，礼盒表现稳。'}],tips:['看果梗是否青绿、果粉是否被摸花','看净重与品种标注，别只看盒子大小','收到后别闷在礼盒里，冷藏/阴凉处摊开'],caution:'价格参考为市场常见区间，非官方数据；礼盒价格波动大，以门店明码标价为准。'}
+];
+const GRAPE_VARIETIES={intro:'葡萄的“脆”和“香”主要看品种：巨峰偏多汁甜酸，夏黑无核硬脆，阳光玫瑰脆甜带玫瑰香，玫瑰香/泽香香气浓，无核白皮薄肉脆，红地球粒大耐储，克瑞森无核晚熟，金手指清甜脆爽。先按口感和无核偏好选品种，再看产区与品牌。',items:[
+{name:'巨峰',mature:'中熟 · 7-9 月（因设施/露地与产区而异）',origin:'日本选育的四倍体欧美杂交种，粒大、果皮紫黑、果粉多；我国南北方广泛栽培，浦江、萧县等地标准将其列为主栽或适宜品种。',taste:'果粒大、果肉软而多汁，甜酸平衡、带草莓样香气；完熟后偏软，不耐挤压。',region:'浙江浦江、安徽萧县、辽宁、河北等',tips:'认果粉完整、果梗青绿；喜欢多汁软甜的可放一两天再吃；怕压，买回别堆叠。',sources:[{text:'金华市地方标准 DB3307/T 110-2020《“浦江葡萄”生产技术规程》：选择巨峰、夏黑、醉金香等品种，巨峰按 SSC≥18% 采收',level:'A'},{text:'安徽省地方标准 DB34/T 3333-2019《地理标志产品 萧县葡萄》：巨峰系列为适宜品种',level:'A'},{text:'人民网上海频道（2024-07）：巨峰中熟、果皮紫黑、果粉多、味甜酸、有草莓香味、单粒重 11-13g（B 级品种通用描述）',level:'B'}]},
+{name:'夏黑',mature:'早熟 · 6 月底-8 月（设施栽培可提早）',origin:'原产日本的三倍体欧美杂交种，无核、早熟；我国设施栽培广泛，浦江、萧县标准将其列为适宜品种。',taste:'果皮紫黑、无核；果肉硬脆、汁多，甜度高，带草莓香味；比巨峰更紧实耐放。',region:'浙江浦江、安徽萧县、上海、江苏等',tips:'选无核、果粒紧实、果粉完整的；硬脆无核适合孩子；不耐久放，1-2 周内吃完。',sources:[{text:'金华市地方标准 DB3307/T 110-2020《“浦江葡萄”生产技术规程》：夏黑按 SSC≥17% 采收',level:'A'},{text:'安徽省地方标准 DB34/T 3333-2019：夏黑为巨峰系列适宜品种',level:'A'},{text:'人民网上海频道（2024-07）：夏黑早熟、果皮紫黑、无核、果肉硬脆、草莓香味、SSC 一般可达 18% 以上（B 级）',level:'B'}]},
+{name:'阳光玫瑰',mature:'中晚熟 · 宾川大棚 4-5 月、露天 7-8 月；其他产区 8-9 月',origin:'日本选育的欧美杂交种，亲本为安芸津 21 号×白南；2014 年引入宾川试种推广。',taste:'果粒椭圆、黄绿色有光泽；果肉鲜脆多汁、皮薄，甜度高，带淡淡玫瑰香；不耐压、易掉粒。',region:'云南宾川、安徽萧县、全国多地',tips:'看果粒是否紧实、果粉是否完整；甜度高，控糖人群控制份量；礼盒注意是否过度包装。',sources:[{text:'大理州农业农村局《名特优新农产品——宾川阳光玫瑰葡萄》（2026-09）：可溶性固形物 18.3%、总酸 0.190%、固酸比 96.3、平均单粒重 15.5g；大棚 4-5 月、露天 7-8 月采收',level:'A'},{text:'宾川县融媒体中心（2026-04）：阳光玫瑰亲本安芸津 21 号×白南，2014 年引入宾川试种推广',level:'B'},{text:'安徽省地方标准 DB34/T 3333-2019：阳光玫瑰为玫瑰香型适宜品种',level:'A'}]},
+{name:'玫瑰香',mature:'中熟 · 8-9 月（大泽山通常 9 月）',origin:'欧亚种，中熟，浓郁玫瑰香味；大泽山、萧县标准均将其列为玫瑰香型主栽品种。',taste:'果粒椭圆形、紫红至紫黑；肉质稍脆多汁，浓玫瑰香味，甜度高、风味足。',region:'山东平度大泽山、安徽萧县、河北等',tips:'香气是最大识别点；选果粉完整、果粒不脱落的；香气浓，别和清淡品种混吃。',sources:[{text:'青岛市地方标准 DB3702/T 24.2-2023《地理标志产品 大泽山葡萄 第 2 部分：质量标准》：玫瑰香紫红至紫黑、肉质稍脆多汁、浓玫瑰香味；SSC≥17%、穗重 300-500g、粒重≥5g',level:'A'},{text:'安徽省地方标准 DB34/T 3333-2019：玫瑰香为玫瑰香型主栽品种',level:'A'}]},
+{name:'无核白',mature:'早中熟 · 吐鲁番 7 月-9 月；敦煌 8 月中旬-9 月上旬',origin:'欧亚种无核品种，吐鲁番、敦煌的传统主栽与地理标志保护品种，兼作鲜食与制干。',taste:'果粒小、椭圆形、黄绿色；皮薄肉脆、无核，清甜爽口，汁多；粒小但风味集中。',region:'新疆吐鲁番、甘肃敦煌、内蒙古等',tips:'看果穗是否完整、果粒是否饱满不皱；粒小不压秤，买盒装注意净重；皮薄易压伤。',sources:[{text:'GB/T 19585-2008《地理标志产品 吐鲁番葡萄》：无核白 SSC 18%-23%、总酸 0.4%-0.8%；特/一/二级 SSC≥20%/18%/16%、总酸≤0.6%/0.7%/0.8%；采收 7 月中旬-9 月下旬',level:'A'},{text:'原质检总局 2012 年第 222 号公告《敦煌葡萄地理标志产品保护要求》：无核白含糖量 18%-23%、含酸量 0.3%-0.5%，8 月中旬-9 月上旬成熟',level:'A'},{text:'吐鲁番市人民政府《2026 年吐鲁番葡萄成熟季开园指导价格的通知》：7 月 1 日开园，特/一/二级≥12/10/8 元/kg',level:'A'}]},
+{name:'红地球（红提）',mature:'晚熟 · 9 月中旬-10 月上旬',origin:'欧亚种晚熟品种，粒大、肉脆、耐贮运；敦煌地理标志保护品种，大泽山标准列为适宜品种。',taste:'果粒大、圆至椭圆、艳红色；果皮中厚、果肉硬而脆、清甜多汁，耐贮运。',region:'甘肃敦煌、山东平度、新疆、云南宾川等',tips:'选果粒紧实、果粉完整、果梗青绿的；耐放，买回冷藏可存数周；果粒大，按颗吃容易超量。',sources:[{text:'原质检总局 2012 年第 222 号公告《敦煌葡萄地理标志产品保护要求》：红地球含糖量 17%-20%、含酸量 0.4%-0.6%；9 月中旬-10 月上旬成熟；粒重 10-25g、耐贮耐运',level:'A'},{text:'青岛市地方标准 DB3702/T 24.2-2023：红地球艳红色、肉质硬而脆、清甜；SSC≥16%、穗重 700-1000g、粒重≥12g',level:'A'},{text:'《寒旱农业科学》2022：敦煌红地球平均穗重 1225.6g、单粒重 10.0g、SSC 19.56%、可滴定酸 0.32%、硬度 4.1 kg/cm²',level:'B'}]},
+{name:'金手指',mature:'中熟 · 7 月下旬-9 月（大泽山通常 9 月）',origin:'欧亚种，大泽山标准品种；果形长椭圆形、略弯曲呈弓状，中熟。',taste:'果皮黄白色、果粒奇特美观；果肉硬而脆、清甜，有冰糖和牛奶味；甜度高、香气淡雅。',region:'山东平度大泽山、上海、江苏等',tips:'认弓状果形、黄白色；硬脆清甜，适合喜欢清爽口感的人；果粒中等，别和玫瑰香混淆。',sources:[{text:'青岛市地方标准 DB3702/T 24.2-2023：金手指黄白色、长圆锥形、长椭圆形弓状、肉质硬而脆、冰糖和牛奶味；SSC≥17%、穗重 300-500g、粒重≥6g',level:'A'},{text:'人民网上海频道（2024-07）：金手指早熟、果粒长椭圆形略弯曲呈弓状、果皮金黄色、果肉硬、有冰糖味和牛奶味、SSC 可达 18% 以上（B 级）',level:'B'}]},
+{name:'醉金香',mature:'早中熟 · 7-8 月',origin:'欧美杂交种，早中熟；浦江、萧县标准将其列为适宜品种，果皮黄绿色、有茉莉香味。',taste:'果粒大、黄绿色；果皮薄、肉质软硬适中、多汁，带淡淡茉莉香味，甜度高、酸度低。',region:'浙江浦江、安徽萧县、上海、江苏等',tips:'选果皮黄绿透亮、果粒紧实的；皮薄多汁，轻拿轻放；香气淡，适合不喜欢浓玫瑰香的人。',sources:[{text:'金华市地方标准 DB3307/T 110-2020《“浦江葡萄”生产技术规程》：醉金香按 SSC≥17% 采收',level:'A'},{text:'安徽省地方标准 DB34/T 3333-2019：醉金香为巨峰系列适宜品种',level:'A'},{text:'人民网上海频道（2024-07）：醉金香早熟、果皮黄绿色、肉质软硬适中、淡淡茉莉香味、SSC 一般可达 17% 以上（B 级）',level:'B'}]},
+{name:'克瑞森（无核）',mature:'晚熟 · 7-8 月（宾川）',origin:'欧亚种晚熟无核品种，2004 年引入宾川；宾川克瑞森葡萄 2025 年入选全国名特优新农产品名录。',taste:'果粒椭圆至卵圆形、果皮红润有光泽；果肉紧实、无核、脆爽多汁，甜而不腻，带果香与甜香。',region:'云南宾川、新疆、山东等',tips:'认无核、果粒紧实、果粉自然；脆爽耐运，适合带出门；检测糖度高，注意份量。',sources:[{text:'全国名特优新农产品名录《宾川克瑞森葡萄》（2025-10-13 评价鉴定报告）：可溶性固形物 19.4%、总酸 0.488%、维生素C 11.9mg/100g、花青素 17.1mg/100g、平均单果重 7.4g；收获 7-8 月',level:'A'},{text:'宾川县融媒体中心（2026-04）：克瑞森 2004 年引入宾川、7 月上中旬成熟、果肉脆能切片、无核',level:'B'}]},
+{name:'泽香',mature:'中晚熟 · 9 月（大泽山）',origin:'大泽山标准收录品种，金黄色、肉质脆、带玫瑰香味；是山东平度传统品种之一。',taste:'果粒卵圆形、金黄色；肉质脆、多汁，玫瑰香味明显，甜酸适口。',region:'山东平度大泽山、胶东半岛',tips:'认金黄色、玫瑰香；比玫瑰香果粒大、香气清雅；不耐压，买回轻放。',sources:[{text:'青岛市地方标准 DB3702/T 24.2-2023：泽香金黄色、圆锥形、卵圆形、肉质脆、玫瑰香味；SSC≥17%、穗重 400-600g、粒重≥7g',level:'A'}]}
+]};
+const GRAPE_BRAND_VARIETIES={
+ tlf:['无核白'],dunhuang:['无核白','红地球（红提）'],dazeshan:['玫瑰香','金手指','泽香','红地球（红提）'],xiaoxian:['玫瑰香','巨峰','夏黑','醉金香','阳光玫瑰'],pujiang:['巨峰','夏黑','醉金香'],binchuan:['阳光玫瑰','克瑞森（无核）']
+};const GRAPE_Q={
+ textureTitle:'吃葡萄的时候，你更喜欢果肉的——',
+ textureProTitle:'你偏好的葡萄果肉质地（脆度 / 汁液感）？',
+ textureHint:'葡萄看“脆爽紧实”还是“偏软多汁”',
+ textureProHint:'专业维度：葡萄按果肉脆度与汁液感区分，红地球/克瑞森偏脆，巨峰完熟后偏软，夏黑/无核白脆嫩',
+ textureRef:'葡萄质地评价常用果肉脆度、汁液感与果皮厚度等指标；本题沿用水果感官研究范式（Harker 等，2008 基于苹果），GB/T 47149-2026《农产品等级规格 鲜食葡萄》按穗重、粒重、SSC、TA 分级，未设硬度指标，不把苹果硬度数值套用到葡萄。',
+ opt:{'hard':'脆爽紧实、咬开脆响（红地球、克瑞森）','crisp':'脆嫩多汁、不用太硬（夏黑、无核白）','soft':'偏软多汁、甜味足（巨峰放软）','脆硬有嚼劲':'脆爽紧实','软面沙甜':'偏软多汁'},
+ proOpt:{'hard':'高脆度（红地球 / 克瑞森）','crisp':'中高脆度、多汁（夏黑 / 无核白）','soft':'低脆度、多汁（巨峰完熟）','脆硬有嚼劲':'高脆度','软面沙甜':'低脆度'}
+};
+const GRAPE_TIMELINE=[{e:'汉代',x:'《史记·大宛列传》载汉使取蒲陶（葡萄）实来，天子始种苜蓿、蒲陶肥饶地，葡萄经西域传入中原。',t:'史料'},{e:'唐代',x:'王翰《凉州词》“葡萄美酒夜光杯，欲饮琵琶马上催”，葡萄与葡萄酒成为边塞诗常见意象。',t:'文学'},{e:'2008',x:'GB/T 19585-2008《地理标志产品 吐鲁番葡萄》实施，规定无核白 SSC 18%-23%、总酸 0.4%-0.8% 与特/一/二级指标。',t:'史料'},{e:'2012',x:'原质检总局 2012 年第 222 号公告批准“敦煌葡萄”实施地理标志产品保护。',t:'史料'},{e:'2019',x:'安徽省地方标准 DB34/T 3333-2019《地理标志产品 萧县葡萄》实施（SSC≥15.0%、可滴定酸 0.3%-0.7%）。',t:'史料'},{e:'2023',x:'青岛市地方标准 DB3702/T 24.2-2023《地理标志产品 大泽山葡萄 第 2 部分：质量标准》实施。',t:'史料'},{e:'2025',x:'国家知识产权局公告第 640 号认定浦江葡萄地理标志产品；宾川克瑞森葡萄入选全国名特优新农产品名录。',t:'当下'},{e:'2026',x:'GB/T 47149-2026《农产品等级规格 鲜食葡萄》发布；吐鲁番葡萄产业协会建议 7 月 1 日开园并发布开园指导价。',t:'当下'}];
 const FRUITS={
 apple:{name:'苹果',emoji:'🍎',brands:BRANDS,cap:{luochuan:3,yantai:3,akesu:2,jingning:3,lingbao:2,huaniu:1,qingyang:3,zhaotong:2,yanyuan:3,jixian:3},months:MONTHS,season:SEASON,culture:CULTURE,baseline:BASELINE,personas:PERSONAS,
 proStd:'GB/T 10651-2026《鲜苹果》（2026-09-01 实施）按品种规定理化指标。',acid:'苹果酸',acidNote:'苹果主要有机酸',storeNote:'气调库 0-1℃ 为常见商业贮藏；低温抑制呼吸与软化；糖心果不耐长期冷藏（山梨醇重新分布）。',
@@ -1323,6 +1387,8 @@ proStd:'GB/T 12947-2008《鲜柑橘》与 GB/T 21488-2025《脐橙》按品种/�
 q:{textureTitle:'吃柑橘的时候，你更喜欢果肉的——',textureProTitle:'你偏好的柑橘果肉质地（紧实度 / 化渣感）？',textureHint:'柑橘看“紧实脆嫩”还是“软嫩化渣”',textureProHint:'专业维度：果肉紧实度与化渣感是柑橘接受度的重要质地指标',textureRef:'柑橘质地评价常用果肉紧实度、化渣性（汁胞解体难易）与汁液量等指标；本题沿用水果感官研究范式（Harker 等，2008 基于苹果），不直接套用苹果的硬度数值区间（kgf/cm²）。',opt:{'hard':'脆嫩紧实、汁胞饱满有嚼劲','crisp':'脆嫩化渣就好，不用太硬','soft':'喜欢软嫩多汁、入口化渣的','脆硬有嚼劲':'脆嫩紧实','软面沙甜':'软嫩化渣'},proOpt:{'hard':'高果肉紧实度 · 化渣感强（脆嫩紧实）','crisp':'中等紧实度 · 汁胞充盈（脆嫩化渣）','soft':'低紧实度 · 果肉软嫩多汁（入口化渣）','脆硬有嚼劲':'高果肉紧实度','软面沙甜':'低紧实度 / 软化质地'}}},
 peach:{name:'桃',emoji:'🍑',brands:PEACH_BRANDS,cap:{pinggu:1,yangshan:0,fenghua:0,longquanyi:0,yanling:1,feicheng:1,fengxian:1,lianping:1},months:PEACH_MONTHS,season:PEACH_SEASON,culture:PEACH_CULTURE,baseline:PEACH_BASELINE,personas:PEACH_PERSONAS,timeline:PEACH_TIMELINE,
 proStd:'桃无统一国家产品标准，按地理标志公告、地方标准与团体标准执行（DB11/T 396-2016、DB31/T 488-2019、DB5101/T 235-2025、DB4416/T 41-2025 等）；贮藏见 GB/T 26904-2020。',acid:'苹果酸',acidNote:'桃主要有机酸（标准多以苹果酸计总酸，部分按可滴定酸计）',softWord:'软',softLabel:'偏软',firmLabel:'脆度',firmNote:'（桃的硬度因品种差异很大：GB/T 26904-2020 对贮藏用桃要求硬度≥5.5 kg/cm²，肥城桃 T/SDYY 102-2022 设白里≥5.0、红里≥4.0 kg/cm²；其余多数桃地标/团标只设 SSC 与总酸，未设项按“标准未设”标注，0-5 分仅为风格参考。）',storeNote:'GB/T 26904-2020：库温 0-1℃、RH 90%-95%、O2 5%-10%、CO2 5%-10%，贮藏用果硬度≥5.5 kg/cm²，分短期冷藏/中期 MA/长期 CA；家庭做法：软桃 0-2℃ 冷藏 1-2 天，硬桃/脆桃常温 3-5 天，不建议刚买即冷藏（上海市市场监管局 2026-07）。',storeMV:'商业冷藏 0-1℃（GB/T 26904-2020）',q:PEACH_Q},
+grape:{name:'葡萄',emoji:'🍇',brands:GRAPE_BRANDS,cap:{tlf:1,dunhuang:2,dazeshan:1,xiaoxian:1,pujiang:0,binchuan:0},months:GRAPE_MONTHS,season:GRAPE_SEASON,culture:GRAPE_CULTURE,baseline:GRAPE_BASELINE,personas:GRAPE_PERSONAS,timeline:GRAPE_TIMELINE,
+proStd:'GB/T 47149-2026《农产品等级规格 鲜食葡萄》按巨峰、红地球、夏黑等 10 个品种规定等级规格；GB/T 19585-2008《地理标志产品 吐鲁番葡萄》与各地理标志公告/地方标准按品牌规定理化指标。',acid:'总酸（计酸基准因标准而异）',acidNote:'葡萄主要有机酸（标准多写总酸或可滴定酸，酒石酸/柠檬酸计随标准而异）',firmLabel:'脆度',softWord:'软',softLabel:'偏软',firmNote:'（葡萄标准未设果实硬度：GB/T 19585-2008、DB3702/T 24.2-2023、DB34/T 3333-2019、DB3307/T 110-2020 及地理标志公告均未设硬度项，0-5 分仅为编辑风格参考；脆度来自品种感官描述与 2022 年敦煌红地球单篇评价硬度 4.1 kg/cm²，不套用苹果硬度区间。）',storeNote:'葡萄采后怕失水、掉粒与霉菌：买回不水洗、保留果粉，冷藏 0-4℃、RH 90%-95%（DB31/T 1441.1-2023）；宾川阳光玫瑰 0-4℃ 可放 10-15 天、常温 2-3 天（大理州农业农村局 2026）；别和苹果、香蕉等释放乙烯的水果混放。',q:GRAPE_Q},
 };
 /* ================= 品种科普（P2-2，v1.7）：常见品种的来源、成熟期、口感、产区、选购提示与来源 ================= */
 const VARIETIES={
@@ -1366,14 +1432,16 @@ citrus:{intro:'柑橘家族“橙、橘、柑”三类在同一个货架上：�
 {name:'爱媛38号（果冻橙）',mature:'早熟-中熟 · 11月上旬（可留树至次年1月前后）',origin:'原产日本爱媛县，由南香柑×西子香杂交选育；1998 年四川丹棱从日本引回 30 多个品种试种，爱媛38号是其中之一，后因皮薄多汁、口感似果冻被称“果冻橙”。',taste:'果实圆形或卵圆形，单果重 200-300g；果皮深橙色、光滑且薄；果肉细嫩化渣、汁水极多、无核，可溶性固形物≥11%，酸甜适口。',region:'四川眉山丹棱、成都周边等，浙江、重庆等地引种',tips:'皮薄多汁，稍用力就会“徒手榨汁”；买回轻拿轻放、尽快吃；注意与爱媛编号 28 的品种区分：两者亲本不同，别买错；“果冻橙”是它的常见商品俗称。',sources:[{text:'眉山市团体标准 T/MSAH 002-2020《眉山春橘》：爱媛38号由南香柑和西子香杂交后代选出，果圆形或卵圆形、深橙色、无核，SSC≥11%、单果重 200-300g、成熟期 11 月上旬',level:'A'},{text:'《农民日报》（2021-12-08）《丹棱“果冻橙”的甜蜜之旅》：1998 年丹棱谭后根团队从日本带回 30 多个品种试种，爱媛38号是其中之一',level:'B'},{text:'观察者网（2022-08-04）：爱媛38号为南香×西子香，皮薄可手剥、汁水丰沛、口感接近果冻，俗称“果冻橙”',level:'B'}]},
 {name:'不知火（丑橘、丑柑）',mature:'晚熟 · 2月中旬-3月（可留树至4月中下旬）',origin:'日本农林水产省果树试验场口之津支场 1972 年以清见×中野3号椪柑杂交育成；因果顶凸起、外形不规整，别称“丑橘/丑柑”，未进行品种登记；2000 年引入川西盆地种植。',taste:'果实倒卵形、顶部多凸起，单果重 230-300g；果皮橙黄、较粗但易剥；果肉橙色、柔软多汁、脆嫩化渣、酸甜适口、无核，糖度约 14-16 度。',region:'四川眉山丹棱、成都蒲江，重庆、江西等',tips:'顶部凸起是品种特征，不是畸形；3 月前后成熟，留树保鲜可到 4 月；“丑橘/丑柑”是俗称，它是清见和椪柑的杂柑后代，别与普通橘子混为一谈。',sources:[{text:'日本农研机构（NARO）品种介绍《不知火（しらぬひ）》：清见×中野3号椪柑，1972 年杂交；果重约 230g、倒卵形、果皮稍粗但易剥、果肉柔软多汁、糖度 14-16 度、2 月中旬-3 月上旬成熟',level:'A'},{text:'《农民日报》（2021-03-03）《哪一款“网红”柑橘适合你?》：不知火由清见橘橙×中野3号椪柑 1972 年杂交，2000 年引入川西盆地，3 月中下旬成熟、可留树至 4 月中下旬',level:'B'},{text:'爱媛县厅《不知火（デコポン）》：清见（♀）×中野3号椪柑（♂），1972 年杂交，未进行品种登记',level:'A'}]}
 ]},
-peach:PEACH_VARIETIES
+peach:PEACH_VARIETIES,
+grape:GRAPE_VARIETIES
 };
 /* 品牌 ↔ 品种互链（v2.0）：品牌 id → 对应 VARIETIES 品种条目名；详情页可跳品种科普，品种页可反查产区品牌 */
 const BRAND_VARIETIES={
  apple:{luochuan:['红富士（富士系）'],yantai:['红富士（富士系）','红将军','嘎啦（嘎拉）'],akesu:['红富士（富士系）'],jingning:['红富士（富士系）'],lingbao:['红富士（富士系）','秦冠'],huaniu:['花牛（元帅系）'],qingyang:['红富士（富士系）','嘎啦（嘎拉）','瑞雪'],zhaotong:['红富士（富士系）'],yanyuan:['红富士（富士系）','金冠（黄元帅、金帅）'],jixian:['红富士（富士系）','嘎啦（嘎拉）']},
  pear:{korla:['库尔勒香梨'],dangshan:['砀山酥梨'],qiuyue:['秋月梨'],huangguan:['黄冠梨（皇冠梨）'],laiyang:['莱阳梨（茌梨）'],nanguo:['南果梨（秋子梨系）'],xixian:['玉露香梨'],zhaoxian:['赵县雪花梨（白梨）']},
  citrus:{gannan:['纽荷尔脐橙'],fengjie:['奉园72-1（凤园脐橙）','纽荷尔脐橙'],zigui:['伦晚脐橙','纽荷尔脐橙'],lianjiang:['红江橙（廉江红橙）'],nanfeng:['南丰蜜橘'],huangyan:['本地早（黄岩蜜橘）','宫川温州蜜柑'],sihui:['四会沙糖桔（十月桔）'],wuming:['沃柑']},
- peach:PEACH_BRAND_VARIETIES
+ peach:PEACH_BRAND_VARIETIES,
+ grape:GRAPE_BRAND_VARIETIES
 };
 const VCOUNT=Object.keys(VARIETIES).reduce(function(n,k){return n+(VARIETIES[k]?VARIETIES[k].items.length:0);},0);
 let fruit='apple',savedProfile=null,openVariety='';
@@ -1656,7 +1724,8 @@ const SCORE_RULES={
   apple:{firmHigh:4.2,firmMid:4,aromaHigh:4,sweetHigh:4.5,sourHigh:3.8,cataFirmHigh:4.2,cataFirmLow:3,cataAroma:4,cataSweet:4.5,cataSour:3.8,cataJuice:4},
   pear:{firmHigh:4.2,firmMid:4,aromaHigh:4,sweetHigh:4.5,sourHigh:2.5,cataFirmHigh:4.2,cataFirmLow:3.8,cataAroma:4,cataSweet:4.5,cataSour:2.5,cataJuice:4},
   citrus:{firmHigh:4,firmMid:3.8,aromaHigh:4,sweetHigh:4.5,sourHigh:3.8,cataFirmHigh:4,cataFirmLow:3.5,cataAroma:4,cataSweet:4.5,cataSour:3.8,cataJuice:3.5},
-  peach:{firmHigh:4.0,firmMid:3.4,aromaHigh:4.0,sweetHigh:4.5,sourHigh:3.5,cataFirmHigh:4.0,cataFirmLow:3.0,cataAroma:4.0,cataSweet:4.5,cataSour:3.2,cataJuice:0}
+  peach:{firmHigh:4.0,firmMid:3.4,aromaHigh:4.0,sweetHigh:4.5,sourHigh:3.5,cataFirmHigh:4.0,cataFirmLow:3.0,cataAroma:4.0,cataSweet:4.5,cataSour:3.2,cataJuice:0},
+  grape:{firmHigh:4.5,firmMid:4.1,aromaHigh:4.0,sweetHigh:4.6,sourHigh:2.6,cataFirmHigh:4.5,cataFirmLow:3.5,cataAroma:4.0,cataSweet:4.5,cataSour:2.5,cataJuice:0}
 };
 function scoreBrand(b,a,cap){
   const R=SCORE_RULES[fruit]||SCORE_RULES.apple;
@@ -1887,11 +1956,11 @@ function verdictHTML(b,compact){
   return '<div class="verdict'+(compact?' compact':'')+'" aria-label="三行结论：本月供应、怎么挑、回家怎么放">'+rows.map(function(r){return '<div class="vrow"><span class="vk">'+r[0]+'</span><span class="vv">'+r[1]+'</span></div>';}).join('')+'</div>';
 }
 function reviewLineHTML(b,compact){
-  return '<div class="review-line">本卡最近核对 <b>'+DATA_META.verifiedAt+'</b> · 下次复核 <b>'+DATA_META.nextReview+'</b> · 来源版本：'+escHTML(b.pro.dataYear)+(compact?'':'；核对日期≠具体批次实测')+'</div>';
+  return '<div class="review-line">本卡最近核对 <b>'+(b.verifiedAt||DATA_META.verifiedAt)+'</b> · 下次复核 <b>'+DATA_META.nextReview+'</b> · 来源版本：'+escHTML(b.pro.dataYear)+(compact?'':'；核对日期≠具体批次实测')+'</div>';
 }
 function plainSweet(v){return v>=4.5?'偏甜、甜感突出':(v>=3.8?'中等偏甜':(v>=3?'清甜、甜度适中':'偏淡、低甜'));}
 function plainSour(v){return v>=4?'酸感明显、偏酸甜':(v>=3?'微酸、酸甜平衡':(v>=2?'酸感低':'酸感很低'));}
-function firmBands(){return {apple:{soft:3.0,mid:4.0,high:4.2},pear:{soft:3.0,mid:4.0,high:4.2},citrus:{soft:3.2,mid:3.5,high:4.0},peach:{soft:3.0,mid:3.6,high:4.0}}[fruit]||{soft:3.0,mid:3.8,high:4.2};}
+function firmBands(){return {apple:{soft:3.0,mid:4.0,high:4.2},pear:{soft:3.0,mid:4.0,high:4.2},citrus:{soft:3.2,mid:3.5,high:4.0},peach:{soft:3.0,mid:3.6,high:4.0},grape:{soft:3.5,mid:4.1,high:4.5}}[fruit]||{soft:3.0,mid:3.8,high:4.2};}
 function plainFirm(v){
   const b=firmBands(),f=F().firmLabel||'脆';
   if(v>=b.high)return f==='紧实'?'紧实感强、口感紧实':(f==='脆度'?'脆度高、口感爽脆':'脆感强、偏脆');
@@ -2173,7 +2242,7 @@ function renderMixer(){
     +'<div class="card"><h2>你的偏好 <small>拖动即时重排 · 0 = 不挑</small></h2><div class="mixer-rows">'+rows+'</div><div class="mixer-actions">'+profileBtn+'<button class="btn ghost" onclick="mixerReset()">🔄 重置为均衡起点</button><button class="btn ghost" onclick="setView(\'shelf\')">🛒 回到 3 题速查</button></div>'
     +'<p class="mixer-note"><b>怎么算的：</b>每条合拍条 =（5 − |品牌参考值 − 你的目标|）÷ 5；「实惠」把价格带 1/2/3 折算为 5/3/1 分（只是相对档位，不是实时价格）。所有滑杆都是 0 时不计分。</p></div>'
     +'<div id="mixerResults">'+mixerResultsHTML()+'</div>'
-    +'<div class="footer-note">调音台只负责把现有参考值按你的偏好透明排序，缩小选择范围；参考值来自公开标准、品种描述与产区风格整理，不是感官实验室实测；价格、库存与这一箱的品质以门店和包装信息为准。点击上方品类可换苹果 / 梨 / 柑橘 / 桃。</div>';
+    +'<div class="footer-note">调音台只负责把现有参考值按你的偏好透明排序，缩小选择范围；参考值来自公开标准、品种描述与产区风格整理，不是感官实验室实测；价格、库存与这一箱的品质以门店和包装信息为准。点击上方品类可换苹果 / 梨 / 柑橘 / 桃 / 葡萄。</div>';
 }
 function toggleQPro(){qPro=!qPro;render();}
 /* 口感雷达图（纯内联 SVG，不依赖图表库）：四项风格值 0-5，axes 顺时针为 甜(上)/酸(右)/脆(下)/香(左) */
@@ -2534,7 +2603,7 @@ function renderCompare(){
 function isInSeason(b){return !!(b&&Array.isArray(b.freshMonths)&&b.freshMonths.indexOf(month)>=0);}
 function inSeasonBrands(){return F().brands.filter(isInSeason);}
 function seasonFirst(list){return list.map(function(b,i){return {b:b,i:i};}).sort(function(x,y){return (isInSeason(y.b)?1:0)-(isInSeason(x.b)?1:0)||(x.i-y.i);}).map(function(x){return x.b;});}
-/* 首页四品类总览（v2.6）：一屏看全四品类品牌/品种/当月当季数与代表品牌，点击切换 */
+/* 首页品类总览（v2.6 四品类；v3.5 五品类）：一屏看全各品类品牌/品种/当月当季数与代表品牌，点击切换 */
 function categoryOverviewHTML(){
   return Object.keys(FRUITS).map(function(k){
     const f=FRUITS[k],inSea=f.brands.filter(function(b){return Array.isArray(b.freshMonths)&&b.freshMonths.indexOf(month)>=0;}).length;
@@ -2570,15 +2639,15 @@ function renderDemo(){
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>'
   +'<div class="hero"><div class="eyebrow">60 秒演示路线 · 🎬</div><h1 style="font-size:22px">从选品类到看来源，一次走完</h1><p>这条路线把常用功能串成 6 步，不新增顶部 tab；演示时按顺序点即可，全部是站内真实功能与真实数据。</p></div>'
   +'<div class="card"><h2>演示路线 <small>约 60 秒 · 6 步</small></h2>'
-  +'<div class="demo-step"><span class="demo-num">1</span><div class="demo-body"><div class="dt">选一个品类开始</div><div class="dd">四品类已收录 34 个品牌、'+VCOUNT+' 个品种；点任意品类会直接进入该品类的口味测评（以桃为例也可）。</div><div class="demo-actions">'+catBtns+'</div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">1</span><div class="demo-body"><div class="dt">选一个品类开始</div><div class="dd">五品类已收录 40 个品牌、'+VCOUNT+' 个品种；点任意品类会直接进入该品类的口味测评（以桃为例也可）。</div><div class="demo-actions">'+catBtns+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">2</span><div class="demo-body"><div class="dt">6 道题测口味</div><div class="dd">甜酸偏好、口感（脆 / 软）、香气、预算与用途；可切「专业问法」看 JAR / CATA 依据，当前品类为 '+F().emoji+' '+F().name+'。</div><div class="demo-actions"><button class="btn ghost" onclick="restartQuiz()">以当前品类（'+F().name+'）重新测评</button><button class="btn ghost" onclick="setView(\'quiz\')">继续查看测评</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">3</span><div class="demo-body"><div class="dt">看推荐结果与排除项</div><div class="dd">结果页可切换「不要太酸 / 不要太甜 / 不要偏软」实时重排，并可复制文案或生成分享卡片。</div><div class="demo-actions">'+step3+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">4</span><div class="demo-body"><div class="dt">2-3 个品牌并排对比</div><div class="dd">对比页叠加雷达图与专业指标（SSC / TA / 硬度或脆度 / 固酸比），价格行旁可进入品牌详情做「总价优先、元/kg辅助」的价格自查。</div><div class="demo-actions"><button class="btn ghost" onclick="setView(\'compare\')">打开品牌对比</button><button class="btn ghost" onclick="setView(\'brands\')">浏览品牌卡</button><button class="btn ghost" onclick="goDetail(\''+F().brands[0].id+'\')">看价格自查（'+F().brands[0].name+'）</button></div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页自动聚合四品类 34 个品牌的来源，并列出 10 条方法学文献、价格口径说明与最近一次官方巡检结果。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">直达官方巡检卡</button><button class="btn ghost" onclick="goPriceMethod()">看价格口径说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页自动聚合五品类 40 个品牌的来源，并列出 10 条方法学文献、价格口径说明与最近一次官方巡检结果。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">直达官方巡检卡</button><button class="btn ghost" onclick="goPriceMethod()">看价格口径说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">6</span><div class="demo-body"><div class="dt">发现变化后怎么处理</div><div class="dd">每周一自动巡检 15 个官方来源，只生成报告 / Issue、不自动写入数值；发现数据过时或有误，可在品牌详情/来源页提交预填 GitHub Issue（带页面、版本、当前记录与核对清单），或复制带页面定位的纠错模板反馈。</div><div class="demo-actions"><a class="btn ghost" href="'+escAttr(correctionIssueURL())+'" target="_blank" rel="noopener">GitHub Issue 纠错 ↗</a><button class="btn ghost" onclick="copyFeedbackLink()">复制纠错反馈模板</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div></div></div>'
   +'</div>'
   +'<div class="card"><h2>演示要点 <small>评委可能关心的 4 件事</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">四品类 34 品牌 / '+VCOUNT+' 品种</div><div class="gl-d">苹果、梨、柑橘、桃通过同一套品质卡、测评、对比、品种科普与来源体系互通；顶部品类切换独立一行，不新增 tab。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">五品类 40 品牌 / '+VCOUNT+' 品种</div><div class="gl-d">苹果、梨、柑橘、桃、葡萄通过同一套品质卡、测评、对比、品种科普与来源体系互通；顶部品类切换独立一行，不新增 tab。</div></div>'
   +'<div class="gl-item"><div class="gl-t">每条数据都有出处</div><div class="gl-d">A 级国家标准 / 政府公告 / 地标与团标，B 级公开研究 / 高校与权威媒体，C 级待核实；未设指标写“标准未设/待核实”，不编造。</div></div>'
   +'<div class="gl-item"><div class="gl-t">官方来源自动巡检</div><div class="gl-d">15 个官方来源每周一自动比对哈希，发现变化生成报告 / Issue，由维护者核对原文后再升版，不自动写入未核实数值。</div></div>'
   +'<div class="gl-item"><div class="gl-t">纯静态 + PWA 离线</div><div class="gl-d">GitHub Pages 可直接访问，支持添加到桌面 / 主屏幕与离线缓存；本机档案与收藏保存在浏览器，可导出 / 导入备份。</div></div>'
@@ -2603,14 +2672,14 @@ function renderHome(){
   return '<div class="hero"><div class="eyebrow">GUOZHI · 果知</div><h1>懂品牌，也懂你的口味</h1><p>'+F().emoji+' '+F().name+'篇 · 把不同产区的风格翻译成你能比较、能选择的信息。</p></div>'
   +(savedProfile?'<div class="card profile-card"><h2>🧭 我的口味档案 <small>'+(sessionUser?'已存云端':'仅存本机')+'</small></h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">'+new Date(savedProfile.date).toLocaleDateString('zh-CN')+' 测过一次（'+(FRUITS[savedProfile.fruit]?FRUITS[savedProfile.fruit].name:'')+'），当时最合拍的是 <b>'+(savedProfile.top||[]).map(t=>t.name).join('、')+'</b>。</p>'+(sessionUser?'':(cloudEnabled?'<p style="font-size:12px;color:var(--ink3);margin-top:6px">☁️ <span class="link" style="font-size:12px" onclick="showAuthModal(\'login\')">登录后可同步到云端</span>，换设备不丢。</p>':'<p style="font-size:12px;color:var(--ink3);margin-top:6px">📱 测评记录只保存在本机浏览器（当前预览地址为纯静态模式，未启用云端同步）。</p>'))+'<div style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="restoreProfile()">查看上次结果</button> <button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="clearProfile()">清除</button></div></div>':'')
   +'<div class="hero-grad"><span class="big">'+F().emoji+'</span><h2>站在货架前，<br>30 秒先挑出 2-3 个候选</h2><p>只问 3 件事：买来做什么、爱什么口感、回家能放多久。按产区风格、当月供应与耐储性缩小范围，不编实时价格和库存。</p><div class="cta-row"><button class="cta" onclick="setView(\'shelf\')">🛒 货架前 30 秒速查</button><button class="cta ghost" onclick="setView(\'mixer\')">🎛️ 调口味看排序</button><button class="cta ghost" onclick="setView(\'quiz\')">🧭 6 道题测口味</button></div><div class="hero-trust"><span><b>'+totalBrands+'</b> 个区域品牌</span><span><b>'+totalVarieties+'</b> 个品种</span><span>每条数据带来源</span><span>PWA 离线可用</span></div></div>'
-  +'<div class="card" id="catOverview"><h2>四品类总览 <small>'+month+' 月 · 34 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">点任意品类切换查看；数字为已收录品牌 / 品种 / 当月当季品牌数，当季按各产区公开采收期标注，不代表具体批次。</p></div>'
+  +'<div class="card" id="catOverview"><h2>五品类总览 <small>'+month+' 月 · 40 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">点任意品类切换查看；数字为已收录品牌 / 品种 / 当月当季品牌数，当季按各产区公开采收期标注，不代表具体批次。</p></div>'
   +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">当季</span></div><p>'+mi.l+'</p><div style="margin-top:10px">'+sea+'</div></div>'
   +'<div class="card"><h2>探索更多 <small>先速查，再深入</small></h2><div class="entry-grid">'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">🧾</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">🎛️</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">🛒</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">🎬</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与官方巡检，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="openSearch()"><div class="left"><span class="ico">🔎</span><div><div class="t">跨品类搜索</div><div class="d">34 个品牌 + '+VCOUNT+' 个品种 + 文化条目，一次搜遍苹果、梨、柑橘、桃；支持俗称/别名/拼音，未收录会明确提示</div></div></div><span class="go">去搜 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="openSearch()"><div class="left"><span class="ico">🔎</span><div><div class="t">跨品类搜索</div><div class="d">40 个品牌 + '+VCOUNT+' 个品种 + 文化条目，一次搜遍苹果、梨、柑橘、桃、葡萄；支持俗称/别名/拼音，未收录会明确提示</div></div></div><span class="go">去搜 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'brands\')"><div class="left"><span class="ico">🏷️</span><div><div class="t">品牌品质卡</div><div class="d">'+F().brands.length+' 大产区的直观标签，点开可看专业测量值</div></div></div><span class="go">浏览 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">📗</span><div><div class="t">品种科普</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见品种的来历、成熟期、口感与选购提示</div></div></div><span class="go">认品种 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'compare\')"><div class="left"><span class="ico">⚖️</span><div><div class="t">品牌对比</div><div class="d">选 2-3 个品牌，并排比较口感与专业指标</div></div></div><span class="go">比较 ›</span></div>'
@@ -2805,7 +2874,7 @@ function searchResultsHTML(){
   }
   const r=globalSearchRun(q),total=r.brands.length+r.varieties.length+r.culture.length;
   if(!total){
-    return uncoveredSuggestionHTML(q)||'<div class="card"><h2>没有找到「'+escHTML(q)+'」</h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">换个更短的关键词试试：品牌名（如 沃柑）、产区（如 赣州）、品种（如 红富士）、俗称（如 砂糖橘）、口感（如 化渣）或拼音（如 shuimitao）。本站当前只覆盖苹果、梨、柑橘、桃四个品类；未收录的水果不会硬凑结果。</p></div>';
+    return uncoveredSuggestionHTML(q)||'<div class="card"><h2>没有找到「'+escHTML(q)+'」</h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">换个更短的关键词试试：品牌名（如 沃柑）、产区（如 赣州）、品种（如 红富士）、俗称（如 砂糖橘）、口感（如 化渣）或拼音（如 shuimitao）。本站当前只覆盖苹果、梨、柑橘、桃、葡萄五个品类；未收录的水果不会硬凑结果。</p></div>';
   }
   let h='<div class="card"><h2>搜索结果 <small>共 '+total+' 条</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:6px">关键词「'+escHTML(q)+'」：品牌 '+r.brands.length+' · 品种 '+r.varieties.length+' · 文化 '+r.culture.length+'</p>'+aliasNoteHTML({note:r.aliasNote})+'</div>';
   if(r.brands.length){
@@ -2827,7 +2896,7 @@ function searchResultsHTML(){
 }
 function renderSearch(){
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>'
-  +'<div class="hero"><div class="eyebrow">全局搜索 · 🔎</div><h1 style="font-size:22px">搜遍苹果、梨、柑橘、桃</h1><p>一次搜完 34 个产区品牌、'+VCOUNT+' 个品种和文化条目；支持品牌名、产区、主栽品种、口感词、俗称/别名（砂糖橘、冰糖心、鹰嘴桃）与拼音。</p></div>'
+  +'<div class="hero"><div class="eyebrow">全局搜索 · 🔎</div><h1 style="font-size:22px">搜遍苹果、梨、柑橘、桃、葡萄</h1><p>一次搜完 40 个产区品牌、'+VCOUNT+' 个品种和文化条目；支持品牌名、产区、主栽品种、口感词、俗称/别名（砂糖橘、冰糖心、鹰嘴桃）与拼音。</p></div>'
   +'<div class="card"><div style="display:flex;gap:8px;align-items:center"><input id="gSearch" class="search-input" type="search" value="'+escAttr(globalQuery)+'" oninput="onGlobalSearch(this.value)" placeholder="例如：砂糖橘、冰糖心、鹰嘴桃、shuimitao；未收录会提示" aria-label="跨品类全局搜索" style="flex:1;min-width:0;margin-top:0"><button class="btn ghost" style="flex-shrink:0;padding:11px 14px;font-size:13px" onclick="clearGlobalSearch()" aria-label="清空搜索">清空</button></div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px">输入即搜，不需要按回车；未收录的品种（如耙耙柑、车厘子、阳光玫瑰）会明确说明并给相近入口，不硬凑结果。</p></div>'
   +'<div id="gResults">'+searchResultsHTML()+'</div>';
 }
@@ -2835,7 +2904,7 @@ function openSearch(){view='search';setHash('#/search');render();window.scrollTo
 function onGlobalSearch(v){globalQuery=String(v||'');const el=document.getElementById('gResults');if(el)el.innerHTML=searchResultsHTML();}
 function clearGlobalSearch(){globalQuery='';const inp=document.getElementById('gSearch');if(inp){inp.value='';try{inp.focus()}catch(e){}}const el=document.getElementById('gResults');if(el)el.innerHTML=searchResultsHTML();}
 function setGlobalQuery(q){globalQuery=String(q||'');render();const inp=document.getElementById('gSearch');if(inp&&inp.focus){try{inp.focus()}catch(e){}}}
-/* 品种科普页：苹果 / 梨 / 柑橘 / 桃常见品种图鉴，每条附来源与证据等级（入口在首页「探索更多」与品牌卡页顶部，不新增顶部 tab） */
+/* 品种科普页：苹果 / 梨 / 柑橘 / 桃 / 葡萄常见品种图鉴，每条附来源与证据等级（入口在首页「探索更多」与品牌卡页顶部，不新增顶部 tab） */
 function renderVarieties(){
   const V=VARIETIES[fruit];const F0=F();
   const items=V.items.map(v=>{
@@ -2901,9 +2970,16 @@ const CULTURE_MONTH_PICKS={
     {id:'peach_feicheng',months:[8,9],note:'肥城桃上市，看传统名桃与地理标志'},
     {id:'peachWoodCarving',months:[10],note:'肥城桃木雕刻：从桃符走来的省级非遗'},
     {id:'peach_shoutao',months:[11,12],note:'本月常读：蟠桃与寿桃的长寿民俗'}
+  ],
+  grape:[
+    {id:'grapeQixi',months:[8],note:'七夕前后，葡萄架下听悄悄话的民间趣谈'},
+    {id:'grapeTurpan',months:[7],note:'吐鲁番无核白 7 月开园，火洲葡萄季开启'},
+    {id:'grapeLiangzhou',months:[9,10],note:'秋日读王翰《凉州词》，葡萄美酒夜光杯'},
+    {id:'grapeBinchuan',months:[4,5],note:'宾川大棚阳光玫瑰 4-5 月上市，错峰早熟'},
+    {id:'grapeZhangqian',months:[1,2,3,6,11,12],note:'本月常读：张骞通西域与葡萄入中原'}
   ]
 };
-const CULTURE_MONTH_DEFAULT={apple:'qianziwen',pear:'kongrong',citrus:'jvsong',peach:'peach_shijing'};
+const CULTURE_MONTH_DEFAULT={apple:'qianziwen',pear:'kongrong',citrus:'jvsong',peach:'peach_shijing',grape:'grapeZhangqian'};
 function cultureEv(c){
   if(c&&(c.ev==='A'||c.ev==='B'||c.ev==='C'))return c.ev;
   if(c&&(c.type==='农谚'||c.type==='传说'||c.type==='民俗'))return 'C';
@@ -3045,7 +3121,7 @@ function brandCultureHTML(b){
   if(!linked.length)return '';
   return '<div class="card" id="brandCulture"><h2>📖 果俗与来历 <small>'+F().name+'文化传承 · 每条有出处</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">与「'+escHTML(b.name)+'」直接相关的文化条目；点开可看完整故事、出处、证据等级，并可生成文化分享卡。</p>'
     +linked.map(function(c){return '<button class="culture-link" onclick="goCulture(\''+c.id+'\')"><span class="type-badge type-'+c.type+'">'+c.type+'</span><span>'+escHTML(c.t)+'</span><span class="go">查看 ›</span></button>';}).join('')
-    +'<p class="culture-proof">想看更多？到「📖 文化」页看十二月令·果历、按类型筛选，或读四品类的农谚民俗与科学解释。</p></div>';
+    +'<p class="culture-proof">想看更多？到「📖 文化」页看十二月令·果历、按类型筛选，或读五品类的农谚民俗与科学解释。</p></div>';
 }
 function renderCulture(){
   const mi=F().months[month-1];
@@ -3069,6 +3145,17 @@ function renderCulture(){
     +legend+items;
 }
 /* ================= 存储与挑选 ================= */
+const GRAPE_KEEP={
+scene:{
+home:[{ic:'🧊',t:'冷藏（0-4℃）',d:'买回别水洗、保留果粉，吃多少洗多少；装保鲜袋留口或垫纸巾吸潮，冷藏 0-4℃、RH 90%-95%（DB31/T 1441.1-2023）；整串别堆压，先吃掉粒、破皮的。'},{ic:'🌬️',t:'阴凉通风',d:'短时间（1-2 天）放阴凉通风处即可；阳光直晒和闷热会让果粒皱缩、掉粒，别放阳台暴晒。'},{ic:'✂️',t:'剪粒不拽粒',d:'吃的时候用剪刀从果梗分枝处剪下，不要一粒粒硬拽，避免伤口渗汁、整串霉变。'},{ic:'🚿',t:'吃前再洗',d:'用流动水冲后用淡盐水/面粉水轻晃 1-2 分钟再冲净，不要长时间浸泡；洗过的葡萄当天吃完。'},{ic:'🍎',t:'别和苹果香蕉混放',d:'苹果、香蕉释放乙烯会加速葡萄掉粒和软化；也别和已发霉的水果放同一层。'}],
+dorm:[{ic:'🛏️',t:'按 2-3 天量买',d:'宿舍/没有冰箱时，常温 2-3 天已是上限（宾川阳光玫瑰官方口径）；买小串、每天吃完。'},{ic:'🧻',t:'垫纸吸水',d:'纸盒或纸袋底部垫厨房纸，别用密封塑料袋闷水汽；发现水珠及时换纸。'},{ic:'☀️',t:'避热源',d:'远离暖气、窗台直晒和电脑散热口，放床底/书桌阴凉处。'},{ic:'❄️',t:'别放冷冻层',d:'冷冻会让葡萄结冰、解冻后出水发软，口感尽失；冷藏室不等于冷冻室。'}],
+season:[{ic:'🍂',t:'秋（鲜果季）',d:'8-10 月鲜果集中，吐鲁番无核白、敦煌红地球、大泽山玫瑰香接力；买回冷藏 3-5 天吃完。'},{ic:'❄️',t:'冬（冷库/进口）',d:'市售多为冷库红地球或进口提子，果梗易干枯；检查果梗青绿、果粒不脱粒，别囤。'},{ic:'🌷',t:'春（早熟葡萄）',d:'宾川大棚阳光玫瑰 4-5 月上市，价格高；买回尽早吃，别按“越贵越耐放”期待。'},{ic:'🌞',t:'夏（高温天）',d:'高温下葡萄易发酵、掉粒；买回立即冷藏，无冰箱则按当天量买；洗后当天吃完。'}]},
+official:[{t:'看果梗与果粉',d:'果梗青绿、果粒紧实不脱落、果粉完整是新鲜信号；果粉是葡萄自身蜡质，不是农药残留，洗掉正常。'},{t:'看品种与熟期',d:'同一产区不同品种熟期与风味差异大：无核白脆甜、玫瑰香浓香、红地球耐储、阳光玫瑰高甜脆爽；问清品种再比价。'},{t:'看理化门槛不看“特级”二字',d:'各品牌按标准或公告设 SSC/总酸门槛（如吐鲁番无核白特级 SSC≥20%、总酸≤0.6%；浦江葡萄 SSC≥17.8%、总酸≤0.8%）；门槛是准入门槛，不是每串实测。'},{t:'看包装与地理标志',d:'地理标志产品（吐鲁番葡萄、敦煌葡萄、大泽山葡萄、萧县葡萄、浦江葡萄）可核对专用标志、产地与生产经营者；宾川克瑞森葡萄可查全国名特优新名录。'}],
+folk:[{t:'看白霜',d:'果面一层白霜是天然果粉，越均匀完整通常越新鲜、被摸动越少；没有果粉或被擦得发亮的多半被翻动过。'},{t:'掂一串',d:'同品种、同穗形挑沉手的，汁水足；穗轴干枯、轻飘的多半放久了。'},{t:'闻果香',d:'玫瑰香、金手指成熟后有品种香气；若有酒味、酸败味说明已发酵，不要买。'},{t:'“葡萄上的白霜是农药”说法',d:'民间常说白霜是农药残留。它主要是不溶于水的天然果粉（齐墩果酸等）与酵母，无碍；流水冲洗即可，不必用面粉长时间泡。'}],
+bad:[{ic:'⚠️',t:'发霉（长白毛/绿毛）——整串不再吃',d:'葡萄霉变多从果粒伤口侵入，切掉霉粒也不建议吃；同串、同袋的果粒可能已被菌丝污染，整串丢弃。'},{ic:'⚠️',t:'有酒味/酸腐味',d:'果粒发软、渗汁、有酒味或酸腐味，说明已发酵变质，整串丢弃。'},{ic:'⚠️',t:'果梗发黑、整串掉粒',d:'果梗黑褐干枯、轻碰掉粒是衰老或贮运不当信号；若伴随渗汁、霉点，不要再吃。'},{ic:'⚠️',t:'果面药斑/刺鼻异味',d:'正常葡萄不刺鼻；若包装有强烈化学异味，先清水冲洗并通风，异味不散不要食用。'},{ic:'✅',t:'有籽不是坏事',d:'葡萄籽不要嚼碎大量吃，但吞下少量完整籽一般无碍；籽的“抗氧化”说法不构成连籽大量吃的理由。'},{ic:'✅',t:'果粒大小不一',d:'同一穗果粒大小有差异属正常，尤其自然果穗；个头大不等于更甜，别只按粒大挑。'}],
+tip:'🍇 小贴士：买回别水洗，吃多少剪多少；冷藏 0-4℃、别和苹果香蕉混放；吃前流水冲洗，发霉、酒味、渗汁的整串丢弃。',
+src:'GB/T 47149-2026《农产品等级规格 鲜食葡萄》；GB/T 19585-2008《地理标志产品 吐鲁番葡萄》；质检总局 2012 年第 222 号公告《敦煌葡萄地理标志产品保护要求》；DB3702/T 24.2-2023《地理标志产品 大泽山葡萄 第 2 部分：质量标准》；DB34/T 3333-2019《地理标志产品 萧县葡萄》；国家知识产权局公告第 640 号《浦江葡萄地理标志产品保护要求》与 DB3307/T 110-2020《“浦江葡萄”生产技术规程》；全国名特优新（宾川克瑞森葡萄，2025）与大理州农业农村局（宾川阳光玫瑰，2026）；DB31/T 1441.1-2023 贮藏参数；美国农业部 AH-66（2016）；其余为常见家庭做法与民间经验，标注为经验者不构成标准判断。'
+};
 const KEEP={
 apple:{
 scene:{
@@ -3098,7 +3185,8 @@ folk:[{t:'掂重量',d:'同样大小挑手感沉的，水分足；轻飘飘的�
 bad:[{ic:'⚠️',t:'长霉（青霉、绿霉）——整果丢弃',d:'柑橘最常见的变质是青霉、绿霉，霉果周围的果肉可能已被菌丝和毒素污染，切掉霉块也不建议吃，同袋发霉的也要逐一检查。'},{ic:'⚠️',t:'果肉发苦、出水',d:'冻伤或过熟的柑橘果肉发苦、出水、味淡，口感已坏，别再吃；别把柑橘放进冷冻层。'},{ic:'⚠️',t:'酒味、酸腐味',d:'果肉发软发褐、有酒味或酸腐味，说明已发酵变质，整果丢弃。'},{ic:'⚠️',t:'果皮大面积软塌渗水',d:'可能是酸腐病或严重冻伤，会传染同袋果实，丢弃并检查其余果。'},{ic:'✅',t:'橘络、白丝别嫌弃',d:'橘络是果皮内侧的维管束，含少量膳食纤维与黄酮类物质，不必撕得干干净净；但量不大，别指望它“通血管”。'},{ic:'✅',t:'适量吃不会“上火”',d:'“吃橘子上火”多半是高糖、高渗与口腔残留引起的口干不适，控制量、吃完漱口、多喝水即可；短时间大量吃导致皮肤发黄属高胡萝卜素血症，减少摄入后数周可恢复，不是中毒（北京市市场监管局 2025-12-01）。'}],
 tip:'🍊 小贴士：柑橘怕失水也怕冻，不是越冷越好；剥皮前先流水冲一下果皮，剥好尽快吃；发现霉果整颗丢弃，并检查同袋的其他果。',
 src:'GB/T 12947-2008《鲜柑橘》；GB/T 21488-2025《脐橙》；农业农村部市场与信息化司《柑橘类贮藏保鲜操作规程》（温度：脐橙 4-8℃、甜橙 5-7℃、沙糖橘/南丰橘 3-5℃）；NY/T 4857-2025《柑橘果实采后储运技术规范》；北京市市场监督管理局《京彩食安》（2025-12-01）；其余为常见家庭做法与民间经验，标注为经验者不构成标准判断。'},
-peach:PEACH_KEEP
+peach:PEACH_KEEP,
+grape:GRAPE_KEEP
 };
 /* 当前月份对应的季节下标：秋=0 冬=1 春=2 夏=3（与 KEEP.*.scene.season 的条目顺序一致） */
 function curSeasonIdx(){const m=month;return (m>=9&&m<=11)?0:((m===12||m<=2)?1:(m>=3&&m<=5?2:3));}
@@ -3135,13 +3223,13 @@ function renderPeople(){
 /* 指标术语速查：品牌卡与测评题里出现的专业词，口径与正文引用一致 */
 const GLOSSARY=[
   ['SSC · 可溶性固形物','用折光仪测定的糖分等可溶物总量（°Brix / %），数值越高通常越甜。检测方法见 NY/T 2637，鲜果理化要求另看 GB/T 10651（苹果）/ GB/T 10650（梨）/ GB/T 12947（柑橘）；桃无统一国标，看各产地地标/团标（DB11/T 396-2016、DB31/T 488-2019、DB5101/T 235-2025、DB4416/T 41-2025 等）。'],
-  ['TA · 可滴定酸','以主要有机酸计、NaOH 滴定法测定的酸总量（%）：苹果、梨、桃以苹果酸计（桃标准多按苹果酸计总酸，部分按可滴定酸计），柑橘以柠檬酸计。TA 是酸味感知的最佳预测指标（Harker 等，2002），酸味感知阈值约 0.08%。'],
-  ['果实硬度','穿刺式硬度计测定的果肉抗压强度（常用 kgf/cm²，部分标准记作 kg/cm²，柑橘类也用于描述果皮/果肉紧实度），是消费者接受度的第一预测指标（Harker 等，2008）；桃多数地标/团标未设硬度，GB/T 26904-2020 对贮藏用桃要求≥5.5 kg/cm²，肥城桃 T/SDYY 102-2022 设白里≥5.0、红里≥4.0 kg/cm²。'],
+  ['TA · 可滴定酸','以主要有机酸计、NaOH 滴定法测定的酸总量（%）：苹果、梨、桃以苹果酸计（桃标准多按苹果酸计总酸，部分按可滴定酸计），柑橘以柠檬酸计；葡萄标准多写“总酸/可滴定酸”，计酸基准（酒石酸/柠檬酸）随标准而异，页面按原文数值呈现。TA 是酸味感知的最佳预测指标（Harker 等，2002），酸味感知阈值约 0.08%。'],
+  ['果实硬度','穿刺式硬度计测定的果肉抗压强度（常用 kgf/cm²，部分标准记作 kg/cm²，柑橘类也用于描述果皮/果肉紧实度），是消费者接受度的第一预测指标（Harker 等，2008）；桃多数地标/团标未设硬度，GB/T 26904-2020 对贮藏用桃要求≥5.5 kg/cm²，肥城桃 T/SDYY 102-2022 设白里≥5.0、红里≥4.0 kg/cm²；葡萄各标准均未设硬度项。'],
   ['糖酸比','SSC ÷ TA，用来描述甜酸平衡的常用比值，标准中常设固酸比/糖酸比门槛。注意预测力有限：Harker 等（2002，苹果试验）发现 °Brix 与甜味相关仅 r≈0.41，而 TA 与酸味相关 r≈0.86；柑橘、桃无同口径公开阈值，仪器比值不能替代品尝。'],
   ['JAR · 刚刚好','Just-About-Right 量表：让消费者对甜度、酸度、脆度等属性评价“太弱 / 刚好 / 太强”，用来找各属性的理想区间。本 App 的测评题按此思路设计。'],
   ['CATA · 勾选符合项','Check-All-That-Apply：给出描述词清单，让消费者勾选所有符合的感受（如“脆”“汁水足”），常用于苹果消费者感官研究（Harker 等，2024）。'],
-  ['GI · 血糖生成指数','衡量食物升糖速度的指标，≤55 为低 GI；苹果 GI 约 36±3、橙约 43±3（Atkinson 等，Diabetes Care，2008）；桃 GI 约 28、GL 3.1（东莞市卫健局 2026-04 科普转引，B 级，原始试验条件未核）。'],
-  ['地理标志产品','经国家主管部门核准、与特定地域和品质特色绑定的产品标识（如洛川苹果、库尔勒香梨、赣南脐橙、平谷大桃、阳山水蜜桃），配套有质量技术要求或地方标准。'],
+  ['GI · 血糖生成指数','衡量食物升糖速度的指标，≤55 为低 GI；苹果 GI 约 36±3、橙约 43±3（Atkinson 等，Diabetes Care，2008）；桃 GI 约 28、GL 3.1（东莞市卫健局 2026-04 科普转引，B 级，原始试验条件未核）；葡萄 GI 约 53（Atkinson 等，2008）。'],
+  ['地理标志产品','经国家主管部门核准、与特定地域和品质特色绑定的产品标识（如洛川苹果、库尔勒香梨、赣南脐橙、平谷大桃、阳山水蜜桃、吐鲁番葡萄、敦煌葡萄、浦江葡萄），配套有质量技术要求或地方标准。'],
   ['溶质 / 硬肉桃','桃按肉质可分为溶质（软溶质水蜜桃，采收后迅速软化、汁多）与不溶质 / 硬肉（黄桃、鹰嘴桃等，脆爽耐放）等类型；同一品种的软硬程度主要由遗传决定，不能简单以“越软越甜”判断。'],
   ['桃毛与桃仁','桃毛是常见过敏原之一，过敏体质者可削皮或熟食，吃桃后嘴痒、嘴唇肿、皮疹应停食并必要时就医（花粉-食物过敏综合征，Pru p 3 相关）；桃核内桃仁含苦杏仁苷类物质，不宜生食，药用桃仁需炮制并遵医嘱。']
 ];
@@ -3153,7 +3241,7 @@ function theoryRefsHTML(){
     const link=r.url?'<a href="'+r.url+'" target="_blank" rel="noopener">查看原文 / 来源页 ↗</a>':'';
     return '<details class="src-item"><summary style="flex-wrap:wrap"><span class="chip" style="margin:0 6px 0 0">'+r.tag+'</span><b>'+r.title+'</b><span class="brief">'+brief(r.cite,24)+'</span><span class="more">▾</span></summary><div class="sd" style="line-height:1.8"><b>文献：</b>'+r.cite+(doi?'<br>'+doi:'')+'<br><b>用于本 App：</b>'+r.note+(link?'<br>'+link:'')+'</div></details>';
   }).join('')
-  +'<div class="folk-note" style="margin-top:10px;line-height:1.75"><b>评分与算法边界：</b>34 个品牌的「甜 / 酸 / 紧实或脆 / 香」0-5 分与 <code>SCORE_RULES</code> 阈值是编辑参考值（据公开标准、品种描述和产区风格整理），不是感官实验室实测，也不是论文阈值；测评与「口味相近」只按这组参考值做透明排序，用来缩小选择范围，不能替代亲口试吃。上述文献支撑题目设计与指标解释，不代表本 App 的推荐算法经过同行评议验证。</div>'
+  +'<div class="folk-note" style="margin-top:10px;line-height:1.75"><b>评分与算法边界：</b>40 个品牌的「甜 / 酸 / 紧实或脆 / 香」0-5 分与 <code>SCORE_RULES</code> 阈值是编辑参考值（据公开标准、品种描述和产区风格整理），不是感官实验室实测，也不是论文阈值；测评与「口味相近」只按这组参考值做透明排序，用来缩小选择范围，不能替代亲口试吃。上述文献支撑题目设计与指标解释，不代表本 App 的推荐算法经过同行评议验证。</div>'
   +'</div>';
 }
 let actionsLiveCache=null,actionsLiveAt=0;
@@ -3182,7 +3270,7 @@ function loadActionsLive(force){
 }
 function updateMetaHTML(){
   return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对沿用 v2.6（2026-12-25，未改原始数值）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 共 34 个品牌，'+VCOUNT+' 个品种，四品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对：苹果/梨/柑橘/桃沿用 v2.6（2026-12-25，未改原始数值），葡萄为 v3.5 新增（2026-12-26，按国标/公告/地标/名特优新核实）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 + 葡萄 6 共 40 个品牌，'+VCOUNT+' 个品种，五品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；v3.5 新增第五品类葡萄（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃已有数值 0 改动）；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
   +'<div class="gl-item"><div class="gl-t">最近一次本地巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；GitHub Actions 下次自动运行：下周一 06:00（北京时间），结果写入本次运行的 Job Summary 与 Artifact（不自动提交回仓库；本地手动运行会更新本地 <code>data/official-update-report.json</code>）。</div></div>'
   +'<div class="gl-item" id="actionsLive"><div class="gl-t">线上巡检最近一次运行（GitHub Actions）</div><div class="gl-d" id="actionsLiveBody">打开数据来源页时尝试读取公开 GitHub API 的最近一次运行状态；读不到也不影响下方本地巡检记录。</div></div>'
   +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">清单共 '+DATA_META.watchCount+' 项：11 项由脚本自动比对哈希，4 个门户首页仅作人工核对入口；清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>，已推入发布仓）。</div></div>'
@@ -3195,10 +3283,10 @@ function recordReviewHTML(){
   const rows=Object.keys(FRUITS).map(function(fk){
     const F0=FRUITS[fk];
     return F0.brands.map(function(b){
-      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+DATA_META.verifiedAt+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+DATA_META.verifiedAt+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
+      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+(b.verifiedAt||DATA_META.verifiedAt)+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+(b.verifiedAt||DATA_META.verifiedAt)+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值；v3.5 新增第五品类葡萄（6 品牌/10 品种/7 文化），苹果/梨/柑橘/桃已有数值 0 改动）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
     }).join('');
   }).join('');
-  return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>34 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：最近核对均为 '+DATA_META.verifiedAt+'，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
+  return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>'+Object.keys(FRUITS).reduce(function(n,k){return n+FRUITS[k].brands.length;},0)+' 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：苹果/梨/柑橘/桃最近核对为 '+DATA_META.verifiedAt+'，葡萄为 2026-12-26，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
 }
 function correctionCardHTML(){
   return '<div class="card" id="correction"><h2>✍️ 发现错误或过时？ <small>纠错闭环</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本站不自动改数：错误先核对官方原文，再登记来源、升版修复。你可以直接开 GitHub Issue（预填页面、版本、当前记录与核对清单），或复制纠错模板发给维护者。</p><div class="gl-item"><div class="gl-t">① 页面数值 / 标准：GitHub Issue 预填</div><div class="gl-d">只创建新的 Issue，不会直接改页面或数据；维护者核对官方原文后处理。</div><div>'+correctionLinksHTML(null,true)+'</div></div><div class="gl-item"><div class="gl-t">② 没有 GitHub 账号：复制纠错模板</div><div class="gl-d">点「复制纠错模板」会带上当前页面定位与版本号，补一句“哪一项、原文是什么、官方链接”即可发给维护者。</div></div><div class="gl-item"><div class="gl-t">③ 未收录品类 / 新来源</div><div class="gl-d">也走同一入口：写明希望补录的品类、对应官方公告或标准链接。本站只收录可追溯官方来源的条目，不用无来源内容凑数。</div></div></div>';
@@ -3263,6 +3351,16 @@ function renderSources(){
   '<b>桃安全、过敏与人群提示</b>：北京积水潭医院科普（2026-06，腾讯/新浪转载：桃毛是较常见过敏原，致敏蛋白 Pru p 3，花粉-食物过敏综合征；过敏体质儿童不建议生食，可削皮或熟食，严重过敏就医）；《中国药典》桃仁项（含苦杏仁苷类物质，桃仁不宜生食、药用需炮制遵医嘱）；民福康/有来医生科普（桃发霉软腐后霉菌毒素可扩散，切掉坏处也不建议吃，B/C 级）；科普中国（桃小食心虫为害，虫道/虫粪果丢弃）。',
   '<b>桃文化与史料出处</b>：《诗经·周南·桃夭》（先秦）；陶渊明《桃花源记》（东晋）；贾思勰《齐民要术·种桃柰第三十四》（北魏）；崔护《题都城南庄》（唐）；吴承恩《西游记》蟠桃园与寿桃民俗（传说，非史实）；江南晚报 2025-08、无锡市人民政府 2024-12（阳山）；甬派 2023-07（奉化）；科普中国（龙泉驿地名）。',
   '<b>待核实项（v2.5）</b>：桃无统一国家产品标准，各品牌按地标/团标/公告门槛整理；肥城桃 T/SDYY 102-2022 的采收 SSC≥13.0% 与地标公告 SSC≥15.2% 口径不同，已并列说明；炎陵黄桃公告的“可滴定酸≤0.5 g/kg、维C≥0.5 mg/100g”单位与常见口径差异大，未作依据；桃 GI 约 28 / GL 3.1 为国内卫生健康部门科普转引（B 级），原始试验条件未核，Atkinson 2008 表未直接查见桃；桃贮藏天数转引来源混乱未采用；外观/口感/风格 0-5 分为编辑参考值，非实测；价格区间为市场常见值，非官方数据。',
+  '<b>葡萄品类通用标准</b>：GB/T 47149-2026《农产品等级规格 鲜食葡萄》（含巨峰、红地球、夏黑等 10 个品种的等级规格）；GB/T 19585-2008《地理标志产品 吐鲁番葡萄》（无核白 SSC 18%-23%、总酸 0.4%-0.8%；特/一/二级 SSC≥20%/18%/16%、总酸≤0.6%/0.7%/0.8%）；GB/T 19970-2026《无核白葡萄》；DB31/T 1441.1-2023（葡萄冷藏 0-4℃、RH 90%-95%）。',
+  '<b>吐鲁番葡萄</b>：GB/T 19585-2008《地理标志产品 吐鲁番葡萄》（2010-01-01 实施）；吐鲁番市人民政府《关于〈2026年吐鲁番葡萄成熟季开园指导价格〉的通知》（2026-07-03，吐鲁番葡萄产业协会）：建议 7 月 1 日开园，特/一/二级开园指导价≥12/10/8 元/kg（产地收购参考，非零售价）；2025 年开园指导价为 11/9/7 元/kg（2025-08-19 通知，本页未直接采用）。',
+  '<b>敦煌葡萄</b>：原国家质量监督检验检疫总局 2012 年第 222 号公告《敦煌葡萄地理标志产品保护要求》（品种无核白、红地球；无核白含糖量 18%-23%、含酸量 0.3%-0.5%；红地球 17%-20%、0.4%-0.6%；成熟期无核白 8 月中旬-9 月上旬、红地球 9 月中旬-10 月上旬）；甘肃省地方标准 DB62/T 2387-2013《地理标志产品 敦煌葡萄》；《寒旱农业科学》2022《甘肃特色优势农产品——敦煌红地球葡萄系统评价》（平均穗重 1225.6g、单粒重 10.0g、SSC 19.56%、可滴定酸 0.32%、硬度 4.1 kg/cm²）。',
+  '<b>大泽山葡萄</b>：青岛市地方标准 DB3702/T 24.1-2023《地理标志产品 大泽山葡萄 第 1 部分：生产技术规程》、DB3702/T 24.2-2023《地理标志产品 大泽山葡萄 第 2 部分：质量标准》（玫瑰香/金手指/泽香 SSC≥17%、红地球≥16%；感官玫瑰香“肉质稍脆多汁、浓玫瑰香味”、金手指“硬而脆、冰糖和牛奶味”、泽香“肉质脆、玫瑰香味”、红地球“硬而脆、清甜”；标准未设总酸与硬度）；冷藏 -0.5±0.5℃、RH 90%-95%。',
+  '<b>萧县葡萄</b>：安徽省地方标准 DB34/T 3333-2019《地理标志产品 萧县葡萄》（2019-07-01 发布、2019-09-01 实施，备案号 65069-2019；SSC≥15.0%、可滴定酸 0.3%-0.7%；品种分玫瑰香型与巨峰系；未设硬度）。',
+  '<b>浦江葡萄</b>：国家知识产权局地理标志产品认定公告第 640 号《浦江葡萄地理标志产品保护要求》（SSC≥17.8%、总酸≤0.8%）；金华市地方标准 DB3307/T 110-2020《“浦江葡萄”生产技术规程》（按 SSC 采收：巨峰≥18%、夏黑≥17%、醉金香≥17%；大棚避雨栽培）；人民网上海频道 2024-07（品种通用口感描述，B 级）。',
+  '<b>宾川葡萄</b>：全国名特优新农产品名录《宾川克瑞森葡萄》（2025-10-13 评价鉴定报告：SSC 19.4%、总酸 0.488%、维C 11.9mg/100g、花青素 17.1mg/100g、平均单果重 7.4g、收获 7-8 月）；大理州农业农村局《名特优新农产品——宾川阳光玫瑰葡萄》（2026-09：SSC 18.3%、总酸 0.190%、固酸比 96.3、平均单粒重 15.5g；大棚 4-5 月、露天 7-8 月；0-4℃ 可放 10-15 天、常温 2-3 天）；宾川县融媒体中心 2026-04（克瑞森 2004 年引入、阳光玫瑰亲本安芸津 21 号×白南、2014 年引入，B 级）。',
+  '<b>葡萄营养与安全</b>：中国食物成分表（标准版第 6 版，中国疾控中心营养与健康所，2018）葡萄均值：能量 44kcal（184kJ）、水分 88.7g、碳水 10.3g、膳食纤维 0.4g、维C 4.0mg；葡萄 GI 约 53（Atkinson 等，Diabetes Care，2008）；葡萄多酚主要存在于果皮与籽（B 级公开综述）；《中国居民膳食指南（2022）》成人每日水果 200-350g、果汁不能代替鲜果；低龄儿童整粒葡萄有噎呛风险，建议对半切或切四瓣。',
+  '<b>葡萄文化与史料出处</b>：《史记·大宛列传》（张骞通西域、蒲陶入中原）；唐·王翰《凉州词》；GB/T 19585-2008 与吐鲁番市政府 2026 开园通知；质检总局 2012 年第 222 号公告、DB62/T 2387-2013、《寒旱农业科学》2022；民间农谚“西有吐鲁番，东有大泽山”（C 级口传）；全国名特优新（2025）与大理州农业农村局（2026）；七夕葡萄架下听悄悄话（民间口传，无典籍，C 级民俗）。',
+  '<b>待核实项（v3.5）</b>：葡萄各标准均未设果实硬度，0-5 分“脆度”为编辑风格参考，不套用苹果硬度区间；大泽山、萧县、浦江的采收月份为品种熟期与当地物候概括，标准未单列具体日期；萧县标准可滴定酸未注明计酸基准；宾川阳光玫瑰大棚 4-5 月与个别报道 6 月下旬口径不同，本页采用州农业农村局 4-5 月口径；葡萄各品牌价格区间为市场常见值（非官方数据），吐鲁番 2026 开园指导价 8-12 元/kg 为产地收购参考；未收录北镇葡萄（DB2107/T 0004-2024 已废止）、怀来葡萄（未找到地标专项质量公告）。',
   '<b>待核实项（v1.9）：v2.3 更新</b>：柑橘 8 个品牌的果实硬度（已核对 DB36/T 2015-2024、DB50/T 770-2026、T/HBAS 076-2024、DB4408/T 6-2020、DB36/T 387-2020、DB4412/T 27-2023、T/CAI 125-2021 均未设硬度项）；秭归脐橙可滴定酸与固酸比（T/HBAS 076-2024 未设）；黄岩蜜橘硬度与 2008 国标对应固酸比；隰县玉露香梨可滴定酸（DB14/T 1702-2018 未设）；赵县雪花梨各等级实测批次；黄岩蜜橘“宫川”“本地早”等同名品种的营养分项；各品牌价格区间为市场常见值，非官方数据。'
   ];
   /* 品牌品质数据来源自动聚合：从各品类的品牌 pro.sources 与营养基线里收集，按「等级+文本前 24 字」去重 */
@@ -3285,7 +3383,7 @@ function renderSources(){
   const aggFiltered=agg.filter(x=>srcLevel==='all'||x.level===srcLevel);
   const aggHTML='<div class="card"><h2>品牌品质数据来源 <small>自动聚合 · 共 '+agg.length+' 条</small></h2>'
     +'<div class="filter-row wrap" style="margin-top:10px">'+[['all','全部 ('+agg.length+')'],['A','A 级 ('+lvCnt('A')+')'],['B','B 级 ('+lvCnt('B')+')'],['C','C / 待核实 ('+lvCnt('C')+')']].map(f=>'<button class="'+(srcLevel===f[0]?'on':'')+'" aria-pressed="'+(srcLevel===f[0])+'" onclick="srcLevel=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div>'
-    +'<div style="font-size:12px;color:var(--ink3);margin:2px 0 8px">这一块自动读取苹果 / 梨 / 柑橘 / 桃各品牌卡与营养基线里登记的来源，改品牌数据后自动更新。A = 国家标准 / 政府文件 / 官方登记规范 · B = 公开研究 / 高校专家（经权威渠道核实） · C = 待核实。当前显示 '+aggFiltered.length+' 条，点开看原文表述。</div>'
+    +'<div style="font-size:12px;color:var(--ink3);margin:2px 0 8px">这一块自动读取苹果 / 梨 / 柑橘 / 桃 / 葡萄各品牌卡与营养基线里登记的来源，改品牌数据后自动更新。A = 国家标准 / 政府文件 / 官方登记规范 · B = 公开研究 / 高校专家（经权威渠道核实） · C = 待核实。当前显示 '+aggFiltered.length+' 条，点开看原文表述。</div>'
     +(aggFiltered.length?aggFiltered.map(x=>'<details class="src-item"><summary style="flex-wrap:wrap">'+lvBadge(x.level)+'<b>'+x.fruit+' · '+x.brands.join(' / ')+'</b><span class="brief">'+brief(x.text,26)+'</span><span class="more">▾</span></summary><div class="sd">'+x.text+'</div></details>').join(''):'<div style="font-size:13px;color:var(--ink3);padding:8px 0">该等级暂无已核实来源。</div>')
     +'</div>';
   const glosHTML='<div class="card"><h2>📖 指标术语速查 <small>看懂品牌卡里的专业词</small></h2><div style="margin-top:8px">'+GLOSSARY.map(g=>'<div class="gl-item"><div class="gl-t">'+g[0]+'</div><div class="gl-d">'+g[1]+'</div></div>').join('')+'</div></div>';
@@ -3297,6 +3395,7 @@ function renderSources(){
   +correctionCardHTML()
   +theoryRefsHTML()
   +'<div class="card"><h2>数据说明与更新记录</h2><ul class="sources-list">'
+  +'<li><b>2026-12-26 · v3.5</b>：新增第五水果品类「葡萄」（苹果/梨/柑橘/桃已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的葡萄品牌——吐鲁番葡萄（GB/T 19585-2008 + 2026 开园指导价）、敦煌葡萄（2012 年第 222 号公告 + DB62/T 2387-2013 + 2022 评价）、大泽山葡萄（DB3702/T 24.1/24.2-2023）、萧县葡萄（DB34/T 3333-2019）、浦江葡萄（公告第 640 号 + DB3307/T 110-2020）、宾川葡萄（全国名特优新 2025 + 大理州农业农村局 2026）；② 10 个葡萄品种科普：巨峰、夏黑、阳光玫瑰、玫瑰香、无核白、红地球（红提）、金手指、醉金香、克瑞森（无核）、泽香，逐条标来源与 A/B 证据等级；③ 7 条葡萄文化条目：张骞通西域、凉州词、吐鲁番、敦煌、大泽山农谚（C 级口传）、宾川早熟、七夕葡萄架民俗（C 级口传，now 明确无科学依据）；④ 葡萄 12 个月当季提示、7 项营养基线、4 类人群推荐、8 条时间线、存储与挑选/民间经验/警示、6 题测评题与货架速查接入；⑤ 搜索新增 葡萄/提子/红提/巨峰/阳光玫瑰/夏黑/克瑞森/无核白/玫瑰香/金手指/泽香/醉金香 别名与拼音；⑥ 首页总览、演示路线、搜索页、来源页计数与文案同步为五品类 40 品牌 / '+VCOUNT+' 品种 / 64 条文化；sw.js 缓存升 guozhi-v26；资料核实表见《葡萄品类资料核实表-v3.5.md》。</li>'
   +'<li><b>2026-12-26 · v3.4</b>：买前清单 + PWA 更新提示 + 线上巡检状态只读展示（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源与 15 项巡检清单数量 0 改动，不新增顶部 tab、不引入后端）：① 新增内部视图「🧾 我的买前清单」（#/buylist，不占顶部 tab，首页「探索更多」、推荐结果、货架速查、调音台、对比表、品牌详情均有入口）：最多放 3 个品牌，汇总参考价与净重、当月供应状态、怎么挑/怎么放与 6 项买前核对清单；每个品牌可输入总价与净重做本地价格自查（复用 v3.3 总价优先规则，结果只存本机）；支持保存 PNG 清单图片、打印、复制文字与清空；② 对比页列头新增「加入买前清单」入口（对比本身仍支持 2-3 个品牌）；③ PWA 新增「发现新版本，立即刷新」提示条：Service Worker 更新时等待用户点击后 skipWaiting 并刷新（首次安装仍自动激活），避免老用户长期停留在旧缓存；④ 来源页「更新机制与最近核对」新增「线上巡检最近一次运行（GitHub Actions）」：通过 GitHub 公开 API 只读读取最近一次运行状态与链接，失败静默降级，不影响内置本地巡检记录；⑤ 备份导出/导入 JSON 新增可选的买前清单与自查输入，旧备份仍可导入；缓存升 guozhi-v25。</li>'
   +'<li><b>2026-12-26 · v3.3</b>：价格判定修正 + 价格口径说明 + 官方巡检落地上线（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 修正 v3.2 价格自查判定：净重 2.5–5kg 时改为<b>总价优先</b>对照参考总价区间（低于下限预警 / 区间内正常 / 高于上限提示看礼盒与精品溢价），元/kg 只作辅助，不再用折算中值把正常高价误判成偏低端；净重低于 2.5kg 或高于 5kg 时不直接对比整箱总价，只给元/kg粗参考并提示按同规格核对；② 品牌详情价格卡、存储挑选页「买前看价格」、品牌对比表均加价格自查入口/口径指引；③ 来源页新增「🏷️ 价格口径与复核说明」卡：写明区间来自 34 个品牌卡既有 priceNote（编辑整理常见参考，非官方定价、非实时比价、未做标准化市场抽样）、总价优先的判定公式、净重边界、法规只支撑明码标价、复核日期与纠错方式；④ 60 秒演示路线第 4 步加入价格自查入口；⑤ 官方来源巡检脚本、清单、快照与 GitHub Actions 工作流推入发布仓（每周一 06:00 北京时间自动运行，发现变化只生成报告/Issue，人工核对原文后才升版）；缓存升 guozhi-v24。</li>'
   +'<li><b>2026-12-26 · v3.2</b>：价格区间与低价自查（品牌原始数值、priceNote/priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 品牌详情在「数据身份证」后新增「💰 价格区间与低价自查」：显示卡片原口径（整箱/礼盒 X–Y 元）并按最宽口径粗算元/kg 参考区间；输入你看到的总价与净重后，本地判断四档——低于折算下限（低价预警，不等于假货，附 6 条核对清单）、贴近下限、区间内、高于上限；输入只在本机计算，不上传、不保存；② 品牌详情与存储挑选页补 6 条低价核对清单（净重/毛重、规格等级、新鲜度、品种产地、运费与附加条件、凭证售后）；③ 存储挑选页新增「买前看价格」卡；④ 核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）第 7、13 条；缓存升 guozhi-v23。</li>'
