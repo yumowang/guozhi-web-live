@@ -595,7 +595,6 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.opt:focus-vi
   <nav class="tabs" id="tabs" aria-label="主导航" data-page-node-id="g6NXOWahS66wp2DH97roC6"></nav>
 </header>
 <div class="wrap" id="app" data-page-node-id="0j9MXvck66V7OyHvm2mEzK"></div>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 云 SDK 已锁定 0.1.4 稳定版（原为 @dev，2026-12-22 改）；升级前请先确认登录与云端读写回归通过 */
 /* ================= 云服务（WorkBuddy 云：账号登录 + 数据保存） ================= */
@@ -604,11 +603,27 @@ const CLOUD_CONFIG={endpoint:"https://guozhi-apple-guide-95413.app.workbuddy.hos
    所以在 GitHub Pages 及未来专属域名下自动切为「纯静态本机档案」模式；上面的 CLOUD_CONFIG 原样保留，不删除。 */
 let cloud=null,cloudEnabled=false;
 try{const _h=(location.hostname||'').toLowerCase();cloudEnabled=(_h==='localhost'||_h==='127.0.0.1'||_h==='::1'||/(^|\.)workbuddy\.host$/.test(_h));}catch(e){cloudEnabled=false;}
-try{
-  if(cloudEnabled&&window.WorkBuddyCloud&&WorkBuddyCloud.createWorkBuddyCloud){
-    cloud=WorkBuddyCloud.createWorkBuddyCloud({endpoint:CLOUD_CONFIG.endpoint,oauthRelayBaseUrl:CLOUD_CONFIG.oauthRelayBaseUrl,publishableKey:CLOUD_CONFIG.publishableKey});
+/* WorkBuddy 云 SDK 改为按需异步加载：GitHub Pages / 专属域名纯静态模式完全不请求 jsDelivr，避免 CDN 不可达时阻塞首屏；
+   WorkBuddy 域与 localhost 仍异步加载 0.1.4 稳定版，加载成功后初始化 cloud，失败自动降级本机档案。 */
+const CLOUD_SDK_URL='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js';
+function initWorkBuddyCloud(){
+  try{
+    if(cloudEnabled&&window.WorkBuddyCloud&&WorkBuddyCloud.createWorkBuddyCloud){
+      cloud=WorkBuddyCloud.createWorkBuddyCloud({endpoint:CLOUD_CONFIG.endpoint,oauthRelayBaseUrl:CLOUD_CONFIG.oauthRelayBaseUrl,publishableKey:CLOUD_CONFIG.publishableKey});
+    }
+  }catch(e){cloud=null;}
+}
+if(cloudEnabled){
+  if(window.WorkBuddyCloud){initWorkBuddyCloud();}
+  else{
+    try{
+      const _s=document.createElement('script');_s.src=CLOUD_SDK_URL;_s.async=true;
+      _s.onload=initWorkBuddyCloud;
+      _s.onerror=function(){cloudEnabled=false;cloud=null;try{if(typeof render==='function')render();}catch(e){}};
+      document.head.appendChild(_s);
+    }catch(e){cloudEnabled=false;cloud=null;}
   }
-}catch(e){cloud=null;}
+}
 /* ================= v2.4 发布元数据与方法学来源 =================
    - DATA_META 供来源页展示最近核对日期与自动巡检边界；
    - METHOD_REFS 只收录可检索到原文/DOI 的方法学文献，不收录推测性结论；
