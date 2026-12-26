@@ -955,7 +955,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.10</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.11</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1011,7 +1011,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.10',
+  version:'v3.11',
   verifiedAt:'2026-12-26',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -1029,6 +1029,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-26',ver:'v3.11',scope:'信息层级与来源展示层',target:'数据来源页（hero、更新机制/最近核对、字段级变更台账、逐条核对日期、价格口径卡、纠错卡、更新记录）与演示页巡检口径',change:'数据来源页去内部化：删除面向维护者的版本更新记录、逐条核对版本历史、字段级变更台账、巡检/Actions 状态、巡检口径与限制等内部流程说明；首屏改为简洁标题「数据来源与依据」；来源页只保留用户需要查的内容：品牌品质数据来源（A/B/C 筛选）、标准/公告/资料出处、价格区间说明、理论与方法依据、指标术语速查与纠错入口；同步精简演示页与品牌详情页的巡检/升版表述；品牌/品种/文化/价格原始数值与来源 0 改动；sw.js 缓存升 guozhi-v32。',basis:'只调整来源页信息层级与文案，不改任何数据、口径与算法：A/B/C 证据等级、核对日期、价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据等必要边界保留；内部核对与版本记录保留在 DATA_META / DATA_CHANGE_LEDGER 与《说明书.md》中，不再在用户界面展示。'},
   {date:'2026-12-26',ver:'v3.10',scope:'文案与信息层级层',target:'品牌详情、数据身份证、价格卡、品牌/对比/演示/文化/存储/按人群/来源/买前清单/账户页的标题副注与引导段落',change:'仅精简界面冗余文案：删除「货架前 10 秒能读完」「先看口径，再看数字」「先对总价 · 低价先核对」「看得懂的第一层」「先速查，再深入」「点击查看完整介绍」「每步都有出处」「点击展开全文」「评委可能关心的 4 件事」等口号/操作说明式副标题；存储页首屏改为「怎么放，怎么挑」，移除重复的官方/民间长说明（官方/民间切换按钮、卡片口径与民间提示保留）；精简首页、货架速查、调音台、对比、演示、文化、按人群、来源、买前清单与账户页的重复引导句；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源、15 项巡检清单与全部来源/价格/民俗/非实测边界均 0 改动；不新增顶部 tab；sw.js 缓存升 guozhi-v31。',basis:'只改呈现文案，不改数据、口径与算法：保留价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据、核对日期≠批次实测等必要边界；改前文案保存在 index.html.bak-20261226-v39。'},
   {date:'2026-12-26',ver:'v3.9',scope:'视觉与信息设计层',target:'七品类主题色系统、统一线性 SVG 图标（顶部导航 / 搜索 / 深浅色切换 / 本机档案 / 首页 Hero CTA / 探索更多入口）、导航托盘与七品类总览卡、深色模式与 prefers-reduced-motion 适配',change:'仅升级视觉与展示层：按苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃 7 个品类切换品牌强调色（浅色与深色各一套，主色对白字与深色底对文字均做对比度校准）；顶部 8 个导航 tab、搜索/主题/档案按钮、首页 3 个 Hero CTA 与 11 个探索入口统一为内联 SVG 线性图标，水果 emoji 继续只作品类内容标识；导航改为独立托盘，七品类总览每张卡使用各自品类色瓷贴与选中态；Hero 果徽改玻璃圆形，卡片/按钮/进度条统一跟随当前品类色；新增 prefers-reduced-motion 降级；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源与 15 项巡检清单均 0 改动；不新增第 9 个顶部 tab；sw.js 缓存升 guozhi-v30。',basis:'不涉及数据与口径变更：复用 v3.8 全部品牌/品种/文化数据与来源；主题色按 WCAG 相对亮度公式逐品类校验主色对白字/深色底对比度（均 ≥4.5:1），仅作为视觉强调色，不表达品质或安全等级。'},
   {date:'2026-12-26',ver:'v3.8',scope:'品类扩容层',target:'新增第七水果品类「猕猴桃」：6 个地理标志/区域品牌（周至、眉县、苍溪红心、修文、蒲江、西峡）、10 个猕猴桃品种、7 条猕猴桃文化、12 个月当季提示、营养基线、4 类人群、存储与挑选、货架速查、测评题、十二月令果历、全局搜索别名/拼音与七品类文案',change:'苹果、梨、柑橘、桃、葡萄、草莓已有品牌数值、priceNote/priceBand、品种、文化、方法学来源与 15 项巡检清单均 0 改动；新增猕猴桃品牌 6 个（周至猕猴桃、眉县猕猴桃、苍溪红心猕猴桃、修文猕猴桃、蒲江猕猴桃、西峡猕猴桃），逐项标 A/B 来源：2007 年第 44 号、2025 年第 646 号、2004 年第 33 号、2014 年第 139 号、2010 年第 109 号、2008 年第 104 号等地理标志公告，DB61/T 2161-2026、DB61/T 2093.7-2025、DB5108/T 24.5-2021、DB5108/T 43-2023、DB5101/T 155-2023、DB5201/T 122-2022、DB52/T 1503.7-2020、DB41/T 823-2022 等地方标准，全国名特优新与政府公开数据；新增猕猴桃品种 10 个（徐香、翠香、海沃德、秦美、红阳、东红、金艳、贵长、瑞玉、农大金猕）；新增猕猴桃文化 7 条（中国原产与 1904 新西兰引种、诗经苌楚、眉县地标、苍溪红心、修文贵长、后熟与乙烯、毛桃/奇异果 C 级民俗）；新增 KIWI_MONTHS/SEASON/BASELINE/PERSONAS/KEEP/Q/TIMELINE、SHELF_PICK.kiwi/SHELF_STORE.kiwi、SCORE_RULES.kiwi/firmBands.kiwi、CULTURE_MONTH_PICKS.kiwi/CULTURE_MONTH_DEFAULT.kiwi；搜索新增 猕猴桃/奇异果/红心猕猴桃/黄心猕猴桃/绿心猕猴桃/徐香/翠香/海沃德/秦美/红阳/东红/金艳/贵长/瑞玉/农大金猕/周至/眉县/苍溪/修文/蒲江/西峡 等别名与拼音；NOT_COVERED 拆出猕猴桃加工品与软枣猕猴桃；顶部品类切换增至 7 项（≤560px 自动两行 4+3 布局避免挤压）；目标规模 7 品类 / 52 品牌 / 76 品种 / 78 条文化；sw.js 缓存升 guozhi-v29。',basis:'逐品牌来源见《猕猴桃品类资料核实表-v3.8.md》与各品牌 pro.sources；猕猴桃价格区间为市场常见参考（非官方数据：周至/西峡 30-70、25-60 元 整箱，眉县/修文 40-90 元 整箱，苍溪/蒲江 50-100/50-110 元 礼盒，均为 2.5-5kg 参考净重）；SSC/TA/硬度/固酸比为公告、地方标准或全国名特优新原值；未设项写“标准未设”，不把苹果硬度区间套到猕猴桃；未给“猕猴桃缓解便秘”等功效结论。'},
@@ -1043,15 +1044,6 @@ const DATA_CHANGE_LEDGER=[
   {date:'2026-12-26',ver:'v2.9',scope:'交互与展示层',target:'四品类品牌数据、文化条目、来源体系',change:'品牌原始数值 0 改动；新增「选果调音台」（只用既有 0-5 分编辑参考值与价格带 1/2/3 档，不新增数值）、「十二月令·果历」（12 个月只从已核实文化条目中取卡，并联动当月供应品牌与现有挑选提示）、「数据身份证」（汇总展示已有指标原文与来源，不改写来源）；缓存升 guozhi-v20。',basis:'沿用 v2.6 品牌数据（verifiedAt 2026-12-25）与 v2.8 文化层（cultureVerifiedAt 2026-12-26）；本版 toolsVerifiedAt 2026-12-26。'},
   {date:'2026-12-26',ver:'v2.8',scope:'文化传承层',target:'四品类文化条目 17 条（新增 12 / 改写 5）',change:'苹果 15→16（新增 appleTreeYears；改写 pinganguo、proverb1、proverb2）；梨 10→13（新增 pearJingzhe、pearTreeYears、pearHarvestProverb；改写 runfei）；柑橘 13→17（新增 citrusDaji、citrusLidong、citrusRainGraft、citrusBreedingProverb）；桃 7→11（新增 peachTaofu、peachTreeYears、peachFullSaying、peachWoodCarving；改写 peach_shoutao）；补齐农谚/民俗/传说的「民间怎么说 / 现在怎么看」和 A/B/C 证据等级。',basis:'逐条来源见各文化条目 src；品牌原始数值未改。'}
 ];
-function dataLedgerHTML(){
-  const rows=DATA_CHANGE_LEDGER.map(function(x){
-    return '<tr><td data-label="日期 / 版本">'+escHTML(x.date)+'<br><b>'+escHTML(x.ver)+'</b></td><td data-label="层级">'+escHTML(x.scope)+'</td><td data-label="涉及对象">'+escHTML(x.target)+'</td><td data-label="改了什么（改前→改后）">'+escHTML(x.change)+'</td><td data-label="依据 / 边界">'+escHTML(x.basis)+'</td></tr>';
-  }).join('');
-  return '<div class="card" id="dataLedger"><h2>🧾 字段级数据变更台账 <small>从 '+DATA_META.ledgerSince+' 起登记 · 改了什么、依据什么</small></h2>'
-    +'<p style="font-size:12.5px;color:var(--ink2);line-height:1.7;margin-top:7px">这里只登记字段/来源层面的真实变化：修改品牌数值或文化条目必须写清「改了什么、为什么改、依据哪条来源、核对日期」；只改界面或交互也要如实写「数据 0 改动」。此前版本的变更见下方更新记录；本台账不替代来源原文，数值口径以各品牌卡和「数据身份证」为准。</p>'
-    +'<div class="ledger-wrap"><table class="ledger-table"><thead><tr><th>日期 / 版本</th><th>层级</th><th>涉及对象</th><th>改了什么（改前→改后）</th><th>依据 / 边界</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-    +'<p class="culture-proof">说明：A/B/C 为来源证据等级；文化传承层的 A/B/C 是文化证据分层，与品牌来源的 A/B/C 不混用。未列入本表的字段视为未改，不以「优化」名义静默改数。</p></div>';
-}
 const METHOD_REFS=[
  {tag:'感官·JAR',title:'JAR 恰好量表（ASTM MNL63）',cite:'Rothman L, Parker MJ (eds). Just-About-Right (JAR) Scales: Design, Usage, Benefits, and Risks. ASTM Manual MNL63. West Conshohocken: ASTM International, 2009.',doi:'10.1520/MNL63-EB',url:'https://store.astm.org/mnl63-eb.html',note:'本 App 的甜酸/质地偏好题采用 JAR 思路：让消费者对属性作“偏低 / 刚好 / 偏高”的自我定位；JAR 是诊断性方法，不等同于训练评价员的描述分析。'},
  {tag:'感官·CATA',title:'CATA 勾选法',cite:'Ares G, Jaeger SR. Check-all-that-apply (CATA) questions with consumers in practice: Experimental considerations and impact on outcome. In: Delarue J, Lawlor JB, Rogeaux M (eds). Rapid Sensory Profiling Techniques. Woodhead Publishing, 2015: 227-245.',doi:'10.1533/9781782422587.2.227',url:'https://doi.org/10.1533/9781782422587.2.227',note:'描述词勾选题（CATA）的方法学依据；应用实例见 Harker 等（2024）苹果 CATA 研究。'},
@@ -2598,7 +2590,7 @@ function dataIdCardHTML(b){
     +'<details class="prov-sources" id="provSources"><summary>📚 查看 '+srcs.length+' 条来源原文（'+escHTML(b.pro.dataYear||'—')+'）</summary><div class="ps-in">'
     +srcs.map(function(s,i){return '<div class="prov-src-item">'+lvBadge(s.level)+'<span class="psi-n">['+(i+1)+']</span><span>'+escHTML(s.text)+'</span></div>';}).join('')
     +'<div class="prov-year">数据版本：'+escHTML(b.pro.dataYear||'—')+' · 本页最近核对 '+DATA_META.verifiedAt+' · 下次复核 '+DATA_META.nextReview+'（核对日期 ≠ 具体批次实测）</div></div></details>'
-    +'<p class="prov-boundary"><b>边界：</b>0-5 分风格值、调音台与雷达图都是编辑参考值，不是感官实验室实测；价格带与区间为市场常见参考，不是实时报价；标准现行性与来源原文以「数据来源」页及每周官方巡检为准。</p></div>';
+    +'<p class="prov-boundary"><b>边界：</b>0-5 分风格值、调音台与雷达图都是编辑参考值，不是感官实验室实测；价格带与区间为市场常见参考，不是实时报价；标准现行性与来源原文以「数据来源」页所列标准与公告为准。</p></div>';
 }
 /* ===== v3.2/v3.3：价格区间解析与自查（不改 priceNote 原始值，只在浏览器本地粗算；v3.3 改为总价优先） ===== */
 const PRICE_REGULATION_URL='https://www.gov.cn/gongbao/content/2022/content_5699926.htm';
@@ -2641,7 +2633,7 @@ function priceGuardCardHTML(b){
    +'<li><b>运费与附加条件：</b>是否不包邮、预售、拼团、先涨后降、低价引流后加价；按第 13 条网络销售也应明码标价。</li>'
    +'<li><b>凭证与售后：</b>保留商品页、订单、聊天记录和开箱视频；货不对板按平台规则申请售后。</li>'
    +'</ul></details>'
-   +'<p class="pg-src">参考口径来自本页原有 <code>priceNote</code>（市场常见区间，非官方数据，非实时行情）；核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条。价格随季节、地区、渠道、等级波动，本工具不做实时比价。<button type="button" class="prov-link" onclick="goPriceMethod()">查看价格口径与复核说明 ↗</button></p></div>';
+   +'<p class="pg-src">参考口径来自本页原有 <code>priceNote</code>（市场常见区间，非官方数据，非实时行情）；核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条。价格随季节、地区、渠道、等级波动，本工具不做实时比价。<button type="button" class="prov-link" onclick="goPriceMethod()">查看价格区间说明 ↗</button></p></div>';
 }
 function evalPriceCheck(b,priceRaw,weightRaw){
   const r=b?parsePriceRef(b):null;
@@ -2688,7 +2680,7 @@ function priceAdviceHTML(){
   return '<div class="card price-guard" id="priceAdvice"><h2>💰 买前看价格</h2>'
    +'<p class="pg-lead">每个品牌详情页都有参考区间（整箱/礼盒的市场常见区间，非官方定价、非实时报价；卡片参考净重整箱多为 2.5–5kg，草莓礼盒多为 1.5–3kg）。自查顺序改为<b>总价优先、元/kg 辅助</b>：</p>'
    +'<div class="pg-steps"><b>净重在卡片参考区间内：</b>直接用总价对照参考总价区间——低于下限预警，区间内正常，高于上限先看是否礼盒、精品大果、空运等溢价；元/kg 只作辅助折算，不再拿“中值”硬判偏低端；<br><b>净重超出卡片参考区间：</b>不直接和整箱/礼盒总价比，只给元/kg粗参考并提示按同规格核对；<br><b>低于下限：</b>不等于一定是假货，先核对净重/含箱、果径等级、新鲜度、品种产地、运费与促销条件。</div>'
-   +'<p class="pg-src">核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条：同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；网络销售应明码标价。具体品牌的自查入口在品牌详情页；完整口径见 <button type="button" class="prov-link" onclick="goPriceMethod()">价格口径与复核说明 ↗</button></p></div>';
+   +'<p class="pg-src">核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条：同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；网络销售应明码标价。具体品牌的自查入口在品牌详情页；完整口径见 <button type="button" class="prov-link" onclick="goPriceMethod()">价格区间说明 ↗</button></p></div>';
 }
 function priceMethodHTML(){
   const refs=[];
@@ -2696,13 +2688,12 @@ function priceMethodHTML(){
   const n=refs.length,nBox=refs.filter(function(r){return r.kind==='整箱';}).length,nGift=n-nBox;
   const wMin=Math.min.apply(null,refs.map(function(r){return r.wMin;})),wMax=Math.max.apply(null,refs.map(function(r){return r.wMax;}));
   const wTxt=fmtPriceNum(wMin)+'–'+fmtPriceNum(wMax);
-  return '<div class="card" id="priceMethod"><h2>🏷️ 价格口径与复核说明 <small>非官方 · 非实时 · 只作粗筛</small></h2>'
-   +'<div class="prov-meta"><span class="prov-chip">最近复核 '+DATA_META.toolsVerifiedAt+'</span><span class="prov-chip">下次复核 '+DATA_META.nextReview+'</span><span class="prov-chip">来源：'+n+' 个品牌卡既有 priceNote</span><span class="prov-chip warn">非政府定价 / 非实时比价</span></div>'
-   +'<div class="gl-item"><div class="gl-t">① 区间从哪来</div><div class="gl-d">来自 '+n+' 个品牌详情卡的 <code>priceNote</code>（'+nBox+' 个整箱、'+nGift+' 个礼盒；卡片参考净重覆盖 '+wTxt+'kg，整箱多为 2.5–5kg，草莓礼盒多为 1.5–3kg，猕猴桃整箱/礼盒多为 2.5–5kg），例如“整箱参考 50–100 元 / 2.5–5kg”或“礼盒参考 80–160 元 / 1.5–3kg”。这是<b>编辑整理的常见市场参考区间</b>，不是政府定价、不是产区收购价，也没有做标准化市场抽样或电商实时抓价；原始 <code>priceNote</code> / <code>priceBand</code> 数值未改。</div></div>'
-   +'<div class="gl-item"><div class="gl-t">② 怎么判断（v3.3 总价优先）</div><div class="gl-d"><b>净重落在 '+wTxt+'kg 参考区间内：</b>先拿你看到的总价对照参考总价区间——低于下限 → 低价预警；在区间内 → 价格正常；高于上限 → 先看是否礼盒、精品大果、空运等溢价。<b>元/kg 只作辅助显示</b>，不再用“折算中值”把正常高价误判成偏低端。<br><b>净重低于 '+fmtPriceNum(wMin)+'kg 或高于 '+fmtPriceNum(wMax)+'kg：</b>不能直接和整箱/礼盒总价比；只按最宽口径（总价下限÷最大净重 到 总价上限÷最小净重）给出元/kg粗参考，并提示按同规格核对。<br><b>净重不明：</b>先问清“净重多少 kg”；把纸箱/冰袋当净重会低估实际元/kg。</div></div>'
-   +'<div class="gl-item"><div class="gl-t">③ 适用边界</div><div class="gl-d">只用于下单前发现“价格明显偏离常见区间”的粗筛，<b>不是价格欺诈认定、不是真伪鉴定、不构成交易定价建议</b>。低于下限不等于假货，可能对应小果、冷库尾货、临期清仓、产地直发、渠道促销或不包邮；高价也不等于更好。价格随季节、城市、渠道、等级和运费波动，本站不提供实时价格、库存或比价。</div></div>'
-   +'<div class="gl-item"><div class="gl-t">④ 法规依据（只支撑明码标价，不提供价格区间）</div><div class="gl-d"><a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）</a>第 7 条要求同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；第 13 条要求网络销售明码标价。具体参考区间仍是编辑整理值，法规不是价格来源。</div></div>'
-   +'<div class="gl-item"><div class="gl-t">⑤ 多久复核一次 / 怎么纠错</div><div class="gl-d">最近复核 '+DATA_META.toolsVerifiedAt+'，下次复核 '+DATA_META.nextReview+'（与季度复核同步）；官方来源每周巡检只查标准和公告是否变化，不会自动改价格。若你所在城市同规格常见价明显偏离卡片区间，请走下方「发现错误或过时？」入口，附<b>日期、城市/渠道、同规格净重与商品链接或价签</b>，维护者核对后再改 <code>priceNote</code> 并升版。</div></div>'
+  return '<div class="card" id="priceMethod"><h2>🏷️ 价格区间怎么看 <small>参考价 · 非官方 · 非实时</small></h2>'
+   +'<div class="prov-meta"><span class="prov-chip">价格参考最近复核 '+DATA_META.toolsVerifiedAt+'</span><span class="prov-chip">下次复核 '+DATA_META.nextReview+'</span><span class="prov-chip warn">非政府定价 / 非实时比价</span></div>'
+   +'<div class="gl-item"><div class="gl-t">区间从哪来</div><div class="gl-d">'+n+' 个品牌（'+nBox+' 个整箱、'+nGift+' 个礼盒）详情页的价格是<b>市场常见参考区间</b>，参考净重覆盖 '+wTxt+'kg（整箱多为 2.5–5kg，草莓礼盒多为 1.5–3kg，猕猴桃整箱/礼盒多为 2.5–5kg）。不是政府定价、产区收购价或实时行情。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">怎么对照</div><div class="gl-d">净重在参考范围内：<b>先看总价</b>——低于区间下限会提示低价，高于上限先看是否礼盒、精品大果或空运溢价；元/kg 只作辅助。净重超出范围：按同规格核对，不直接拿总价硬判。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">边界</div><div class="gl-d">只用于下单前粗筛：低于下限不等于假货，不是价格欺诈认定，也不是真伪鉴定，不构成交易定价建议。价格随季节、城市、渠道、等级和运费波动，本站不提供实时价格或比价。</div></div>'
+   +'<div class="gl-item"><div class="gl-t">标价依据</div><div class="gl-d"><a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条要求明码标价；法规只规范标价，不是价格来源，也不等同于价格欺诈认定或真伪鉴定。看到明显偏离同城同规格的常见价，可通过下方纠错模板反馈（附日期、城市/渠道、同规格净重）。</div></div>'
    +'</div>';
 }
 /* ===== v3.4：我的买前清单视图 / 本地自查 / 图片与打印 ===== */
@@ -2927,7 +2918,7 @@ function demoStart(fk){
 }
 function goSourcesWatch(){
   setView('sources');
-  setTimeout(function(){const el=document.getElementById('updateMeta');if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){el.scrollIntoView();}}},90);
+  setTimeout(function(){const el=document.getElementById('brandSources');if(el&&el.scrollIntoView){try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){el.scrollIntoView();}}},90);
 }
 function renderDemo(){
   const catBtns=Object.keys(FRUITS).map(function(k){
@@ -2935,19 +2926,19 @@ function renderDemo(){
   }).join('');
   const step3=savedProfile?'<button class="btn ghost" onclick="restoreProfile()">查看上次结果</button>':'<button class="btn ghost" onclick="setView(\'quiz\')">先完成测评</button>';
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>'
-  +'<div class="hero"><div class="eyebrow">60 秒演示路线 · 🎬</div><h1 style="font-size:22px">从选品类到看来源，一次走完</h1><p>6 步走完常用功能：选品类 → 测口味 → 品牌对比 → 数据来源 → 巡检与纠错。</p></div>'
+  +'<div class="hero"><div class="eyebrow">60 秒演示路线 · 🎬</div><h1 style="font-size:22px">从选品类到看来源，一次走完</h1><p>6 步走完常用功能：选品类 → 测口味 → 品牌对比 → 数据来源 → 纠错反馈。</p></div>'
   +'<div class="card"><h2>演示路线 <small>约 60 秒 · 6 步</small></h2>'
   +'<div class="demo-step"><span class="demo-num">1</span><div class="demo-body"><div class="dt">选一个品类开始</div><div class="dd">七品类已收录 52 个品牌、'+VCOUNT+' 个品种；点任意品类会直接进入该品类的口味测评（以桃、草莓、猕猴桃为例也可）。</div><div class="demo-actions">'+catBtns+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">2</span><div class="demo-body"><div class="dt">6 道题测口味</div><div class="dd">甜酸偏好、口感（脆 / 软）、香气、预算与用途；可切「专业问法」看 JAR / CATA 依据，当前品类为 '+F().emoji+' '+F().name+'。</div><div class="demo-actions"><button class="btn ghost" onclick="restartQuiz()">以当前品类（'+F().name+'）重新测评</button><button class="btn ghost" onclick="setView(\'quiz\')">继续查看测评</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">3</span><div class="demo-body"><div class="dt">看推荐结果与排除项</div><div class="dd">结果页可切换「不要太酸 / 不要太甜 / 不要偏软」实时重排，并可复制文案或生成分享卡片。</div><div class="demo-actions">'+step3+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">4</span><div class="demo-body"><div class="dt">2-3 个品牌并排对比</div><div class="dd">对比页叠加雷达图与专业指标（SSC / TA / 硬度或脆度 / 固酸比），价格行旁可进入品牌详情做「总价优先、元/kg辅助」的价格自查。</div><div class="demo-actions"><button class="btn ghost" onclick="setView(\'compare\')">打开品牌对比</button><button class="btn ghost" onclick="setView(\'brands\')">浏览品牌卡</button><button class="btn ghost" onclick="goDetail(\''+F().brands[0].id+'\')">看价格自查（'+F().brands[0].name+'）</button></div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页自动聚合七品类 52 个品牌的来源，并列出 10 条方法学文献、价格口径说明与最近一次官方巡检结果。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">直达官方巡检卡</button><button class="btn ghost" onclick="goPriceMethod()">看价格口径说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">6</span><div class="demo-body"><div class="dt">发现变化后怎么处理</div><div class="dd">每周一自动巡检 15 个官方来源，只生成报告 / Issue、不自动写入数值；发现数据过时或有误，可在品牌详情/来源页提交预填 GitHub Issue（带页面、版本、当前记录与核对清单），或复制带页面定位的纠错模板反馈。</div><div class="demo-actions"><a class="btn ghost" href="'+escAttr(correctionIssueURL())+'" target="_blank" rel="noopener">GitHub Issue 纠错 ↗</a><button class="btn ghost" onclick="copyFeedbackLink()">复制纠错反馈模板</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页汇总各品牌标准、公告与公开资料出处，并附方法学文献与价格说明。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">看品牌来源</button><button class="btn ghost" onclick="goPriceMethod()">看价格区间说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">6</span><div class="demo-body"><div class="dt">发现错误或过时？</div><div class="dd">发现数据有误、标准已更新或表述不清，可在品牌详情或来源页提交预填 GitHub Issue，或复制带页面定位的纠错模板发给维护者。</div><div class="demo-actions"><a class="btn ghost" href="'+escAttr(correctionIssueURL())+'" target="_blank" rel="noopener">GitHub Issue 纠错 ↗</a><button class="btn ghost" onclick="copyFeedbackLink()">复制纠错反馈模板</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div></div></div>'
   +'</div>'
   +'<div class="card"><h2>演示要点</h2>'
   +'<div class="gl-item"><div class="gl-t">七品类 52 品牌 / '+VCOUNT+' 品种</div><div class="gl-d">苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃通过同一套品质卡、测评、对比、品种科普与来源体系互通。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">每条数据都有出处</div><div class="gl-d">A 级国家标准 / 政府公告 / 地标与团标，B 级公开研究 / 高校与权威媒体，C 级待核实；未设指标写“标准未设/待核实”，不编造。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">官方来源自动巡检</div><div class="gl-d">15 个官方来源每周一自动比对哈希，发现变化生成报告 / Issue，由维护者核对原文后再升版，不自动写入未核实数值。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">证据等级与来源</div><div class="gl-d">A 级国家标准 / 政府公告 / 地标与团标，B 级公开研究 / 高校与权威媒体，C 级待核实；未设指标写“标准未设/待核实”，不编造。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">非实测边界</div><div class="gl-d">0-5 分风格值为编辑参考值，不是感官实验室实测；价格区间为市场常见参考，不是官方定价或实时报价。</div></div>'
   +'<div class="gl-item"><div class="gl-t">纯静态 + PWA 离线</div><div class="gl-d">GitHub Pages 可直接访问，支持添加到桌面 / 主屏幕与离线缓存；本机档案与收藏保存在浏览器，可导出 / 导入备份。</div></div>'
   +'</div>'
   +'<div class="footer-note">演示路线只做站内导航，不会清空你的档案；「以当前品类重新测评」会清除未完成的答题草稿。</div>';
@@ -2976,7 +2967,7 @@ function renderHome(){
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">'+svgIcon('receipt')+'</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">'+svgIcon('sliders')+'</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">'+svgIcon('cart')+'</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">'+svgIcon('play')+'</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与官方巡检，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">'+svgIcon('play')+'</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与纠错，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="openSearch()"><div class="left"><span class="ico">'+svgIcon('search')+'</span><div><div class="t">跨品类搜索</div><div class="d">52 个品牌 + '+VCOUNT+' 个品种 + 文化条目，一次搜遍苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃；支持俗称/别名/拼音，未收录会明确提示</div></div></div><span class="go">去搜 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'brands\')"><div class="left"><span class="ico">'+svgIcon('tag')+'</span><div><div class="t">品牌品质卡</div><div class="d">'+F().brands.length+' 大产区的直观标签，点开可看专业测量值</div></div></div><span class="go">浏览 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">'+svgIcon('leaf')+'</span><div><div class="t">品种科普</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见品种的来历、成熟期、口感与选购提示</div></div></div><span class="go">认品种 ›</span></div>'
@@ -3114,7 +3105,7 @@ function renderBrandDetail(){
   +'<div class="card"><h2>口味相近的还有 <small>按甜酸'+(F().firmLabel||'脆')+'香四项差异最小</small></h2><div style="margin-top:6px">'+similarBrands(b.id,2).map(s=>'<div class="entry" role="button" tabindex="0" onclick="goDetail(\''+s.x.id+'\')"><div class="left"><span class="ico">'+F().emoji+'</span><div><div class="t">'+s.x.name+'</div><div class="d">'+s.x.regionShort+' · '+s.x.tags.slice(0,3).join('、')+'</div></div></div><span class="go">差异 '+s.d.toFixed(1)+' ›</span></div>').join('')+'</div></div>'
   +'<div class="card"><h2>品牌的来历</h2><p style="font-size:13.5px;margin-top:8px">'+b.story+'</p></div>'
   +brandCultureHTML(b)
-  +'<div class="footer-note">这一页的数据有误、标准已更新或表述不清？<br>点下面预填 GitHub Issue（会带上本页链接、版本、当前数值与核对清单），或复制纠错模板发给维护者；维护者核对官方原文后再升版修改。'+correctionLinksHTML(b,false)+'</div>';
+  +'<div class="footer-note">这一页的数据有误、标准已更新或表述不清？<br>可以提交预填 GitHub Issue，或复制纠错模板发给维护者。'+correctionLinksHTML(b,false)+'</div>';
 }
 function brandsForVariety(name){const map=BRAND_VARIETIES[fruit]||{};return F().brands.filter(b=>(map[b.id]||[]).indexOf(name)>=0);}
 /* v2.1：跨品类跳转（品种 / 文化）与全局搜索 */
@@ -3596,62 +3587,17 @@ const GLOSSARY=[
   ['桃毛与桃仁','桃毛是常见过敏原之一，过敏体质者可削皮或熟食，吃桃后嘴痒、嘴唇肿、皮疹应停食并必要时就医（花粉-食物过敏综合征，Pru p 3 相关）；桃核内桃仁含苦杏仁苷类物质，不宜生食，药用桃仁需炮制并遵医嘱。']
 ];
 function theoryRefsHTML(){
-  return '<div class="card" id="theoryRefs"><h2>🧪 理论与方法依据 <small>测评、指标解释与数据口径的出处</small></h2>'
-  +'<p style="font-size:12.5px;color:var(--ink2);line-height:1.75;margin-top:6px">这里只列能检索到原文或 DOI 的方法学文献，说明“题目怎么设计、指标怎么解释、哪些只是编辑参考”。品牌数值与标准指标仍以各品牌卡和下方来源为准；查不到原文的写“待核实”，不填估算。</p>'
+  return '<div class="card" id="theoryRefs"><h2>🧪 理论与方法依据 <small>测评与指标解释的出处</small></h2>'
   +METHOD_REFS.map(function(r){
     const doi=r.doi?'<span style="color:var(--ink3)">DOI：'+r.doi+'</span>':'';
     const link=r.url?'<a href="'+r.url+'" target="_blank" rel="noopener">查看原文 / 来源页 ↗</a>':'';
     return '<details class="src-item"><summary style="flex-wrap:wrap"><span class="chip" style="margin:0 6px 0 0">'+r.tag+'</span><b>'+r.title+'</b><span class="brief">'+brief(r.cite,24)+'</span><span class="more">▾</span></summary><div class="sd" style="line-height:1.8"><b>文献：</b>'+r.cite+(doi?'<br>'+doi:'')+'<br><b>用于本 App：</b>'+r.note+(link?'<br>'+link:'')+'</div></details>';
   }).join('')
-  +'<div class="folk-note" style="margin-top:10px;line-height:1.75"><b>评分与算法边界：</b>52 个品牌的「甜 / 酸 / 紧实或脆 / 香」0-5 分与 <code>SCORE_RULES</code> 阈值是编辑参考值（据公开标准、品种描述和产区风格整理），不是感官实验室实测，也不是论文阈值；测评与「口味相近」只按这组参考值做透明排序，用来缩小选择范围，不能替代亲口试吃。上述文献支撑题目设计与指标解释，不代表本 App 的推荐算法经过同行评议验证。</div>'
+  +'<div class="folk-note" style="margin-top:10px;line-height:1.75"><b>评分边界：</b>52 个品牌的「甜 / 酸 / 紧实或脆 / 香」0-5 分是编辑参考值（据公开标准、品种描述和产区风格整理），不是感官实验室实测；测评与「口味相近」只按这组参考值排序，用来缩小选择范围，不能替代亲口试吃。</div>'
   +'</div>';
-}
-let actionsLiveCache=null,actionsLiveAt=0;
-function loadActionsLive(force){
-  const body=document.getElementById('actionsLiveBody');if(!body)return;
-  if(typeof fetch!=='function'||typeof location==='undefined'||!/^https?:$/.test(location.protocol)){body.textContent='当前环境未联网或为本地测试环境，未读取线上运行状态；下方为页面内置的本地巡检记录。';return;}
-  const now=Date.now();
-  if(!force&&actionsLiveCache&&now-actionsLiveAt<300000){body.innerHTML=actionsLiveCache;return;}
-  const render=function(html){actionsLiveCache=html;actionsLiveAt=Date.now();const el=document.getElementById('actionsLiveBody');if(el)el.innerHTML=html;};
-  const fail=function(msg){render('<span style="color:var(--ink3)">'+escHTML(msg)+' 这不影响页面其他内容；下方仍展示页面内置的巡检结果与限制。</span>');};
-  try{
-    const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
-    const timer=ctl?setTimeout(function(){try{ctl.abort();}catch(e){}},7000):null;
-    fetch('https://api.github.com/repos/'+FEEDBACK_REPO+'/actions/workflows/official-watch.yml/runs?per_page=1',ctl?{cache:'no-store',signal:ctl.signal}:{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(j){
-      if(timer)clearTimeout(timer);
-      const run=j&&Array.isArray(j.workflow_runs)&&j.workflow_runs[0];
-      if(!run){render('尚未读取到线上运行记录；可在 GitHub 仓库 Actions 页面查看。');return;}
-      const map={success:'✅ 成功',failure:'❌ 失败',cancelled:'⏹️ 已取消',skipped:'⏭️ 跳过',timed_out:'⌛ 超时'};
-      const st=run.status==='completed'?(map[run.conclusion]||run.conclusion||'已结束'):(run.status==='in_progress'?'⏳ 运行中':'🕒 排队中');
-      const when=run.updated_at||run.created_at;let wt=when||'—';try{wt=new Date(when).toLocaleString('zh-CN',{hour12:false});}catch(e){}
-      const ev=run.event==='schedule'?'定时（每周一 06:00 北京时间）':(run.event==='workflow_dispatch'?'手动触发':escHTML(run.event||'—'));
-      const link='<a href="'+escAttr(run.html_url||'')+'" target="_blank" rel="noopener">查看本次运行记录 ↗</a>';
-      render('最近一次线上运行：<b>'+st+'</b> · '+escHTML(wt)+' · '+ev+' · 第 '+escHTML(String(run.run_number||'—'))+' 次 · '+link+'<br><span style="font-size:11.5px;color:var(--ink3)">数据来自 GitHub 公开 API（未登录限流 60 次/小时，页面缓存 5 分钟）；只读取运行状态，不会修改仓库或数据；完整内容看该次运行的 Job Summary 与 Artifact。</span>');
-    }).catch(function(err){if(timer)clearTimeout(timer);fail('线上运行状态暂时读取不到（可能是网络或 API 限流）。');});
-  }catch(e){fail('线上运行状态暂时读取不到。');}
-}
-function updateMetaHTML(){
-  return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对：苹果/梨/柑橘/桃沿用 v2.6（2026-12-25，未改原始数值），葡萄沿用 v3.5（2026-12-26），草莓沿用 v3.7（2026-12-26），猕猴桃为 v3.8 新增（2026-12-26，按公告/地标/名特优新与期刊核实）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 + 葡萄 6 + 草莓 6 + 猕猴桃 6 共 52 个品牌，'+VCOUNT+' 个品种，七品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；v3.5 新增第五品类葡萄（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃已有数值 0 改动）；v3.6 在品种科普页与搜索结果为每个品种前置 12 个月份印记（成熟月高亮、本月描边，只解析既有 mature 原文的主成熟期（忽略括号内保鲜/上市期等备注），不改任何数据）；v3.7 新增第六品类草莓（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃/葡萄已有数值 0 改动）；v3.8 新增第七品类猕猴桃（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，已有六品类数值 0 改动）；v3.9 仅升级视觉与展示层（七品类主题色、统一线性 SVG 图标、导航托盘与七品类总览卡、深色与 reduced-motion 适配），品牌/品种/文化原始数值、priceNote / priceBand 与来源 0 改动；v3.10 仅精简界面冗余文案（删除口号式副标题与重复说明，存储页首屏改为「怎么放，怎么挑」，数据与来源 0 改动）；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">最近一次本地巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；GitHub Actions 下次自动运行：下周一 06:00（北京时间），结果写入本次运行的 Job Summary 与 Artifact（不自动提交回仓库；本地手动运行会更新本地 <code>data/official-update-report.json</code>）。</div></div>'
-  +'<div class="gl-item" id="actionsLive"><div class="gl-t">线上巡检最近一次运行（GitHub Actions）</div><div class="gl-d" id="actionsLiveBody">打开数据来源页时尝试读取公开 GitHub API 的最近一次运行状态；读不到也不影响下方本地巡检记录。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">清单共 '+DATA_META.watchCount+' 项：11 项由脚本自动比对哈希，4 个门户首页仅作人工核对入口；清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>，已推入发布仓）。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">发现变更后怎么处理</div><div class="gl-d">'+DATA_META.policy+' 自动巡检不修改页面、不提交数值；变化先进入巡检报告的 Job Summary / Artifact，再由维护者核对原文、更新标准号/指标/来源、升版发布。仓库未开启 Issues 时，工作流降级为警告并保留 Job Summary / Artifact。</div></div>'
-  +'<div class="folk-note" style="margin-top:8px;line-height:1.75"><b>巡检口径与限制：</b>'+DATA_META.watchNote+'</div>'
-  +'<div class="folk-note" style="margin-top:8px;line-height:1.75"><b>为什么不做“网页一改就自动改数值”：</b>官方页面改版、附件替换、旧标准作废都可能让机器误读；本站可核验的数值（SSC / TA / 硬度 / 固酸比）要求可追溯到原文门槛，宁可提示待核，也不自动写入未核实值。</div>'
-  +'</div>';
-}
-function recordReviewHTML(){
-  const rows=Object.keys(FRUITS).map(function(fk){
-    const F0=FRUITS[fk];
-    return F0.brands.map(function(b){
-      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+(b.verifiedAt||DATA_META.verifiedAt)+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+(b.verifiedAt||DATA_META.verifiedAt)+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值；v3.5 新增第五品类葡萄（6 品牌/10 品种/7 文化），苹果/梨/柑橘/桃已有数值 0 改动；v3.6 仅在品种科普与搜索增加月份印记展示，不改任何数据；v3.7 新增第六品类草莓（6 品牌/10 品种/7 文化），已有五品类数值 0 改动；v3.8 新增第七品类猕猴桃（6 品牌/10 品种/7 文化），已有六品类数值 0 改动；v3.9 仅升级视觉设计层，未改原始数值；v3.10 仅精简界面文案，未改原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
-    }).join('');
-  }).join('');
-  return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>'+Object.keys(FRUITS).reduce(function(n,k){return n+FRUITS[k].brands.length;},0)+' 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：苹果/梨/柑橘/桃最近核对为 '+DATA_META.verifiedAt+'，葡萄为 2026-12-26，草莓为 2026-12-26，猕猴桃为 2026-12-26，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
 }
 function correctionCardHTML(){
-  return '<div class="card" id="correction"><h2>✍️ 发现错误或过时？ <small>纠错闭环</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本站不自动改数：错误先核对官方原文，再登记来源、升版修复。你可以直接开 GitHub Issue（预填页面、版本、当前记录与核对清单），或复制纠错模板发给维护者。</p><div class="gl-item"><div class="gl-t">① 页面数值 / 标准：GitHub Issue 预填</div><div class="gl-d">只创建新的 Issue，不会直接改页面或数据；维护者核对官方原文后处理。</div><div>'+correctionLinksHTML(null,true)+'</div></div><div class="gl-item"><div class="gl-t">② 没有 GitHub 账号：复制纠错模板</div><div class="gl-d">点「复制纠错模板」会带上当前页面定位与版本号，补一句“哪一项、原文是什么、官方链接”即可发给维护者。</div></div><div class="gl-item"><div class="gl-t">③ 未收录品类 / 新来源</div><div class="gl-d">也走同一入口：写明希望补录的品类、对应官方公告或标准链接。本站只收录可追溯官方来源的条目，不用无来源内容凑数。</div></div></div>';
+  return '<div class="card" id="correction"><h2>✍️ 发现错误或过时？</h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">发现数据有误、标准已更新或表述不清，可以提交 GitHub Issue，或复制纠错模板发给维护者；请写明具体条目、原文与官方链接。未收录的品类或来源也走同一入口。</p>'+correctionLinksHTML(null,true)+'</div>';
 }
 function renderSources(){
   const refs=[
@@ -3752,60 +3698,24 @@ function renderSources(){
   });
   const lvCnt=l=>agg.filter(x=>x.level===l).length;
   const aggFiltered=agg.filter(x=>srcLevel==='all'||x.level===srcLevel);
-  const aggHTML='<div class="card"><h2>品牌品质数据来源 <small>自动聚合 · 共 '+agg.length+' 条</small></h2>'
+  const aggHTML='<div class="card" id="brandSources"><h2>品牌品质数据来源 <small>共 '+agg.length+' 条</small></h2>'
     +'<div class="filter-row wrap" style="margin-top:10px">'+[['all','全部 ('+agg.length+')'],['A','A 级 ('+lvCnt('A')+')'],['B','B 级 ('+lvCnt('B')+')'],['C','C / 待核实 ('+lvCnt('C')+')']].map(f=>'<button class="'+(srcLevel===f[0]?'on':'')+'" aria-pressed="'+(srcLevel===f[0])+'" onclick="srcLevel=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div>'
     +'<div style="font-size:12px;color:var(--ink3);margin:2px 0 8px">A = 国家标准 / 政府文件 / 官方登记规范 · B = 公开研究 / 高校专家（经权威渠道核实） · C = 待核实。当前显示 '+aggFiltered.length+' 条。</div>'
     +(aggFiltered.length?aggFiltered.map(x=>'<details class="src-item"><summary style="flex-wrap:wrap">'+lvBadge(x.level)+'<b>'+x.fruit+' · '+x.brands.join(' / ')+'</b><span class="brief">'+brief(x.text,26)+'</span><span class="more">▾</span></summary><div class="sd">'+x.text+'</div></details>').join(''):'<div style="font-size:13px;color:var(--ink3);padding:8px 0">该等级暂无已核实来源。</div>')
     +'</div>';
-  const glosHTML='<div class="card"><h2>📖 指标术语速查</h2><div style="margin-top:8px">'+GLOSSARY.map(g=>'<div class="gl-item"><div class="gl-t">'+g[0]+'</div><div class="gl-d">'+g[1]+'</div></div>').join('')+'</div></div>';
-  return '<div class="hero"><div class="eyebrow">数据来源 · 📚</div><h1 style="font-size:22px">每一条数据都有出处</h1><p>官方标准、政府文件、学术报告标 A/B 并写明出处；查不到的标“待核实”，不编造。风格分值为编辑参考值；官方来源每周自动巡检，核对原文后升版。</p></div>'
-  +updateMetaHTML()
-  +dataLedgerHTML()
-  +priceMethodHTML()
-  +recordReviewHTML()
-  +correctionCardHTML()
-  +theoryRefsHTML()
-  +'<div class="card"><h2>数据说明与更新记录</h2><ul class="sources-list">'
-  +'<li><b>2026-12-26 · v3.10</b>：界面文案精简（品牌原始数值、priceNote / priceBand、品种、78 条文化、方法学来源与 15 项巡检清单 0 改动，不新增第 9 个顶部 tab、不引入后端）：删除品牌卡「货架前 10 秒能读完」、数据身份证「先看口径，再看数字」、价格卡「先对总价 · 低价先核对」、直观感受「看得懂的第一层」、探索更多「先速查，再深入」、品牌预览「点击查看完整介绍」、文化时间线「每步都有出处」、故事「点击展开全文」、演示要点「评委可能关心的 4 件事」等冗余副标题；存储与挑选页首屏改为「怎么放，怎么挑」，移除重复的官方/民间长说明（模式切换、卡片口径与民间经验提示保留）；精简首页 / 货架速查 / 调音台 / 对比 / 演示 / 文化 / 按人群 / 来源 / 买前清单 / 账户页的重复引导语；所有价格、非实测、民俗文化与来源边界保留；sw.js 缓存升 guozhi-v31。</li>'
-  +'<li><b>2026-12-26 · v3.9</b>：视觉与展示层升级「七品类主题色 + 统一线性图标」（品牌原始数值、priceNote / priceBand、品种、78 条文化、方法学来源与 15 项巡检清单 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 七品类主题色系统：苹果柿红、梨橄榄绿、柑橘暖橙、桃豆沙红、葡萄紫、草莓莓红、猕猴桃藤绿，每品类浅色/深色各一套 CSS 变量，覆盖主色、深色、浅底、Hero 渐变、active 导航、主按钮、focus ring、进度条与选中态，主色对比度均按 WCAG 相对亮度校到 ≥4.5:1；② 统一线性 SVG 图标：内联 symbol sprite（17 个符号），替换顶部 8 个导航 tab、搜索/深浅色/本机档案按钮、首页 Hero 3 个 CTA 与 11 个探索入口的 emoji 图标，水果 emoji 仍作品类内容标识；③ 顶栏导航改为独立圆角托盘并适配 390/360 宽度 4×2 布局，七品类总览每张卡使用各自品类色瓷贴/选中态；Hero 果徽改玻璃圆形，卡片标题竖条、入口图标瓷贴与按钮统一跟随当前品类色；④ 新增 prefers-reduced-motion 降级与主题色切换过渡；⑤ 同步重拍 PWA 截图、重制 1200×630 分享图；sw.js 缓存升 guozhi-v30。</li>'
-  +'<li><b>2026-12-26 · v3.8</b>：新增第七水果品类「猕猴桃」（苹果/梨/柑橘/桃/葡萄/草莓已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的猕猴桃品牌——周至猕猴桃（2007 年第 44 号公告 + 2025 鲜果等级标准/名特优新 + DB61/T 2093.7-2025）、眉县猕猴桃（2025 年第 646 号公告 + DB61/T 2161-2026 + 2026 采收指导）、苍溪红心猕猴桃（2004 年第 33 号公告 + DB5108/T 24.5-2021/43-2023 + 全国名特优新）、修文猕猴桃（2014 年第 139 号公告 + DB5201/T 122-2022 + DB52/T 1503.7-2020）、蒲江猕猴桃（2010 年第 109 号公告 + DB5101/T 155-2023）、西峡猕猴桃（2008 年第 104 号公告 + DB41/T 823-2022）；② 10 个猕猴桃品种科普：徐香、翠香、海沃德、秦美、红阳、东红、金艳、贵长、瑞玉、农大金猕，逐条标来源与 A/B 证据等级；③ 7 条猕猴桃文化条目：中国原产与 1904 新西兰引种、诗经苌楚（B）、眉县国家地标、苍溪红心、修文贵长、后熟与乙烯（B）、毛桃/奇异果 C 级民俗（folk + now）；④ 猕猴桃 12 个月当季提示、7 项营养基线（中国食物成分表第 6 版 + GI 约 52）、4 类人群、11 条时间线、存储/挑选/民间经验/警示、测评题与货架速查接入；⑤ 搜索新增 猕猴桃/奇异果/红心猕猴桃/黄心猕猴桃/绿心猕猴桃/徐香/翠香/海沃德/秦美/红阳/东红/金艳/贵长/瑞玉/农大金猕 等别名与拼音；NOT_COVERED 拆出猕猴桃加工品与软枣猕猴桃；⑥ 顶部品类切换 6→7 项（≤560px 两行 4+3 布局），首页总览、演示路线、搜索页、来源页与价格口径计数同步为七品类 52 品牌 / '+VCOUNT+' 品种 / 78 条文化；价格口径文案适配猕猴桃 2.5–5kg 整箱/礼盒；sw.js 缓存升 guozhi-v29；资料核实表见《猕猴桃品类资料核实表-v3.8.md》。</li>'
-  +'<li><b>2026-12-26 · v3.7</b>：新增第六水果品类「草莓」（苹果/梨/柑橘/桃/葡萄已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的草莓品牌——丹东草莓（公告第 646 号 + 东港草莓 T/DGSS 002-2023）、长丰草莓（公告第 632 号 + T/AHFIA 050-2020G + 安徽省农业农村厅 2025 名特优新实测）、建德草莓（公告第 640 号 + T/ZNZ 255.1-2024 + 建德红 2026 果树学报）、昌平草莓（DB11/T 992-2021 + 2025 地理标志保护要求）、双流冬草莓（2005 年第 194 号公告 + DB5101/T 88-2020）、满城草莓（2016 国家地理标志 + 河北省农业农村厅 2026 全国名特优新推介）；② 10 个草莓品种科普：红颜（九九/红颊）、章姬、丰香、甜查理、京藏香、艳丽、幸香、建德红（浙莓17号）、阿尔比、卡玛罗莎，逐条标来源与 A/B 证据等级；③ 7 条草莓文化条目：1915 年引种、世界第一生产大国、花托瘦果、大棚草莓、双流冬草莓、2012 昌平世界草莓大会、丹东“九九草莓”C 级民俗（folk + now）；④ 草莓 12 个月当季提示、7 项营养基线（中国食物成分表第 6 版 + GI 约 40）、4 类人群、8 条时间线、存储/挑选/民间经验/警示、测评题与货架速查接入；⑤ 搜索新增 草莓/冬草莓/九九/红颊/红颜/章姬/牛奶草莓/丰香/甜查理/京藏香/艳丽/幸香/建德红/浙莓17号/阿尔比/卡玛罗莎 等别名与拼音；⑥ 顶部品类切换 5→6 项，首页总览、演示路线、搜索页、来源页与价格口径计数同步为六品类 46 品牌 / '+VCOUNT+' 品种 / 71 条文化；价格口径文案适配草莓 1.5–3kg 礼盒；sw.js 缓存升 guozhi-v28；资料核实表见《草莓品类资料核实表-v3.7.md》。</li>'
-  +'<li><b>2026-12-26 · v3.6</b>：品种「月份印记」前置（品牌原始数值、priceNote / priceBand、品种、文化与巡检清单 0 改动，不新增顶部 tab、不引入后端）：① 品种科普页 56 个品种每条折叠前常驻显示 12 个月份印记（1-12 月小格），该品种成熟/上市月份高亮，当前月份再加描边；右侧同时给出月份范围（如「7–9 月」「4–5 月、7–9 月」）；② 月份全部从各品种既有 <code>mature</code> 原文解析主成熟期（支持 4-5 月、7 月下旬-8 月、11 月-次年 1 月等写法；括号内挂树保鲜/留树/设施完熟/上市期等备注与逗号后“最佳”赏味期不计入），不新增、不改写任何原始数据；③ 搜索结果中的品种条目同步显示月份范围；④ sw.js 缓存升 guozhi-v27；新增 test-v36.mjs，全量测试与本地/线上验收。</li>'
-  +'<li><b>2026-12-26 · v3.5</b>：新增第五水果品类「葡萄」（苹果/梨/柑橘/桃已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的葡萄品牌——吐鲁番葡萄（GB/T 19585-2008 + 2026 开园指导价）、敦煌葡萄（2012 年第 222 号公告 + DB62/T 2387-2013 + 2022 评价）、大泽山葡萄（DB3702/T 24.1/24.2-2023）、萧县葡萄（DB34/T 3333-2019）、浦江葡萄（公告第 640 号 + DB3307/T 110-2020）、宾川葡萄（全国名特优新 2025 + 大理州农业农村局 2026）；② 10 个葡萄品种科普：巨峰、夏黑、阳光玫瑰、玫瑰香、无核白、红地球（红提）、金手指、醉金香、克瑞森（无核）、泽香，逐条标来源与 A/B 证据等级；③ 7 条葡萄文化条目：张骞通西域、凉州词、吐鲁番、敦煌、大泽山农谚（C 级口传）、宾川早熟、七夕葡萄架民俗（C 级口传，now 明确无科学依据）；④ 葡萄 12 个月当季提示、7 项营养基线、4 类人群推荐、8 条时间线、存储与挑选/民间经验/警示、6 题测评题与货架速查接入；⑤ 搜索新增 葡萄/提子/红提/巨峰/阳光玫瑰/夏黑/克瑞森/无核白/玫瑰香/金手指/泽香/醉金香 别名与拼音；⑥ 首页总览、演示路线、搜索页、来源页计数与文案同步为五品类 40 品牌 / '+VCOUNT+' 品种 / 64 条文化；sw.js 缓存升 guozhi-v26；资料核实表见《葡萄品类资料核实表-v3.5.md》。</li>'
-  +'<li><b>2026-12-26 · v3.4</b>：买前清单 + PWA 更新提示 + 线上巡检状态只读展示（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源与 15 项巡检清单数量 0 改动，不新增顶部 tab、不引入后端）：① 新增内部视图「🧾 我的买前清单」（#/buylist，不占顶部 tab，首页「探索更多」、推荐结果、货架速查、调音台、对比表、品牌详情均有入口）：最多放 3 个品牌，汇总参考价与净重、当月供应状态、怎么挑/怎么放与 6 项买前核对清单；每个品牌可输入总价与净重做本地价格自查（复用 v3.3 总价优先规则，结果只存本机）；支持保存 PNG 清单图片、打印、复制文字与清空；② 对比页列头新增「加入买前清单」入口（对比本身仍支持 2-3 个品牌）；③ PWA 新增「发现新版本，立即刷新」提示条：Service Worker 更新时等待用户点击后 skipWaiting 并刷新（首次安装仍自动激活），避免老用户长期停留在旧缓存；④ 来源页「更新机制与最近核对」新增「线上巡检最近一次运行（GitHub Actions）」：通过 GitHub 公开 API 只读读取最近一次运行状态与链接，失败静默降级，不影响内置本地巡检记录；⑤ 备份导出/导入 JSON 新增可选的买前清单与自查输入，旧备份仍可导入；缓存升 guozhi-v25。</li>'
-  +'<li><b>2026-12-26 · v3.3</b>：价格判定修正 + 价格口径说明 + 官方巡检落地上线（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 修正 v3.2 价格自查判定：净重 2.5–5kg 时改为<b>总价优先</b>对照参考总价区间（低于下限预警 / 区间内正常 / 高于上限提示看礼盒与精品溢价），元/kg 只作辅助，不再用折算中值把正常高价误判成偏低端；净重低于 2.5kg 或高于 5kg 时不直接对比整箱总价，只给元/kg粗参考并提示按同规格核对；② 品牌详情价格卡、存储挑选页「买前看价格」、品牌对比表均加价格自查入口/口径指引；③ 来源页新增「🏷️ 价格口径与复核说明」卡：写明区间来自 34 个品牌卡既有 priceNote（编辑整理常见参考，非官方定价、非实时比价、未做标准化市场抽样）、总价优先的判定公式、净重边界、法规只支撑明码标价、复核日期与纠错方式；④ 60 秒演示路线第 4 步加入价格自查入口；⑤ 官方来源巡检脚本、清单、快照与 GitHub Actions 工作流推入发布仓（每周一 06:00 北京时间自动运行，发现变化只生成报告/Issue，人工核对原文后才升版）；缓存升 guozhi-v24。</li>'
-  +'<li><b>2026-12-26 · v3.2</b>：价格区间与低价自查（品牌原始数值、priceNote/priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 品牌详情在「数据身份证」后新增「💰 价格区间与低价自查」：显示卡片原口径（整箱/礼盒 X–Y 元）并按最宽口径粗算元/kg 参考区间；输入你看到的总价与净重后，本地判断四档——低于折算下限（低价预警，不等于假货，附 6 条核对清单）、贴近下限、区间内、高于上限；输入只在本机计算，不上传、不保存；② 品牌详情与存储挑选页补 6 条低价核对清单（净重/毛重、规格等级、新鲜度、品种产地、运费与附加条件、凭证售后）；③ 存储挑选页新增「买前看价格」卡；④ 核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）第 7、13 条；缓存升 guozhi-v23。</li>'
-  +'<li><b>2026-12-26 · v3.1</b>：品种科普扩充（品牌原始数值、已有品种、文化条目、方法学来源 0 改动，不新增顶部 tab）：① 四品类品种科普 34→46，各新增 3 个：苹果 瑞阳、瑞香红、维纳斯黄金（威海金）；梨 翠冠、红香酥、山农酥；柑橘 春见（耙耙柑）、爱媛38号（果冻橙）、不知火（丑橘、丑柑）；桃 中油桃4号（中油4号）、金霞油蟠、映霜红；② 每个新品种逐条标注成熟期、来源、口感、代表产区、选购提示与 A/B 来源，覆盖地方标准、团体标准、品种登记、高校/农科院与期刊；③ 搜索新增俗称别名：耙耙柑→春见，丑橘/丑柑→不知火，果冻橙→爱媛38号，威海金→维纳斯黄金，中油4号→中油桃4号；“茂谷柑/红美人（爱媛28号）”等仍保留暂未收录提示；④ 首页、搜索页、演示页与来源页的品种数改为动态显示（34 品牌 / 46 品种）；缓存升 guozhi-v22。</li>'
-  +'<li><b>2026-12-26 · v3.0</b>：视觉设计升级「果物志」（不改任何品牌数值、文化条目、来源与功能逻辑，不新增第 9 个顶部 tab）：① 色彩与字体系统更新：米纸底色 + 柿红主色 + 松绿辅助色，标题改用衬线宋体风格、正文保持无衬线，统一卡片圆角 / 描边 / 阴影；② 顶栏重做：品牌印章图标 + 版本胶囊、果品切换改为轻量分段控件、主导航 active 改为柿红渐变胶囊；③ 首页信息编排升级：Hero 改为深柿红主视觉卡（季节果图标 + 品牌 / 品种 / 来源 / 离线四条信任标签），四品类总览强调当前品类、当季果单统一节气卡片、探索更多改为两列瓷贴网格（≤600px 单列）、区域品牌预览改为两列产地卡并加箭头引导；④ 深色模式同步适配，保留键盘焦点可见与 reduced-motion；sw.js 缓存升 guozhi-v21。</li>'
-  +'<li><b>2026-12-26 · v2.9</b>：选果调音台 / 十二月令·果历 / 数据身份证（不改任何品牌原始数值、不新增第 9 个顶部 tab、不引入后端）：① 新增内部视图「🎛️ 选果调音台」（#/mixer，不占顶部 tab，首页与货架速查结果页有入口）：用 5 个滑杆设定甜度、酸度、口感、香气、实惠目标（0 = 不挑，1–5 档），只按既有 0-5 分编辑参考值与价格带 1/2/3 档做透明差距计算，Top3 实时重排并显示名次升降、各维度合拍条、“为什么排进来 / 差在哪”和“换一种偏好谁上位”的反事实提示；不显示伪精确百分比，支持一键带入本机口味档案；② 文化页「本月文化卡」升级为「十二月令·果历」：12 个月可点选翻看，每月一张已核实文化主卡（保留双层说明、出处、分享卡与复制文案），并联动当月应季/冷库供应品牌与现有挑选提示；没有强季节条目的月份回落到常读条目，不编造新考据；③ 品牌详情新增「🪪 数据身份证」：SSC / TA / 硬度（柑橘为紧实度）/ 糖酸比 / 价格带逐项列原文数值与口径类型，标注最近核对、下次复核、来源 A/B/C 计数与数据版本；每条指标可点开来源原文，含“待核实”字样时显示警示；④ 来源页新增「🧾 字段级数据变更台账」（从 v2.8 起登记，改前→改后与依据）与 v2.9 更新记录；⑤ 数据边界：DATA_META.version=v2.9、toolsVerifiedAt=2026-12-26，品牌 verifiedAt 仍 2026-12-25、cultureVerifiedAt 仍 2026-12-26；sw.js 缓存升 guozhi-v20。</li>'
-  +'<li><b>2026-12-26 · v2.8</b>：文化传承升级（不改任何品牌原始数值、不新增第 9 个顶部 tab、不引入后端）：① 文化页新增「本月文化卡」：按当前月份 + 当前品类从已核实文化条目中自动选一条置顶（如 12 月苹果“平安果”、11 月柑橘“橙黄橘绿时/立冬采黄柑”、3 月梨“惊蛰吃梨”、1 月桃“桃符”），切换顶部月份或品类会换卡，并附“民间怎么说 / 现在怎么看”、出处与操作按钮；② 新增类型筛选：全部 / 典籍史料 / 诗词文学 / 农谚民俗 / 传说 / 科学解释，带条数；每条加 A/B/C 证据等级徽标（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗，仅作文化记录）；③ 四品类农谚民俗补录与双层说明：新增 12 条、改写 5 条（共 17 条）并逐条核对来源——苹果新增 1 条农谚并改写“平安果”考据（澎湃新闻 2026-12-23 + 人民网/中新网 2015 辟谣），改写 2 条农谚补充“现在怎么看”；梨新增“惊蛰吃梨”“桃三杏四梨五年”“七月里核桃八月里梨”并改写“一梨润三秋”；柑橘新增“潮汕大吉年俗”“立冬三日采黄柑”“雨水节接柑仔”“桃三李四柑八年”；桃新增“桃符”“桃三杏四梨五年”“桃饱人杏伤人”与“肥城桃木雕刻（2006 年山东省级非遗）”，改写“蟠桃与寿桃”；所有农谚/民俗/传说条目加“民间怎么说”与“现在怎么看”，明确民俗不等于功效或医学结论；④ 品牌 ↔ 文化互链：品牌详情新增「果俗与来历」卡，列出并跳转该品牌相关文化条目；文化条目保留并补全关联品牌跳转；⑤ 新增文化分享卡：每条文化可生成 750px 宽 PNG「文化传承卡」（标题、正文、民间怎么说/现在怎么看、出处、页面地址），并可一键复制文化卡文案；⑥ 数据边界：`DATA_META.version=v2.8`、`cultureVerifiedAt=2026-12-26`，品牌 `verifiedAt` 仍 2026-12-25；`sw.js` 缓存升 `guozhi-v19`；文化条数 45→57 条（苹果 16 / 梨 13 / 柑橘 17 / 桃 11）。</li>'
-  +'<li><b>2026-12-25 · v2.7</b>：现实货架场景与纠错闭环（不改任何品牌原始数值、不新增第 9 个顶部 tab、不引入后端）：① 首页主 CTA 改为「货架前 30 秒速查」（#/shelf 内部视图，PWA 快捷方式同步），3 个小问题（场景 / 口感 / 存放）按 bestFor、0-5 分编辑参考值、公开供应期与耐储等级透明排序，给出 2-3 个候选；`#/demo` 降级为「探索更多」里的 60 秒评审演示；② 品牌卡顶部与详情页新增固定「三行结论」：本月是应季鲜果 / 冷库贮藏果 / 非应季、怎么挑、回家怎么放；品牌详情新增「指标人话翻译」卡，把甜/酸/脆香 0-5 分译成口感并显示同品类均值，保留 SSC/TA/硬度原值、标准号与来源，在每个专业指标旁再标「人话」与「标准门槛 ≠ 本批实测」；③ 新增「买前 30 秒：包装与溯源码核验」卡（品牌详情与存储页均可见）：4 看（产地保护范围 / 时间与生产主体 / 检测报告是否本批 / 扫码与合格证）+ 官方查询入口（国家知识产权局地理标志产品与用标企业检索、全国名特优新名录、农业农村部第 989 号公告、承诺达标合格证管理办法），说明产区公用品牌 ≠ 企业品牌 ≠ 这一箱批次；④ 搜索支持俗称/别名/拼音（砂糖橘→沙糖桔、冰糖心、鹰嘴桃、shuimitao 等），未收录的耙耙柑/车厘子/阳光玫瑰等给明确「暂未收录」与相近入口；新增 GitHub Issue 预填纠错（仓库 yumowang/guozhi-web-live，带页面链接、版本、当前记录与核对清单），保留复制模板；品牌卡与详情显示「本卡最近核对 / 下次复核」，来源页新增 34 品牌逐条核对清单与纠错说明；⑤ `sw.js` 缓存升 `guozhi-v18`。</li>'
-  +'<li><b>2026-12-25 · v2.6</b>：四品类一致性 + 比赛演示体验：① 首页新增「四品类总览」卡片：一屏显示苹果 / 梨 / 柑橘 / 桃四品类的品牌数、品种数、当月当季品牌数与代表品牌，点击任意品类可切换（当前品类点击进入品牌卡），移动端 2×2 网格；② 新增不占顶部 tab 的「60 秒演示路线」视图（`#/demo`），从选品类 → 6 道题测口味 → 推荐与排除项 → 品牌对比 → 专业数据与来源 → 官方巡检与纠错共 6 步，并在首页 hero 与「探索更多」加入口；入口高亮首页 tab；③ 重制四品类视觉物料：重拍 `screenshot-mobile-home.png`（540×1170）与 `screenshot-wide-home.png`（1280×720），重做 `og-image.png`（1200×630：四品类、34 个产区品牌 / 34 个品种、平谷大桃雷达「甜 4.2 / 酸 1.9 / 脆度 3.8 / 香 3.8」0-5 分风格参考值·非实测），`manifest.json` 的 description 与 screenshots label 同步为四品类；④ 来源页「更新机制与最近核对」卡新增「最近一次自动巡检」结果（15 项 unchanged、0 变化、0 错误），`DATA_META` 升 v2.6；⑤ 性能与可访问性体检：CDP 实测首屏加载、DOM 规模与 390 / 540 / 760 / 1280 四档视口无横向溢出，修正浅色 `--ink3` 与品牌按钮对比度（浅色 `--ink3` 5.06、品牌底白字 5.22，深色品牌底改 `--brand-ink` 深字 6.97，全部达 WCAG AA），键盘焦点 2px 可见、交互控件无可访问名称缺失；⑥ `sw.js` 缓存升 `guozhi-v17`。</li>'
-  +'<li><b>2026-12-25 · v2.5</b>：新增第四水果品类「桃」：① 8 个地标/区域品牌（平谷大桃、阳山水蜜桃、奉化水蜜桃、龙泉驿水蜜桃、炎陵黄桃、肥城桃、奉贤黄桃、连平鹰嘴蜜桃），覆盖北京/江苏/浙江/四川/湖南/山东/上海/广东，9 个常见品种（湖景蜜露、白凤、大久保、燕红、锦绣黄桃、锦园黄桃、肥城佛桃、连平鹰嘴蜜桃、晚白桃），34 个品牌 / 34 个品种，四品类全部互通；② 桃无统一国家产品标准，逐品牌登记地理标志公告（第 640/646/135 号等）、地方标准（DB11/T 396-2016、DB31/T 488-2019、DB5101/T 235-2025、DB4416/T 41-2025）与团体标准（T/YSSMT 104-2023、T/SDYY 102-2022、T/ZNZ 405.5-2025），未设项一律写“标准未设/待核实”，炎陵黄桃公告中单位异常项不作依据；③ 桃 12 个月当季提示、8 项营养基线、4 类人群推荐、7 条文化故事、9 条时间线、存储与挑选（软桃/硬桃分开、桃毛过敏、桃仁与发霉警示）；应季条非鲜果月份按 `freshMonths`/`storageMonths` 区分“冷库/贮藏果”与“非应季”（不再把未上市月份一律写成冷库供应）；④ 测评题按桃口径覆盖（脆爽/软糯、CATA 描述词、设计依据引 GB/T 26904-2020 与各桃标准；苹果试验仅作方法学参照）；⑤ 修复 cap:0（软溶质桃不耐久储）在评分/对比/自检中被 or 2 误当 2 的问题；备份导出/导入收藏改为按品类动态，桃收藏可随档案迁移；⑥ sw.js 缓存升 guozhi-v16，监测清单新增 3 个桃官方来源（平谷 DB11/T 396-2016、龙泉驿 DB5101/T 235-2025、肥城桃 T/SDYY 102-2022），watchCount 12→15。</li>'
-  +'<li><b>2026-12-25 · v2.4</b>：来源与理论依据体系化 + 官方来源自动巡检：① 新增「理论与方法依据」卡片，补全 Harker 2002a/2002b（质地、甜酸与仪器指标，含 DOI）、Harker 2008（作者与 DOI 补全）、Harker 2024（8 位作者与完整标题）、ASTM MNL63 JAR 量表、Ares &amp; Jaeger 2015 CATA 方法章、USDA Agriculture Handbook 66（2016）贮藏依据；② 修正 Harker 2008 消费者样本表述为“每个评价日 100+ 消费者”（原文摘要口径），修正来源页灵宝苹果旧引用“总酸≤0.3%”为“≤0.4%”；③ SSC/TA/糖酸比说明补上预测力限制（°Brix 与甜味 r≈0.41、TA 与酸味 r≈0.86，Harker 2002b），并把 26 品牌 0-5 分与 `SCORE_RULES` 统一标注为“编辑参考值、非实测、非文献阈值”；④ 新增官方来源巡检脚本 `scripts/watch-official-sources.mjs` + 清单 `data/official-watchlist.json` + 快照 `data/official-snapshots.json` + GitHub Actions 工作流 `.github/workflows/official-watch.yml`（每周一 06:00 北京时间巡检，发现变化只生成报告/Issue，不自动写入数值）；⑤ `sw.js` 缓存升 `guozhi-v15`。</li>'
-  +'<li><b>2026-12-25 · v2.3</b>：P0-4 官方标准补查与数据修正：① 苹果——阿克苏补充 DB65/T 3503-2020 总酸≤0.4%、硬度≥7.5 kg/cm² 与 T/ARAA 006-2023；灵宝补 GB/T 22740-2008 总酸≤0.4%、硬度 78.4 N/cm²（约 8.0 kg/cm²），修正原总酸≤0.3% 口径；花牛补 2007 年第 168 号公告 SSC≥12.5%、总酸≤0.3%、去皮硬度≥6.5 kg/cm²、固酸比≥35:1；② 梨——砀山补 DB34/T 3398-2019 总酸≤0.10%、去皮/带皮硬度与分级 SSC；秋月补 T/LLCH 002-2022 总酸≤0.14%；黄冠补 DB13/T 1571-2012 总酸≤0.2%、硬度 6.0-7.0 kgf/cm² 与 DB1306/T 79-2005 固酸比；隰县玉露香注明 DB14/T 1702-2018 未设总酸/固酸比；③ 柑橘——赣南改引现行 DB36/T 2015-2024（旧 DB36/T 389-2019 已于 2024-04-24 废止），奉节标准名更正为《地理标志产品质量要求 奉节脐橙》，廉江修正一级 SSC≥12.0% 并标注 DB44/T 821-2010 已废止，黄岩补 GB/T 19697-2008 将 SSC 修订为 ≥11.5%，秭归/南丰/四会/武鸣注明标准未设项，南丰、四会、黄岩、灵宝、阿克苏固酸比按标准门槛值注明“估算”；④ `sw.js` 缓存升 `guozhi-v14`，来源页待核实清单同步到 v2.3。</li>'
-  +'<li><b>2026-12-25 · v2.2</b>：当季与安装体验升级：① 按当前月份把「当季鲜果」品牌优先排在品牌卡列表与首页品牌速览最前，并加「本月当季」徽标；品牌卡页顶部新增「X 月当季鲜果（N 个）」速览条（chips 可点开品质卡），品牌详情标题旁也显示当季徽标（依据各品牌 `freshMonths` 公开采收 / 供应期，不代表具体批次）；② PWA 安装体验：`manifest.json` 新增 540×1170（窄屏）与 1280×720（宽屏）真实页面截图，账户页新增「安装到桌面 / 手机」卡片（拦截 `beforeinstallprompt`，支持一键拉起安装；不可用时按 iPhone / Android / 电脑给出步骤提示，独立窗口运行时显示已安装状态）；`sw.js` 缓存升级 `guozhi-v13` 并纳入 `og-image.png` 与两张截图。</li>'
-  +'<li><b>2026-12-25 · v2.1</b>：体验与分享增强：① 新增跨品类「全局搜索」（顶部 🔍 按钮、首页探索更多入口、`#/search` 深链），一次搜遍苹果 10 + 梨 8 + 柑橘 8 共 26 个品牌、25 个品种与 38 条文化故事，支持搜品牌名、产区、主栽品种、口感词与故事关键词；结果可直接跨品类跳到品牌品质卡、品种科普（自动展开并定位）或文化页；② 新增 1200×630 分享图 `og-image.png` 并补 `og:url / og:image / twitter:card` 元信息；③ 结果页「生成分享卡片」新增首选品牌迷你口味雷达（甜 / 酸 / 紧实或脆 / 香、匹配度与四项分值，随品类动态切换文案）；④ `goDetail()` 支持自动切换到品牌所属品类，修复跨品类跳转落空问题。</li>'
-  +'<li><b>2026-12-25 · v2.0</b>：体验与可信度补强：① 柑橘测评专业问法去掉苹果硬度口径（质地题 / CATA 专业选项按品类覆盖，质地题设计依据补柑橘说明）；② 雷达图、柱状图与对比表的「脆」轴在柑橘显示「紧实」；③ 顶部 8 个导航改为 4 列两行网格、月份条改为 6 列两行网格，小屏不再被横向截断；④ 品牌详情新增「品种科普」直达入口，品种页每条新增「用这个品种的产区品牌」反查，三品类 26 个品牌与品种全部互通（`BRAND_VARIETIES`）；⑤ 本机账户页新增「导出备份 / 导入备份」JSON（口味档案 + 最近 20 条历史 + 三品类收藏），导入前确认覆盖；⑥ 新增 `柑橘资料核实表.md` 归档 8 品牌 / 9 品种 / 通用标准的来源与待核实项。</li>'
-  +'<li><b>2026-12-25 · v1.9</b>：新增第三水果品类「柑橘」：8 大产区品牌（赣南脐橙、奉节脐橙、秭归脐橙、廉江红橙、南丰蜜橘、黄岩蜜橘、四会沙糖桔、武鸣沃柑），12 个月当季提示、应季时间轴、13 条文化故事与 18 条时间线、8 项营养基线、4 类人群推荐、9 个常见品种科普、存储与挑选（家庭/宿舍/季节/官方/民间/警示）、柑橘评分规则与测评文案适配（质地题与 CATA 选项改为柑橘口径）；顶部品类切换改为独立一行三品类按钮（不新增第 9 个 tab）；品牌/品种/数据来源/档案/收藏/深链全部支持三品类；顺带修正梨详情页专业数据误引《鲜苹果》国标的问题（梨改用 GB/T 10650-2025）。</li>'
-  +'<li><b>2026-12-25 · v1.8</b>：站点正式迁到 GitHub Pages（https://yumowang.github.io/guozhi-web-live/），后续更新与专属域名都走 GitHub Pages；新增「纯静态本机档案」模式：在 GitHub Pages 及未来专属域名下自动识别 WorkBuddy 云端不可用（实测 CORS 403、OAuth 回调不支持），顶部按钮由「登录」改为「本机档案」，不再弹出无法发送验证码的登录框；口味档案与最近 20 条测评历史（新增，可点击回看当次结果、一键清除）保存在本机浏览器，所有纯静态功能与离线缓存正常；WorkBuddy 云服务与 OAuth 配置原样保留，仅在 WorkBuddy 域与 localhost 下启用。</li>'
-  +'<li><b>2026-12-25 · v1.7</b>：品牌扩容：苹果 6→10（新增庆阳苹果、昭通苹果、盐源苹果、吉县苹果），梨 4→8（新增莱阳梨、鞍山南果梨、隰县玉露香梨、赵县雪花梨），同步补充当季时间、耐储等级、文化条目、按人群推荐与来源；修正黄冠梨条目（8 月中旬成熟，河北省农林科学院石家庄果树研究所 1977 年雪花梨×新世纪选育）；新增「品种科普」页（苹果 8 个、梨 8 个常见品种：来源亲本、成熟期、口感特点、代表产区、选购提示与来源），入口在首页「探索更多」与品牌卡页顶部（不新增顶部 tab）；数据来源页补充新增品牌的公告与地方标准；数据自检新增品种科普与 season 覆盖校验。</li>'
-  +'<li><b>2026-12-25 · v1.6</b>：品牌详情页新增「口感雷达图（甜/酸/脆/香）」与「口味相近的还有」推荐；品牌对比页新增 2-3 个品牌的叠加雷达图与图例；品牌卡页新增「收藏清单栏」（可一键复制清单文字、清空收藏）；账户页测试历史支持点击回看当次结果；数据来源页新增「指标术语速查」（SSC / TA / 硬度 / 糖酸比 / JAR / CATA / GI / 地理标志）；补充页面分享 description / og 信息与 PWA 快捷方式。</li>'
-  +'<li><b>2026-12-25 · v1.5</b>：结果页新增「排除项」（不要太酸 / 不要太甜 / 不要偏面）可一键重新排序，Top3 对比、复制文字、分享卡片同步生效；品牌卡与详情页新增「☆ 收藏 / ★ 已收藏」，品牌卡可按「⭐ 收藏」筛选（仅存本机）；首页与文化页的当季品牌行可直接点开品质卡；存储页按当前月份提示并高亮当季场景；数据来源页新增「品牌品质数据来源」自动聚合与 A/B/C 等级筛选；新增纠错反馈入口（复制带页面定位的链接）；登录弹窗补充 role=dialog / ARIA 与焦点管理，题库选项、卡片等补充键盘可访问性；新增 toast 轻提示（云端保存失败会提示已存本机）。</li>'
-  +'<li><b>2026-12-22 · v1.4</b>：修复预算题评分未使用品牌价格档位的问题；结果页新增匹配度百分比与「把 Top3 加入对比」；推荐理由对应用户的具体选择；测评支持草稿续答、单选点选后可改再前进；梨与苹果评分阈值分离并去除硬编码题序；分享卡片自适应高度并附页面链接；支持 #/brand/xxx 深链与浏览器后退；清除档案增加确认并删除全部云端记录；数据自检支持 ?debug=1。</li>'
-  +'<li><b>2026-12-20 · v1.3</b>：新增「存储与挑选」板块（家庭/宿舍/季节场景、官方建议与民间经验分开、不可食用警示）；修复深色模式下部分卡片对比度问题；修复结果页重复保存与品类切换问题。</li>'
-  +'<li><b>2026-12-17 · v1.2</b>：新增品牌对比、我的口味档案、品牌搜索、分享卡片、深色模式、可安装到桌面（PWA）；新增梨品类（库尔勒香梨、砀山酥梨、秋月梨、黄冠梨）。</li>'
-  +'<li><b>数据口径</b>：SSC / TA / 硬度为各来源发布时的标准值或检测区间，非每一批次的实时检测；价格为市场常见区间参考，非官方报价；不同年份、地块、批次存在差异。</li>'
-  +'<li><b>证据等级</b>：A 国家标准 / 政府文件 / 官方登记规范；B 公开研究与高校专家（经权威渠道核实）；C 待核实。查不到的如实标注。</li>'
-  +'</ul></div>'
-  +glosHTML
-  +'<div class="card">'+refs.map(r=>{
+  const glosHTML='<div class="card" id="glossary"><h2>📖 指标术语速查</h2><div style="margin-top:8px">'+GLOSSARY.map(g=>'<div class="gl-item"><div class="gl-t">'+g[0]+'</div><div class="gl-d">'+g[1]+'</div></div>').join('')+'</div></div>';
+  return '<div class="hero"><div class="eyebrow">数据来源 · 📚</div><h1 style="font-size:22px">数据来源与依据</h1></div>'
+  +aggHTML
+  +'<div class="card" id="sourceList"><h2>标准、公告与资料出处 <small>点击展开</small></h2>'+refs.map(r=>{
     const mm=r.match(/^<b>(.*?)<\/b>([\s\S]*)$/);
     if(!mm)return '<details class="src-item"><summary>'+r+'</summary></details>';
     return '<details class="src-item"><summary><b>'+mm[1]+'</b><span class="brief">'+brief(mm[2],26)+'</span><span class="more">▾</span></summary><div class="sd">'+mm[2].replace(/^[\s：:—-]+/,'')+'</div></details>';
   }).join('')+'</div>'
-  +aggHTML
-  +'<div class="footer-note">文献均可在期刊数据库、国家标准全文公开系统或政府官网检索原文。<br>发现数据有误、标准已更新或表述不清？可在上方「发现错误或过时？」卡直接开 GitHub Issue（预填页面与当前记录），或点下面复制纠错模板发给维护者。'+correctionLinksHTML(null,false)+'</div>';
+  +priceMethodHTML()
+  +theoryRefsHTML()
+  +glosHTML
+  +correctionCardHTML()
+  +'<div class="footer-note">标准、公告与文献均可在国家标准全文公开系统、政府官网或期刊数据库检索原文。</div>';
 }
 function historyList(){if(cloudHistory.length)return cloudHistory;if(localHistory.length)return localHistory;return savedProfile?[savedProfile]:[];}
 function openHistory(i){
@@ -3931,7 +3841,6 @@ function render(){
   document.body.setAttribute('data-fruit',fruit);
   document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+svgIcon(t.ic)+'<span>'+t.t+'</span></a>').join('');
   document.getElementById('app').innerHTML=VIEWS[view]();
-  if(view==='sources')loadActionsLive(false);
   Object.keys(FRUITS).forEach(function(k){
     const el=document.getElementById('fs'+k.charAt(0).toUpperCase()+k.slice(1));
     if(el&&el.classList)el.classList.toggle('on',fruit===k);
