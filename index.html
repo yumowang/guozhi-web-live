@@ -906,6 +906,22 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 [data-theme="dark"] .theme-btn,[data-theme="dark"] .user-btn{background:rgba(30,26,21,.86);border-color:var(--line);color:var(--ink2)}
 [data-theme="dark"] .theme-btn:hover,[data-theme="dark"] .user-btn:hover{color:var(--brand-deep);border-color:color-mix(in srgb,var(--brand) 34%,var(--line));background:var(--brand-soft)}
 
+/* v3.12：产地与产业档案（品牌详情与对比页共用） */
+.industry-card .ind-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.industry-card .ind-kv{border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:8px 10px;min-width:0}
+.industry-card .ind-kv span{display:block;font-size:10.5px;color:var(--ink3);margin-bottom:3px;line-height:1.35}
+.industry-card .ind-kv b{display:block;font-size:12.5px;color:var(--ink);font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.industry-card .ind-kv b small{font-weight:500;color:var(--ink3);font-size:10px}
+.industry-card .ind-row{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:12px;line-height:1.65}
+.industry-card .ind-lb{flex:0 0 auto;color:var(--ink3);font-size:11.5px;padding-top:1px;white-space:nowrap}
+.industry-card .ind-types{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+.industry-card .ind-types .chip{margin:0 6px 4px 0;padding:2px 8px;font-size:11px}
+.industry-card .ind-src ul{margin:0;padding-left:16px;color:var(--ink2);overflow-wrap:anywhere}
+.industry-card .ind-src li{margin-bottom:2px}
+.industry-card .ind-src .more-note{display:block;color:var(--ink3);font-size:11px;margin-top:2px;line-height:1.55}
+@media (max-width:560px){
+  .industry-card .ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* 响应式微调 */
 @media (max-width:560px){
   nav.tabs{padding:4px;gap:4px}
@@ -955,7 +971,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.11</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.12</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1011,7 +1027,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.11',
+  version:'v3.12',
   verifiedAt:'2026-12-26',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -1029,6 +1045,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-27',ver:'v3.12',scope:'农林经济管理特色与产业信息层',target:'品牌详情「产地与产业档案」卡、品牌对比页产业维度、首页品牌品质卡入口与演示路线',change:'新增「产地与产业档案」卡：复用既有 freshMonths / storageMonths / priceBand / pro.sources 与 dataYear，展示鲜果供应、贮藏期、相对价格带、依据类型（按 A 级来源原文归类）及标准/公告依据；对比页新增供应窗口、依据类型、标准/公告依据三行产业维度，并替换原主要来源行；首页品牌卡入口与演示路线同步指出产业档案/对比维度；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源与 15 项巡检清单均 0 改动；不新增顶部 tab；sw.js 缓存升 guozhi-v33。',basis:'不改任何品牌/品种/文化/价格原始数值与来源：鲜果与贮藏月份直接取既有 freshMonths / storageMonths，价格带取既有 priceBand 相对档位（非官方定价），依据类型仅按 A 级来源原文关键词归类（地理标志/原产地保护、名特优新、证明商标、国家标准、地方标准、团体标准，未命中则标公开检测/评价或政府公开资料），标准/公告标题从既有 pro.sources 原文截取；所有来源与既有数据一一对应，不新增未核实数据。'},
   {date:'2026-12-26',ver:'v3.11',scope:'信息层级与来源展示层',target:'数据来源页（hero、更新机制/最近核对、字段级变更台账、逐条核对日期、价格口径卡、纠错卡、更新记录）与演示页巡检口径',change:'数据来源页去内部化：删除面向维护者的版本更新记录、逐条核对版本历史、字段级变更台账、巡检/Actions 状态、巡检口径与限制等内部流程说明；首屏改为简洁标题「数据来源与依据」；来源页只保留用户需要查的内容：品牌品质数据来源（A/B/C 筛选）、标准/公告/资料出处、价格区间说明、理论与方法依据、指标术语速查与纠错入口；同步精简演示页与品牌详情页的巡检/升版表述；品牌/品种/文化/价格原始数值与来源 0 改动；sw.js 缓存升 guozhi-v32。',basis:'只调整来源页信息层级与文案，不改任何数据、口径与算法：A/B/C 证据等级、核对日期、价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据等必要边界保留；内部核对与版本记录保留在 DATA_META / DATA_CHANGE_LEDGER 与《说明书.md》中，不再在用户界面展示。'},
   {date:'2026-12-26',ver:'v3.10',scope:'文案与信息层级层',target:'品牌详情、数据身份证、价格卡、品牌/对比/演示/文化/存储/按人群/来源/买前清单/账户页的标题副注与引导段落',change:'仅精简界面冗余文案：删除「货架前 10 秒能读完」「先看口径，再看数字」「先对总价 · 低价先核对」「看得懂的第一层」「先速查，再深入」「点击查看完整介绍」「每步都有出处」「点击展开全文」「评委可能关心的 4 件事」等口号/操作说明式副标题；存储页首屏改为「怎么放，怎么挑」，移除重复的官方/民间长说明（官方/民间切换按钮、卡片口径与民间提示保留）；精简首页、货架速查、调音台、对比、演示、文化、按人群、来源、买前清单与账户页的重复引导句；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源、15 项巡检清单与全部来源/价格/民俗/非实测边界均 0 改动；不新增顶部 tab；sw.js 缓存升 guozhi-v31。',basis:'只改呈现文案，不改数据、口径与算法：保留价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据、核对日期≠批次实测等必要边界；改前文案保存在 index.html.bak-20261226-v39。'},
   {date:'2026-12-26',ver:'v3.9',scope:'视觉与信息设计层',target:'七品类主题色系统、统一线性 SVG 图标（顶部导航 / 搜索 / 深浅色切换 / 本机档案 / 首页 Hero CTA / 探索更多入口）、导航托盘与七品类总览卡、深色模式与 prefers-reduced-motion 适配',change:'仅升级视觉与展示层：按苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃 7 个品类切换品牌强调色（浅色与深色各一套，主色对白字与深色底对文字均做对比度校准）；顶部 8 个导航 tab、搜索/主题/档案按钮、首页 3 个 Hero CTA 与 11 个探索入口统一为内联 SVG 线性图标，水果 emoji 继续只作品类内容标识；导航改为独立托盘，七品类总览每张卡使用各自品类色瓷贴与选中态；Hero 果徽改玻璃圆形，卡片/按钮/进度条统一跟随当前品类色；新增 prefers-reduced-motion 降级；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源与 15 项巡检清单均 0 改动；不新增第 9 个顶部 tab；sw.js 缓存升 guozhi-v30。',basis:'不涉及数据与口径变更：复用 v3.8 全部品牌/品种/文化数据与来源；主题色按 WCAG 相对亮度公式逐品类校验主色对白字/深色底对比度（均 ≥4.5:1），仅作为视觉强调色，不表达品质或安全等级。'},
@@ -2857,6 +2874,72 @@ function toggleCompare(id){
   if(view==='compare'||view==='brand')render();else updateBrandList();
 }
 function compareTop3(){compareSel=recommend(answers,resExclude).slice(0,3).map(r=>r.b.id);setView('compare');}
+/* ===== v3.12：产地与产业档案（仅复用既有字段与 A 级来源，不新增/不改写数据） ===== */
+function industryMonthsCompact(arr){
+  const ms=Array.from(new Set((arr||[]).map(Number).filter(function(n){return n>=1&&n<=12;}))).sort(function(a,b){return a-b;});
+  if(!ms.length)return '';
+  const out=[];let s=ms[0],p=ms[0];
+  for(let i=1;i<ms.length;i++){
+    if(ms[i]===p+1){p=ms[i];}
+    else{out.push(s===p?String(s):s+'-'+p);s=ms[i];p=ms[i];}
+  }
+  out.push(s===p?String(s):s+'-'+p);
+  return out.join('、')+' 月';
+}
+function industrySourceTitle(text){
+  let t=String(text||'').replace(/\s+/g,' ').trim();
+  const cuts=[];
+  const colon=t.search(/[：:]/);if(colon>8)cuts.push(colon);
+  const paren=t.indexOf('（');if(paren>14)cuts.push(paren);
+  const comma=t.search(/[，,；;]/);if(comma>6)cuts.push(comma);
+  if(cuts.length)t=t.slice(0,Math.min.apply(null,cuts));
+  return t.length>62?t.slice(0,62)+'…':t;
+}
+function industryTypes(b){
+  const a=((b.pro&&b.pro.sources)||[]).filter(function(s){return s.level==='A';}).map(function(s){return s.text;}).join(' ');
+  const out=[];
+  if(/地理标志|原产地域|原产地保护|原产地域产品/.test(a))out.push('地理标志');
+  if(/名特优新/.test(a))out.push('全国名特优新');
+  if(/证明商标/.test(a))out.push('地理标志证明商标');
+  if(/GB\/T|国家标准/.test(a))out.push('国家标准');
+  if(/DB\d|地方标准|地方标准/.test(a))out.push('地方标准');
+  if(/T\/[A-Z]|团体标准/.test(a))out.push('团体标准');
+  if(!out.length&&/检测|评价报告/.test(a))out.push('公开检测/评价');
+  if(!out.length)out.push('政府公开资料');
+  return out;
+}
+function industryPriceBand(b){
+  return b.priceBand===1?'实惠档':(b.priceBand===3?'偏高':'中档');
+}
+function industrySupplyHTML(b){
+  const f=industryMonthsCompact(b.freshMonths),st=industryMonthsCompact(b.storageMonths);
+  return '<b>鲜果</b> '+escHTML(f||'—')+(st?'<br><b>贮藏</b> '+escHTML(st):'<br><b>贮藏</b> 未标注');
+}
+function industryCompareTypesHTML(b){
+  return industryTypes(b).map(function(t){return '<span class="chip">'+escHTML(t)+'</span>';}).join(' ')||'—';
+}
+function industryCompareSourcesHTML(b){
+  const a=((b.pro&&b.pro.sources)||[]).filter(function(s){return s.level==='A';});
+  if(!a.length)return '<span class="src-line">—</span>';
+  const titles=a.map(function(s){return industrySourceTitle(s.text);});
+  return '<span class="src-line">'+titles.slice(0,2).map(function(t){return '· '+escHTML(t);}).join('<br>')
+    +(titles.length>2?'<br>等 '+titles.length+' 条 A 级来源':'')+'</span>';
+}
+function industryCardHTML(b){
+  const aSrc=((b.pro&&b.pro.sources)||[]).filter(function(s){return s.level==='A';});
+  const titles=aSrc.map(function(s){return industrySourceTitle(s.text);});
+  const more=titles.length?'<span class="more-note">共 '+titles.length+' 条 A 级依据，完整原文见下方「数据身份证」。</span>':'';
+  return '<div class="card industry-card" id="industryCard"><h2>🏭 产地与产业档案 <small>供应期 · 依据类型 · 标准依据</small></h2>'
+    +'<div class="ind-grid">'
+    +'<div class="ind-kv"><span>鲜果供应</span><b>'+escHTML(industryMonthsCompact(b.freshMonths)||'—')+'</b></div>'
+    +'<div class="ind-kv"><span>贮藏期</span><b>'+escHTML(industryMonthsCompact(b.storageMonths)||'未标注')+'</b></div>'
+    +'<div class="ind-kv"><span>相对价格带</span><b>'+industryPriceBand(b)+' <small>非官方</small></b></div>'
+    +'<div class="ind-kv"><span>A 级依据</span><b>'+aSrc.length+' 条 <small>标准/公告</small></b></div>'
+    +'</div>'
+    +'<div class="ind-row ind-types"><span class="ind-lb">依据类型</span><div>'+industryTypes(b).map(function(t){return '<span class="chip">'+escHTML(t)+'</span>';}).join('')+'</div></div>'
+    +'<div class="ind-row ind-src"><span class="ind-lb">标准/公告</span><div><ul>'+titles.slice(0,2).map(function(t){return '<li>'+escHTML(t)+'</li>';}).join('')+'</ul>'+more+'</div></div>'
+    +'<p class="prov-boundary">鲜果/贮藏月份按已收录公开供应期整理；依据类型按 A 级来源原文归类；标准门槛与公告口径不等于具体批次实测。</p></div>';
+}
 function renderCompare(){
   const bs=F().brands;
   const sel=compareSel.map(id=>bs.find(b=>b.id===id)).filter(Boolean);
@@ -2870,6 +2953,8 @@ function renderCompare(){
     +row('主栽品种',b=>b.mainVariety)
     +row('产区',b=>b.region)
     +row('采收与供应',b=>b.harvestNote)
+    +row('供应窗口',b=>industrySupplyHTML(b))
+    +row('依据类型',b=>industryCompareTypesHTML(b))
     +row('口感标签',b=>b.tags.map(t=>'<span class="chip">'+t+'</span>').join(' '))
     +row('风格参考（0-5）',b=>'甜 '+b.profile.sweet+' · 酸 '+b.profile.sour+' · '+(F().firmLabel||'脆')+' '+b.profile.firm+' · 香 '+b.profile.aroma)
     +row('可溶性固形物 SSC',b=>b.pro.ssc)
@@ -2878,7 +2963,7 @@ function renderCompare(){
     +row('价格参考',b=>b.priceNote+'<div style="margin-top:6px"><button class="prov-link" type="button" onclick="goDetail(\''+b.id+'\')">价格自查 ›</button></div>')
     +row('耐储性',b=>capNames(F().cap[b.id]===undefined?2:F().cap[b.id]))
     +row('适合场景',b=>b.bestFor.map(x=>'<span class="chip fresh">'+x+'</span>').join(' '))
-    +row('主要来源',b=>'<span class="src-line">'+b.pro.sources.map(s=>lvBadge(s.level)+s.text.split('（')[0].split('，')[0]).join('<br>')+'</span>')
+    +row('标准/公告依据',b=>industryCompareSourcesHTML(b))
     +'</tbody></table></div>'
     +'<div class="footer-note" style="margin-top:12px">数值为各来源发布时的标准/检测值，非每批次实测。来源详见品牌详情页。</div></div>';
   }else{
@@ -2931,8 +3016,8 @@ function renderDemo(){
   +'<div class="demo-step"><span class="demo-num">1</span><div class="demo-body"><div class="dt">选一个品类开始</div><div class="dd">七品类已收录 52 个品牌、'+VCOUNT+' 个品种；点任意品类会直接进入该品类的口味测评（以桃、草莓、猕猴桃为例也可）。</div><div class="demo-actions">'+catBtns+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">2</span><div class="demo-body"><div class="dt">6 道题测口味</div><div class="dd">甜酸偏好、口感（脆 / 软）、香气、预算与用途；可切「专业问法」看 JAR / CATA 依据，当前品类为 '+F().emoji+' '+F().name+'。</div><div class="demo-actions"><button class="btn ghost" onclick="restartQuiz()">以当前品类（'+F().name+'）重新测评</button><button class="btn ghost" onclick="setView(\'quiz\')">继续查看测评</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">3</span><div class="demo-body"><div class="dt">看推荐结果与排除项</div><div class="dd">结果页可切换「不要太酸 / 不要太甜 / 不要偏软」实时重排，并可复制文案或生成分享卡片。</div><div class="demo-actions">'+step3+'</div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">4</span><div class="demo-body"><div class="dt">2-3 个品牌并排对比</div><div class="dd">对比页叠加雷达图与专业指标（SSC / TA / 硬度或脆度 / 固酸比），价格行旁可进入品牌详情做「总价优先、元/kg辅助」的价格自查。</div><div class="demo-actions"><button class="btn ghost" onclick="setView(\'compare\')">打开品牌对比</button><button class="btn ghost" onclick="setView(\'brands\')">浏览品牌卡</button><button class="btn ghost" onclick="goDetail(\''+F().brands[0].id+'\')">看价格自查（'+F().brands[0].name+'）</button></div></div></div>'
-  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页汇总各品牌标准、公告与公开资料出处，并附方法学文献与价格说明。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">看品牌来源</button><button class="btn ghost" onclick="goPriceMethod()">看价格区间说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">4</span><div class="demo-body"><div class="dt">2-3 个品牌并排对比</div><div class="dd">对比页叠加雷达图、专业指标与产业维度（供应窗口、依据类型、标准/公告），价格行旁可进入品牌详情做「总价优先、元/kg辅助」的价格自查。</div><div class="demo-actions"><button class="btn ghost" onclick="setView(\'compare\')">打开品牌对比</button><button class="btn ghost" onclick="setView(\'brands\')">浏览品牌卡</button><button class="btn ghost" onclick="goDetail(\''+F().brands[0].id+'\')">看价格自查（'+F().brands[0].name+'）</button></div></div></div>'
+  +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号，详情页有「产地与产业档案」与数据身份证；来源页汇总各品牌标准、公告与公开资料出处，并附方法学文献与价格说明。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">看品牌来源</button><button class="btn ghost" onclick="goPriceMethod()">看价格区间说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">6</span><div class="demo-body"><div class="dt">发现错误或过时？</div><div class="dd">发现数据有误、标准已更新或表述不清，可在品牌详情或来源页提交预填 GitHub Issue，或复制带页面定位的纠错模板发给维护者。</div><div class="demo-actions"><a class="btn ghost" href="'+escAttr(correctionIssueURL())+'" target="_blank" rel="noopener">GitHub Issue 纠错 ↗</a><button class="btn ghost" onclick="copyFeedbackLink()">复制纠错反馈模板</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div></div></div>'
   +'</div>'
   +'<div class="card"><h2>演示要点</h2>'
@@ -2969,7 +3054,7 @@ function renderHome(){
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">'+svgIcon('cart')+'</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">'+svgIcon('play')+'</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与纠错，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="openSearch()"><div class="left"><span class="ico">'+svgIcon('search')+'</span><div><div class="t">跨品类搜索</div><div class="d">52 个品牌 + '+VCOUNT+' 个品种 + 文化条目，一次搜遍苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃；支持俗称/别名/拼音，未收录会明确提示</div></div></div><span class="go">去搜 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'brands\')"><div class="left"><span class="ico">'+svgIcon('tag')+'</span><div><div class="t">品牌品质卡</div><div class="d">'+F().brands.length+' 大产区的直观标签，点开可看专业测量值</div></div></div><span class="go">浏览 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'brands\')"><div class="left"><span class="ico">'+svgIcon('tag')+'</span><div><div class="t">品牌品质卡</div><div class="d">'+F().brands.length+' 大产区的直观标签，点开可看产地与产业档案、专业测量值</div></div></div><span class="go">浏览 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">'+svgIcon('leaf')+'</span><div><div class="t">品种科普</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见品种的来历、成熟期、口感与选购提示</div></div></div><span class="go">认品种 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'compare\')"><div class="left"><span class="ico">'+svgIcon('scale')+'</span><div><div class="t">品牌对比</div><div class="d">选 2-3 个品牌，并排比较口感与专业指标</div></div></div><span class="go">比较 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'keep\')"><div class="left"><span class="ico">'+svgIcon('basket')+'</span><div><div class="t">存储与挑选</div><div class="d">宿舍/家庭怎么存、怎么挑好果、什么情况不能吃</div></div></div><span class="go">查看 ›</span></div>'
@@ -3083,6 +3168,7 @@ function renderBrandDetail(){
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'brands\')">‹ 返回品牌列表</a></div>'
   +'<div class="hero"><div class="eyebrow">'+b.region+'</div><h1 style="font-size:26px">'+b.name+(isInSeason(b)?' <span class="chip fresh" style="font-size:12px;vertical-align:middle;margin-left:6px">本月当季</span>':'')+'</h1><p>主要品种：'+b.mainVariety+'<br>'+b.harvestNote+'</p>'+varLinkHtml+'</div>'
   +'<div class="card" id="verdictCard"><h2>🧾 先看三行结论</h2>'+verdictHTML(b,false)+reviewLineHTML(b)+'</div>'
+  +industryCardHTML(b)
   +dataIdCardHTML(b)
   +priceGuardCardHTML(b)
   +'<div class="card"><h2>直观感受</h2><div style="margin-top:10px">'+b.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><p style="font-size:13.5px;color:var(--ink2);margin-top:8px">'+b.traits+'</p>'
