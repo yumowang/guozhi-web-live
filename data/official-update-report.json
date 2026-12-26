@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T13:49:51.665Z",
-  "watchlistVersion": "1.2",
+  "generatedAt": "2026-12-26T04:48:15.130Z",
+  "watchlistVersion": "1.3",
   "mode": "check",
   "policy": "只发现官方页面变化并生成待核报告，不自动写入任何数值；请核对原文后更新数据、来源与快照基线。",
   "summary": {
     "checked": 15,
     "changed": 0,
     "new": 0,
-    "unchanged": 15,
+    "unchanged": 11,
     "baseline": 0,
+    "manual": 4,
     "errors": 0
   },
   "items": [
@@ -29,7 +30,7 @@
       "textLength": 2399,
       "hash": "610428ee64186ad59c82e791d373035036034f65752fda06c3dbb02a579c3413",
       "previousHash": "610428ee64186ad59c82e791d373035036034f65752fda06c3dbb02a579c3413",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "jx-amr-2024-12",
@@ -47,7 +48,7 @@
       "textLength": 0,
       "hash": "9dd98cf88faa505adfb4d46f1badc1d50ebe142d8fa00524129f5deec0a9c0d6",
       "previousHash": "9dd98cf88faa505adfb4d46f1badc1d50ebe142d8fa00524129f5deec0a9c0d6",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "db4412-t-27-2023",
@@ -65,7 +66,7 @@
       "textLength": 0,
       "hash": "0183efc4c095227c6ef6b233bc971ef9d5e76395eab625af8e4cdad70b9f4c4d",
       "previousHash": "0183efc4c095227c6ef6b233bc971ef9d5e76395eab625af8e4cdad70b9f4c4d",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "t-hbas-076-2024",
@@ -83,7 +84,7 @@
       "textLength": 0,
       "hash": "750053fc35a93744b64a5f94ad842918256ef05a2993723e5cb63b2fd331b815",
       "previousHash": "750053fc35a93744b64a5f94ad842918256ef05a2993723e5cb63b2fd331b815",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "db36-t-387-2020",
@@ -101,7 +102,7 @@
       "textLength": 0,
       "hash": "f1f88e0e19beb47d1dcbc165a1c5f944d38cd3aefe4a466ddc59410084de2b5c",
       "previousHash": "f1f88e0e19beb47d1dcbc165a1c5f944d38cd3aefe4a466ddc59410084de2b5c",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "dbba-index",
@@ -119,25 +120,17 @@
       "textLength": 1754,
       "hash": "3f69e8039ed6a3d0f51aca2fb24ddb8005dae037cc764378a9911e80e4089d23",
       "previousHash": "3f69e8039ed6a3d0f51aca2fb24ddb8005dae037cc764378a9911e80e4089d23",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "std-index",
       "name": "全国标准信息公共服务平台",
       "category": "标准总入口",
       "url": "https://std.samr.gov.cn/",
-      "finalUrl": "https://std.samr.gov.cn/",
       "scope": "国家标准、行业标准、地方标准、团体标准信息",
-      "status": "unchanged",
-      "httpStatus": 200,
-      "contentType": "text/html;charset=UTF-8",
-      "bytes": 110649,
-      "kind": "html",
-      "title": "首页 - 全国标准信息公共服务平台",
-      "textLength": 2593,
-      "hash": "fcc3676c2684e3efbdadec6a0d87435a9fe581c8fa225c03aec1c9595b685d0c",
-      "previousHash": "fcc3676c2684e3efbdadec6a0d87435a9fe581c8fa225c03aec1c9595b685d0c",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "status": "manual",
+      "manualReason": "门户首页内容更新频繁，仅作人工核对入口，不参与哈希告警",
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "ttbz-index",
@@ -155,61 +148,37 @@
       "textLength": 3714,
       "hash": "812403df9dc775d2642b9fb3d14565e0913da2353b3740e46e6dda44a1e89f08",
       "previousHash": "812403df9dc775d2642b9fb3d14565e0913da2353b3740e46e6dda44a1e89f08",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "cnipa-index",
       "name": "国家知识产权局（地理标志公告 / 认定）",
       "category": "地理标志入口",
       "url": "https://www.cnipa.gov.cn/",
-      "finalUrl": "https://www.cnipa.gov.cn/",
       "scope": "地理标志产品认定与保护公告",
-      "status": "unchanged",
-      "httpStatus": 200,
-      "contentType": "text/html; charset=UTF-8",
-      "bytes": 54971,
-      "kind": "html",
-      "title": "国家知识产权局",
-      "textLength": 2766,
-      "hash": "fde7d87d386eeed0b9b04c86e00b37c7e11b1e594a9531b42cc6362274852f00",
-      "previousHash": "fde7d87d386eeed0b9b04c86e00b37c7e11b1e594a9531b42cc6362274852f00",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "status": "manual",
+      "manualReason": "门户首页内容更新频繁，仅作人工核对入口，不参与哈希告警",
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "moa-index",
       "name": "农业农村部（农产品质量安全 / 地理标志）",
       "category": "农业农村部入口",
       "url": "https://www.moa.gov.cn/",
-      "finalUrl": "https://www.moa.gov.cn/",
       "scope": "农产品地理标志登记与行业规程",
-      "status": "unchanged",
-      "httpStatus": 200,
-      "contentType": "text/html",
-      "bytes": 113729,
-      "kind": "html",
-      "title": "中华人民共和国农业农村部",
-      "textLength": 5476,
-      "hash": "2a54d3b510b5a733b26f73cb3a5e860642a9f041c4ec20ff9c186b5bf9a3fe25",
-      "previousHash": "2a54d3b510b5a733b26f73cb3a5e860642a9f041c4ec20ff9c186b5bf9a3fe25",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "status": "manual",
+      "manualReason": "门户首页内容更新频繁，仅作人工核对入口，不参与哈希告警",
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "samr-index",
       "name": "国家市场监督管理总局（食品安全标准 / 公告）",
       "category": "市场监管入口",
       "url": "https://www.samr.gov.cn/",
-      "finalUrl": "https://www.samr.gov.cn/",
       "scope": "食品安全国家标准与监管公告",
-      "status": "unchanged",
-      "httpStatus": 200,
-      "contentType": "text/html; charset=utf-8",
-      "bytes": 94697,
-      "kind": "html",
-      "title": "国家市场监督管理总局",
-      "textLength": 3325,
-      "hash": "84fde6c9b4ac8b87117e1f9efa62acdb27b9f48820d639b6b8c4322004b72ca8",
-      "previousHash": "84fde6c9b4ac8b87117e1f9efa62acdb27b9f48820d639b6b8c4322004b72ca8",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "status": "manual",
+      "manualReason": "门户首页内容更新频繁，仅作人工核对入口，不参与哈希告警",
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "cnsoc-index",
@@ -227,7 +196,7 @@
       "textLength": 2204,
       "hash": "9ba5c5a27bc00f2e4fa721d8f3e309afcdf4ef096c234c0cf5b5e7d45bf7987c",
       "previousHash": "9ba5c5a27bc00f2e4fa721d8f3e309afcdf4ef096c234c0cf5b5e7d45bf7987c",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "db11-t-396-2016",
@@ -245,7 +214,7 @@
       "textLength": 0,
       "hash": "d6e5aaeb0c0ad392eb298b8cfd995c1383b43e778f0b3c834cfe6018b3b948eb",
       "previousHash": "d6e5aaeb0c0ad392eb298b8cfd995c1383b43e778f0b3c834cfe6018b3b948eb",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "db5101-t-235-2025",
@@ -263,7 +232,7 @@
       "textLength": 0,
       "hash": "f3746f040c83b0964e5d9f02af3cfbb75067ba319610c9d150973d6351126083",
       "previousHash": "f3746f040c83b0964e5d9f02af3cfbb75067ba319610c9d150973d6351126083",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     },
     {
       "id": "ttbz-conservation-feicheng",
@@ -275,13 +244,13 @@
       "status": "unchanged",
       "httpStatus": 200,
       "contentType": "text/html",
-      "bytes": 87581,
+      "bytes": 87561,
       "kind": "html",
       "title": "WEB 应用防火墙",
       "textLength": 62,
       "hash": "2fe346cec7674d7fea8ffce4ffeb026326dd0ac3fcbf916f131544de474136d3",
       "previousHash": "2fe346cec7674d7fea8ffce4ffeb026326dd0ac3fcbf916f131544de474136d3",
-      "detectedAt": "2026-12-25T13:49:51.665Z"
+      "detectedAt": "2026-12-26T04:48:15.130Z"
     }
   ]
 }

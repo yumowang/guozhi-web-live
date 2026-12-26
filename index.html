@@ -856,8 +856,9 @@ const DATA_META={
   watchScript:'scripts/watch-official-sources.mjs',
   watchList:'data/official-watchlist.json',
   watchCount:15,
-  lastWatchCheck:'2026-12-25',
-  lastWatchResult:'15 项官方来源全部 unchanged、0 变化、0 错误',
+  lastWatchCheck:'2026-12-26',
+  lastWatchResult:'15 项清单：11 项自动哈希比对全部 unchanged、4 个门户首页仅人工核对，0 变化、0 错误（本地巡检）',
+  watchNote:'GitHub Actions 每周一 06:00（北京时间）自动比对 11 项；std.samr.gov.cn、cnipa.gov.cn、moa.gov.cn、samr.gov.cn 四个门户首页更新频繁，仅作人工入口、不参与哈希告警；海外 runner 对个别政府站可能超时/403/504，记为 error 不阻断工作流，需人工补查；只提示变化，不自动写入数值。',
   feedbackRepo:'yumowang/guozhi-web-live',
   policy:'自动巡检只发现并提示官方页面变化，不自动写入任何未核实数值；所有更新须核对原文、登记来源并升版后发布。'
 };
@@ -2997,9 +2998,10 @@ function theoryRefsHTML(){
 function updateMetaHTML(){
   return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
   +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对沿用 v2.6（2026-12-25，未改原始数值）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 共 34 个品牌，'+VCOUNT+' 个品种，四品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓，仍不改任何品牌原始数值与 priceNote；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">最近一次自动巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；下次自动巡检：下周一 06:00（北京时间），结果同步写入 <code>data/official-update-report.json</code>。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">首批监测 '+DATA_META.watchCount+' 个官方来源/机构入口，清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>）。</div></div>'
-  +'<div class="gl-item"><div class="gl-t">发现变更后怎么处理</div><div class="gl-d">'+DATA_META.policy+' 自动巡检不修改页面、不提交数值；变化先进入巡检报告，再由维护者核对原文、更新标准号/指标/来源、升版发布。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">最近一次本地巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；GitHub Actions 下次自动运行：下周一 06:00（北京时间），结果写入本次运行的 Job Summary 与 Artifact（不自动提交回仓库；本地手动运行会更新本地 <code>data/official-update-report.json</code>）。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">清单共 '+DATA_META.watchCount+' 项：11 项由脚本自动比对哈希，4 个门户首页仅作人工核对入口；清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>，已推入发布仓）。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">发现变更后怎么处理</div><div class="gl-d">'+DATA_META.policy+' 自动巡检不修改页面、不提交数值；变化先进入巡检报告的 Job Summary / Artifact，再由维护者核对原文、更新标准号/指标/来源、升版发布。仓库未开启 Issues 时，工作流降级为警告并保留 Job Summary / Artifact。</div></div>'
+  +'<div class="folk-note" style="margin-top:8px;line-height:1.75"><b>巡检口径与限制：</b>'+DATA_META.watchNote+'</div>'
   +'<div class="folk-note" style="margin-top:8px;line-height:1.75"><b>为什么不做“网页一改就自动改数值”：</b>官方页面改版、附件替换、旧标准作废都可能让机器误读；本站可核验的数值（SSC / TA / 硬度 / 固酸比）要求可追溯到原文门槛，宁可提示待核，也不自动写入未核实值。</div>'
   +'</div>';
 }

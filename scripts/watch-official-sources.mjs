@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 果知·选果指南 —— 官方来源巡检脚本（v1.0，2026-12-25）
+ * 果知·选果指南 —— 官方来源巡检脚本（v1.1，2026-12-26；v1.1 支持 manualOnly 门户人工入口）
  *
  * 用途：按 data/official-watchlist.json 抓取官方标准/公告/机构入口页面，
  * 与 data/official-snapshots.json 中上次基线的 SHA-256 哈希比对，输出
@@ -193,13 +193,27 @@ export async function runWatch(options = {}) {
   };
   const now = new Date().toISOString();
   const reportItems = [];
-  let changed = 0, newCount = 0, unchanged = 0, baseline = 0, errors = 0;
+  let changed = 0, newCount = 0, unchanged = 0, baseline = 0, errors = 0, manual = 0;
 
   for (const item of watchlist.items) {
     const prev = snapshots.items[item.id] || null;
     if (!item.id || !item.url) {
       errors += 1;
       reportItems.push({ id: item.id || '(missing id)', name: item.name || '', category: item.category || '', url: item.url || '', status: 'error', error: '清单项缺少 id 或 url', detectedAt: now });
+      continue;
+    }
+    if (item.manualOnly) {
+      manual += 1;
+      reportItems.push({
+        id: item.id,
+        name: item.name,
+        category: item.category,
+        url: item.url,
+        scope: item.scope || '',
+        status: 'manual',
+        manualReason: item.manualReason || '仅作人工核对入口，不参与哈希告警',
+        detectedAt: now
+      });
       continue;
     }
     try {
@@ -284,6 +298,7 @@ export async function runWatch(options = {}) {
       new: newCount,
       unchanged,
       baseline,
+      manual,
       errors
     },
     items: reportItems
@@ -304,7 +319,7 @@ async function main() {
     updateSnapshots: args.includes('--update-snapshots'),
     timeoutMs
   });
-  console.log(`[${report.generatedAt}] 巡检完成（模式：${report.mode}）：共 ${report.summary.checked} 项，变化 ${report.summary.changed}，新增基线 ${report.summary.new}，不变 ${report.summary.unchanged}，新建基线 ${report.summary.baseline}，错误 ${report.summary.errors}`);
+  console.log(`[${report.generatedAt}] 巡检完成（模式：${report.mode}）：共 ${report.summary.checked} 项，变化 ${report.summary.changed}，新增基线 ${report.summary.new}，不变 ${report.summary.unchanged}，人工入口 ${report.summary.manual}，新建基线 ${report.summary.baseline}，错误 ${report.summary.errors}`);
   for (const it of report.items) {
     const extra = it.status === 'changed' ? `  ${String(it.previousHash || '').slice(0, 12)} → ${String(it.hash || '').slice(0, 12)}` : (it.error ? `  ${it.error}` : '');
     console.log(`  [${it.status}] ${it.id}${extra}`);

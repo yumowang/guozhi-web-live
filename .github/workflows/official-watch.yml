@@ -46,16 +46,18 @@ jobs:
           const s = r.summary || {};
           const changed = (r.items || []).filter(x => x.status === 'changed');
           const errors = (r.items || []).filter(x => x.status === 'error');
+          const manual = (r.items || []).filter(x => x.status === 'manual');
           const lines = [
             '## 官方来源巡检结果',
             '',
             '> 只发现并提示变化，**不自动写入任何数值**；核对原文并升版后再发布。',
             '',
             `- 检查时间（UTC）：${r.generatedAt || '-'}`,
-            `- 清单：${s.checked || 0} 项；变化 **${s.changed || 0}**；不变 ${s.unchanged || 0}；错误 ${s.errors || 0}`,
+            `- 清单：${s.checked || 0} 项；自动比对变化 **${s.changed || 0}**；不变 ${s.unchanged || 0}；仅人工入口 ${s.manual || 0}；错误 ${s.errors || 0}`,
             '',
             ...(changed.length ? ['### 待人工核对的变化', '', ...changed.map(x => `- **${x.name}**（${x.url}）\n  - 哈希：\`${String(x.previousHash || '').slice(0, 12)}\` → \`${String(x.hash || '').slice(0, 12)}\`；HTTP ${x.httpStatus || '-'}`), ''] : []),
             ...(errors.length ? ['### 本次未抓取成功的来源（不影响工作流，请人工补查）', '', ...errors.map(x => `- **${x.name}**（${x.url}）\n  - 错误：${x.error || '未知'}${x.httpStatus ? '；HTTP ' + x.httpStatus : ''}`), ''] : []),
+            ...(manual.length ? ['### 仅人工核对入口（门户首页更新频繁，不参与哈希告警）', '', ...manual.map(x => `- **${x.name}**（${x.url}）：${x.manualReason || '人工核对'}`), ''] : []),
             `完整报告见本次运行的 Artifact：\`official-update-report.json\`。`
           ];
           fs.appendFileSync(out, lines.join('\n') + '\n');
