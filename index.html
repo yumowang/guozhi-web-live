@@ -955,7 +955,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.9</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.10</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1011,7 +1011,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.9',
+  version:'v3.10',
   verifiedAt:'2026-12-26',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -1029,6 +1029,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-26',ver:'v3.10',scope:'文案与信息层级层',target:'品牌详情、数据身份证、价格卡、品牌/对比/演示/文化/存储/按人群/来源/买前清单/账户页的标题副注与引导段落',change:'仅精简界面冗余文案：删除「货架前 10 秒能读完」「先看口径，再看数字」「先对总价 · 低价先核对」「看得懂的第一层」「先速查，再深入」「点击查看完整介绍」「每步都有出处」「点击展开全文」「评委可能关心的 4 件事」等口号/操作说明式副标题；存储页首屏改为「怎么放，怎么挑」，移除重复的官方/民间长说明（官方/民间切换按钮、卡片口径与民间提示保留）；精简首页、货架速查、调音台、对比、演示、文化、按人群、来源、买前清单与账户页的重复引导句；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源、15 项巡检清单与全部来源/价格/民俗/非实测边界均 0 改动；不新增顶部 tab；sw.js 缓存升 guozhi-v31。',basis:'只改呈现文案，不改数据、口径与算法：保留价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据、核对日期≠批次实测等必要边界；改前文案保存在 index.html.bak-20261226-v39。'},
   {date:'2026-12-26',ver:'v3.9',scope:'视觉与信息设计层',target:'七品类主题色系统、统一线性 SVG 图标（顶部导航 / 搜索 / 深浅色切换 / 本机档案 / 首页 Hero CTA / 探索更多入口）、导航托盘与七品类总览卡、深色模式与 prefers-reduced-motion 适配',change:'仅升级视觉与展示层：按苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃 7 个品类切换品牌强调色（浅色与深色各一套，主色对白字与深色底对文字均做对比度校准）；顶部 8 个导航 tab、搜索/主题/档案按钮、首页 3 个 Hero CTA 与 11 个探索入口统一为内联 SVG 线性图标，水果 emoji 继续只作品类内容标识；导航改为独立托盘，七品类总览每张卡使用各自品类色瓷贴与选中态；Hero 果徽改玻璃圆形，卡片/按钮/进度条统一跟随当前品类色；新增 prefers-reduced-motion 降级；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源与 15 项巡检清单均 0 改动；不新增第 9 个顶部 tab；sw.js 缓存升 guozhi-v30。',basis:'不涉及数据与口径变更：复用 v3.8 全部品牌/品种/文化数据与来源；主题色按 WCAG 相对亮度公式逐品类校验主色对白字/深色底对比度（均 ≥4.5:1），仅作为视觉强调色，不表达品质或安全等级。'},
   {date:'2026-12-26',ver:'v3.8',scope:'品类扩容层',target:'新增第七水果品类「猕猴桃」：6 个地理标志/区域品牌（周至、眉县、苍溪红心、修文、蒲江、西峡）、10 个猕猴桃品种、7 条猕猴桃文化、12 个月当季提示、营养基线、4 类人群、存储与挑选、货架速查、测评题、十二月令果历、全局搜索别名/拼音与七品类文案',change:'苹果、梨、柑橘、桃、葡萄、草莓已有品牌数值、priceNote/priceBand、品种、文化、方法学来源与 15 项巡检清单均 0 改动；新增猕猴桃品牌 6 个（周至猕猴桃、眉县猕猴桃、苍溪红心猕猴桃、修文猕猴桃、蒲江猕猴桃、西峡猕猴桃），逐项标 A/B 来源：2007 年第 44 号、2025 年第 646 号、2004 年第 33 号、2014 年第 139 号、2010 年第 109 号、2008 年第 104 号等地理标志公告，DB61/T 2161-2026、DB61/T 2093.7-2025、DB5108/T 24.5-2021、DB5108/T 43-2023、DB5101/T 155-2023、DB5201/T 122-2022、DB52/T 1503.7-2020、DB41/T 823-2022 等地方标准，全国名特优新与政府公开数据；新增猕猴桃品种 10 个（徐香、翠香、海沃德、秦美、红阳、东红、金艳、贵长、瑞玉、农大金猕）；新增猕猴桃文化 7 条（中国原产与 1904 新西兰引种、诗经苌楚、眉县地标、苍溪红心、修文贵长、后熟与乙烯、毛桃/奇异果 C 级民俗）；新增 KIWI_MONTHS/SEASON/BASELINE/PERSONAS/KEEP/Q/TIMELINE、SHELF_PICK.kiwi/SHELF_STORE.kiwi、SCORE_RULES.kiwi/firmBands.kiwi、CULTURE_MONTH_PICKS.kiwi/CULTURE_MONTH_DEFAULT.kiwi；搜索新增 猕猴桃/奇异果/红心猕猴桃/黄心猕猴桃/绿心猕猴桃/徐香/翠香/海沃德/秦美/红阳/东红/金艳/贵长/瑞玉/农大金猕/周至/眉县/苍溪/修文/蒲江/西峡 等别名与拼音；NOT_COVERED 拆出猕猴桃加工品与软枣猕猴桃；顶部品类切换增至 7 项（≤560px 自动两行 4+3 布局避免挤压）；目标规模 7 品类 / 52 品牌 / 76 品种 / 78 条文化；sw.js 缓存升 guozhi-v29。',basis:'逐品牌来源见《猕猴桃品类资料核实表-v3.8.md》与各品牌 pro.sources；猕猴桃价格区间为市场常见参考（非官方数据：周至/西峡 30-70、25-60 元 整箱，眉县/修文 40-90 元 整箱，苍溪/蒲江 50-100/50-110 元 礼盒，均为 2.5-5kg 参考净重）；SSC/TA/硬度/固酸比为公告、地方标准或全国名特优新原值；未设项写“标准未设”，不把苹果硬度区间套到猕猴桃；未给“猕猴桃缓解便秘”等功效结论。'},
   {date:'2026-12-26',ver:'v3.7',scope:'品类扩容层',target:'新增第六水果品类「草莓」：6 个品牌（丹东、长丰、建德、昌平、双流冬、满城）、10 个草莓品种、7 条草莓文化、12 个月当季提示、营养基线、4 类人群、存储与挑选、货架速查、测评题、十二月令果历、全局搜索别名/拼音与六品类文案',change:'苹果、梨、柑橘、桃、葡萄已有品牌数值、priceNote/priceBand、品种、文化、方法学来源与 15 项巡检清单均 0 改动；新增草莓品牌 6 个（丹东草莓、长丰草莓、建德草莓、昌平草莓、双流冬草莓、满城草莓），逐项标 A/B 来源：国家知识产权局公告第 632/640/646 号、DB11/T 992-2021、DB5101/T 88-2020、T/DGSS 002-2023、T/AHFIA 050-2020G、河北省农业农村厅全国名特优新满城草莓推介、北京市农林科学院京藏香资料、园艺学报艳丽、果树学报建德红与新中国70年草莓综述等；新增草莓品种 10 个（红颜、章姬、丰香、甜查理、京藏香、艳丽、幸香、建德红、阿尔比、卡玛罗莎）；新增草莓文化 7 条（1915引种、世界第一生产大国、花托瘦果、大棚草莓、双流冬草莓、昌平世界草莓大会、九九草莓C级民俗）；新增 STRAWBERRY_MONTHS/SEASON/BASELINE/PERSONAS/KEEP/Q/TIMELINE、SHELF_PICK.strawberry/SHELF_STORE.strawberry、SCORE_RULES.strawberry/firmBands.strawberry、CULTURE_MONTH_PICKS.strawberry/CULTURE_MONTH_DEFAULT.strawberry；搜索新增 草莓/冬草莓/九九/红颊/红颜/章姬/牛奶草莓/丰香/甜查理/京藏香/艳丽/幸香/建德红/浙莓17号/阿尔比/卡玛罗莎/昌平/长丰/双流/满城 等别名与拼音；顶部品类切换增至 6 项；目标规模 6 品类 / 46 品牌 / 66 品种 / 71 条文化；sw.js 缓存升 guozhi-v28。',basis:'逐品牌来源见《草莓品类资料核实表-v3.7.md》与各品牌 pro.sources；草莓价格区间为市场常见参考（非官方数据），SSC/TA/硬度/固酸比为公告、地标、团标或全国名特优新申请表原值；未设项写“标准未设/检测报告未列”，不把苹果硬度区间套到草莓。'},
@@ -2276,7 +2277,7 @@ function metricPlainHTML(b){
     [f,p.firm,plainFirm(p.firm),avg.firm],
     ['香',p.aroma,plainAroma(p.aroma),avg.aroma]
   ];
-  return '<div class="card plain-card" id="metricPlain"><h2>🗣️ 指标人话翻译 <small>0-5 分编辑参考值 · 非实测</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">先把四项风格值翻译成人话；同品类均值只是已收录'+F().name+'品牌参考值的平均，不是实验室排名，也不是你手里这一批的实测。</p><div class="plain-grid">'+items.map(function(x){
+  return '<div class="card plain-card" id="metricPlain"><h2>🗣️ 指标人话翻译 <small>0-5 分编辑参考值 · 非实测</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">同品类均值是已收录'+F().name+'品牌参考值的平均，不是实验室排名，也不是本批实测。</p><div class="plain-grid">'+items.map(function(x){
     return '<div class="plain-item"><div class="pi-h"><span>'+x[0]+'</span><span>'+x[1]+' / 5</span></div><div class="pi-b">'+x[2]+'</div><div class="pi-m">同品类均值 '+x[3]+' · '+vsAvg(x[1],x[3])+'</div></div>';
   }).join('')+'</div><div class="boundary-strip"><b>标准门槛 ≠ 本批实测：</b>下方专业数据里的 SSC / TA / 硬度是标准或检测口径的「门槛值 / 历史检测值」；0-5 分则是编辑参考值。两者都不能替代你手里这一颗的品尝与包装批次信息。</div></div>';
 }
@@ -2384,7 +2385,7 @@ function renderShelf(){
   const step=Math.min(Math.max(shelfStep,1),4);
   const stepBar='<div class="shelf-steps" aria-hidden="true">'+[1,2,3].map(function(i){return '<i class="'+(step===4||i<=step?'on':'')+'"></i>';}).join('')+'</div>';
   const back='<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>';
-  const hero='<div class="hero"><div class="eyebrow">货架前 30 秒速查 · 🛒</div><h1 style="font-size:22px">先缩小范围，再拿起一箱</h1><p>'+F().emoji+' 当前是'+F().name+'；只问 3 件事，按产区风格、当月供应与耐储性给出 2-3 个候选。本站没有实时价格/库存，最终以货架与包装信息为准。</p></div>';
+  const hero='<div class="hero"><div class="eyebrow">货架前 30 秒速查 · 🛒</div><h1 style="font-size:22px">先缩小范围，再拿起一箱</h1><p>'+F().emoji+' 当前是'+F().name+'；只问 3 件事，按产区风格、当月供应与耐储性给出 2-3 个候选。无实时价格/库存，以货架与包装信息为准。</p></div>';
   if(step<=3){
     const meta=[null,SHELF_SCENES,SHELF_TASTES,SHELF_STORES][step],key=['scene','taste','store'][step-1];
     const title=['','买来做什么？','喜欢什么口感？','买回家能放多久？'][step];
@@ -2403,7 +2404,7 @@ function renderShelf(){
     +'<div class="ex-note">为什么排进来：'+escHTML(why)+'</div>'
     +'<div class="detail-actions"><button class="btn ghost" onclick="goDetail(\''+b.id+'\')">看完整品质卡 ›</button><button class="btn ghost" onclick="toggleCompare(\''+b.id+'\')">'+(compareSel.indexOf(b.id)>=0?'✓ 已加入对比':'⚖️ 加入对比')+'</button>'+buyListBtnHTML(b.id)+'</div></div>';
   }).join('');
-  return back+hero+'<div class="card"><div class="shelf-head"><h2>候选结果 <small>按匹配度排序 · 仅 3 个</small></h2><span class="chip" style="margin:0">'+F().emoji+' '+F().name+'</span></div>'+stepBar+'<p style="font-size:12px;color:var(--ink3);margin-top:8px">下面按「本月供应 / 怎么挑 / 回家怎么放」三行给出结论；点任意候选看完整品质卡与来源。</p>'+(recData.avail===0?'<div class="verify-warn"><b>本月提醒：</b>'+F().name+'本月基本非应季，下面只是按风格给的参考候选，不建议当季购买；可切到苹果、柑橘等当季品类。</div>':'')+rec+'</div>'+cards
+  return back+hero+'<div class="card"><div class="shelf-head"><h2>候选结果 <small>按匹配度排序</small></h2><span class="chip" style="margin:0">'+F().emoji+' '+F().name+'</span></div>'+stepBar+(recData.avail===0?'<div class="verify-warn"><b>本月提醒：</b>'+F().name+'本月基本非应季，下面只是按风格给的参考候选，不建议当季购买；可切到苹果、柑橘等当季品类。</div>':'')+rec+'</div>'+cards
   +'<div class="quiz-nav" style="flex-wrap:wrap"><button class="btn ghost" onclick="setView(\'mixer\')">🎛️ 用调音台细调</button><button class="btn ghost" onclick="setView(\'brands\')">看全部 '+F().brands.length+' 个品牌</button><button class="btn ghost" onclick="shelfReset()">重新速查</button><button class="btn ghost" onclick="setView(\'quiz\')">想要更准？做 6 道题</button>'+(buyList.length?'<button class="btn ghost" onclick="setView(\'buylist\')">🧾 查看买前清单（'+buyList.length+'/3）</button>':'')+'</div>'
   +'<div class="footer-note">速查只负责「缩小范围」：候选按 bestFor、0-5 分编辑参考值、公开供应期与耐储等级透明排序，不是实测预测；价格、库存和这一箱的批次质量请以门店和包装信息为准。</div>';
 }
@@ -2535,8 +2536,8 @@ function renderMixer(){
   }).join('');
   const profileBtn=savedProfile?'<button class="btn ghost" onclick="mixerUseProfile()">📋 带入我的口味档案</button>':'<button class="btn ghost" onclick="setView(\'quiz\')">🧭 先做 6 道题，再带入档案</button>';
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>'
-    +'<div class="hero"><div class="eyebrow">选果调音台 · 🎛️</div><h1 style="font-size:22px">拖动偏好，看候选实时换位</h1><p>'+F().emoji+' 当前是'+F().name+'。0 = 不挑，1–5 = 你想要的程度；只按现有 0-5 分编辑参考值与价格档位 1/2/3 做透明差距计算，不新增、不编造数据，也不是这一批实测。</p></div>'
-    +'<div class="card"><h2>你的偏好 <small>拖动即时重排 · 0 = 不挑</small></h2><div class="mixer-rows">'+rows+'</div><div class="mixer-actions">'+profileBtn+'<button class="btn ghost" onclick="mixerReset()">🔄 重置为均衡起点</button><button class="btn ghost" onclick="setView(\'shelf\')">🛒 回到 3 题速查</button></div>'
+    +'<div class="hero"><div class="eyebrow">选果调音台 · 🎛️</div><h1 style="font-size:22px">拖动偏好，看候选实时换位</h1><p>'+F().emoji+' 当前是'+F().name+'。0 = 不挑，1–5 = 想要程度；按现有风格参考值与价格档位排序，非本批实测。</p></div>'
+    +'<div class="card"><h2>你的偏好</h2><div class="mixer-rows">'+rows+'</div><div class="mixer-actions">'+profileBtn+'<button class="btn ghost" onclick="mixerReset()">🔄 重置为均衡起点</button><button class="btn ghost" onclick="setView(\'shelf\')">🛒 回到 3 题速查</button></div>'
     +'<p class="mixer-note"><b>怎么算的：</b>每条合拍条 =（5 − |品牌参考值 − 你的目标|）÷ 5；「实惠」把价格带 1/2/3 折算为 5/3/1 分（只是相对档位，不是实时价格）。所有滑杆都是 0 时不计分。</p></div>'
     +'<div id="mixerResults">'+mixerResultsHTML()+'</div>'
     +'<div class="footer-note">调音台只负责把现有参考值按你的偏好透明排序，缩小选择范围；参考值来自公开标准、品种描述与产区风格整理，不是感官实验室实测；价格、库存与这一箱的品质以门店和包装信息为准。点击上方品类可换苹果 / 梨 / 柑橘 / 桃 / 葡萄 / 草莓。</div>';
@@ -2588,7 +2589,7 @@ function dataIdCardHTML(b){
     {k:'ratio',t:'糖酸比',v:b.pro.ratio,kind:'标准 / 估算原文'},
     {k:'price',t:'价格带参考',v:b.priceNote,kind:'市场参考 · 非官方'}
   ];
-  return '<div class="card prov-card" id="dataIdCard"><h2>🪪 数据身份证 <small>先看口径，再看数字</small></h2>'
+  return '<div class="card prov-card" id="dataIdCard"><h2>🪪 数据身份证</h2>'
     +'<div class="prov-meta"><span class="prov-chip">最近核对 '+DATA_META.verifiedAt+'</span><span class="prov-chip">下次复核 '+DATA_META.nextReview+'</span><span class="prov-chip">来源 A×'+cnt.A+' / B×'+cnt.B+(cnt.C?' / C×'+cnt.C:'')+'</span><span class="prov-chip">数据版本：'+escHTML(b.pro.dataYear||'—')+'</span>'+(pending?'<span class="prov-chip warn">含待核实项 · 不参与选购结论</span>':'')+'</div>'
     +'<p class="prov-lead">这张卡里的数值均按来源原文/公告措辞展示，<b>标准门槛、等级要求、检测区间或估算不等于你手里这一批实测</b>。点任一指标旁的「查看出处」可展开这 '+srcs.length+' 条来源原文；引用时保留原文限定词。</p>'
     +'<div class="prov-list">'+rows.map(function(r){
@@ -2684,7 +2685,7 @@ function runPriceCheck(id){
   out.innerHTML=v.html;
 }
 function priceAdviceHTML(){
-  return '<div class="card price-guard" id="priceAdvice"><h2>💰 买前看价格 <small>先对总价 · 低价先核对</small></h2>'
+  return '<div class="card price-guard" id="priceAdvice"><h2>💰 买前看价格</h2>'
    +'<p class="pg-lead">每个品牌详情页都有参考区间（整箱/礼盒的市场常见区间，非官方定价、非实时报价；卡片参考净重整箱多为 2.5–5kg，草莓礼盒多为 1.5–3kg）。自查顺序改为<b>总价优先、元/kg 辅助</b>：</p>'
    +'<div class="pg-steps"><b>净重在卡片参考区间内：</b>直接用总价对照参考总价区间——低于下限预警，区间内正常，高于上限先看是否礼盒、精品大果、空运等溢价；元/kg 只作辅助折算，不再拿“中值”硬判偏低端；<br><b>净重超出卡片参考区间：</b>不直接和整箱/礼盒总价比，只给元/kg粗参考并提示按同规格核对；<br><b>低于下限：</b>不等于一定是假货，先核对净重/含箱、果径等级、新鲜度、品种产地、运费与促销条件。</div>'
    +'<p class="pg-src">核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条：同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；网络销售应明码标价。具体品牌的自查入口在品牌详情页；完整口径见 <button type="button" class="prov-link" onclick="goPriceMethod()">价格口径与复核说明 ↗</button></p></div>';
@@ -2730,7 +2731,7 @@ function buyListChecksHTML(){
 }
 function renderBuyList(){
   const items=buyList.map(findBrandAny).filter(Boolean);
-  const hero='<div class="hero"><div class="eyebrow">我的买前清单 · 🧾</div><h1 style="font-size:22px">把候选变成一张买前清单</h1><p>最多放 3 个品牌；汇总参考价、当月供应、怎么挑/怎么放、6 项核对清单，还能逐个做价格自查。清单与输入只保存在本机浏览器，不上传云端，也不代表实时行情。</p></div>';
+  const hero='<div class="hero"><div class="eyebrow">我的买前清单 · 🧾</div><h1 style="font-size:22px">把候选变成一张买前清单</h1><p>最多 3 个品牌；汇总参考价、当月供应、挑选存放与 6 项核对，支持本地价格自查。数据仅保存在本机浏览器，不代表实时行情。</p></div>';
   if(!items.length){
     return hero+'<div class="card"><h2>清单还是空的 <small>最多 3 个品牌</small></h2><p style="font-size:13px;color:var(--ink2);line-height:1.75;margin-top:8px">在货架速查、6 道题推荐、选果调音台、对比表或品牌详情里点「🧾 加入买前清单」，就会出现在这里；可以保存成图片、打印或复制文字带去水果店。</p><div class="quiz-nav" style="flex-wrap:wrap"><button class="btn primary" onclick="setView(\'shelf\')">🛒 去货架前速查</button><button class="btn ghost" onclick="setView(\'quiz\')">🧭 6 道题测口味</button><button class="btn ghost" onclick="setView(\'mixer\')">🎛️ 去调音台</button><button class="btn ghost" onclick="setView(\'brands\')">🏷️ 看品牌卡</button></div></div>'
     +'<div class="footer-note">买前清单是本地选购辅助，不替代开箱验货；价格参考为市场常见区间，非官方定价、非实时报价。</div>';
@@ -2750,7 +2751,7 @@ function renderBuyList(){
     +'<div class="bl-row"><span class="bl-label">买前核对：</span></div>'+buyListChecksHTML()
     +'</div>';
   }).join('');
-  const actions='<div class="card no-print" style="padding:14px 16px"><div class="buylist-actions" style="margin-top:0"><button class="btn primary" onclick="exportBuyListCard()">🖼️ 保存清单图片</button><button class="btn ghost" onclick="printBuyList()">🖨️ 打印清单</button><button class="btn ghost" onclick="copyBuyListText()">📋 复制文字</button><button class="btn ghost" onclick="setView(\'compare\')">⚖️ 去对比</button><button class="btn ghost" onclick="clearBuyList()">清空</button></div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.65">清单保存在本机浏览器（最多 3 个品牌）；保存图片与打印内容仅供采购时核对，价格参考为市场常见区间，不是官方定价或实时报价。</p></div>';
+  const actions='<div class="card no-print" style="padding:14px 16px"><div class="buylist-actions" style="margin-top:0"><button class="btn primary" onclick="exportBuyListCard()">🖼️ 保存清单图片</button><button class="btn ghost" onclick="printBuyList()">🖨️ 打印清单</button><button class="btn ghost" onclick="copyBuyListText()">📋 复制文字</button><button class="btn ghost" onclick="setView(\'compare\')">⚖️ 去对比</button><button class="btn ghost" onclick="clearBuyList()">清空</button></div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.65">清单保存在本机浏览器（最多 3 个品牌）；价格参考为市场常见区间，非官方定价或实时报价。</p></div>';
   return hero+actions+cards+'<div class="footer-note">买前清单是本地选购辅助，不替代开箱验货；价格参考与 6 项核对清单来自品牌卡既有 priceNote 与《明码标价和禁止价格欺诈规定》第 7、13 条。</div>';
 }
 function buyListText(){
@@ -2892,7 +2893,7 @@ function renderCompare(){
   }else{
     table='<div class="card">从上面选择 <b>2-3 个品牌</b>，这里会出现一张并排比较表：口感风格、SSC / TA / '+(F().firmLabel==='紧实'?'紧实度':'硬度')+'、价格、耐储性，全部标注来源。</div>';
   }
-  return '<div class="hero"><div class="eyebrow">品牌对比 · ⚖️</div><h1 style="font-size:22px">把候选放在一起看</h1><p>点选 2-3 个'+F().name+'品牌（再点一次取消），下方生成对比表。</p></div>'
+  return '<div class="hero"><div class="eyebrow">品牌对比 · ⚖️</div><h1 style="font-size:22px">把候选放在一起看</h1><p>选 2-3 个'+F().name+'品牌并排比较。</p></div>'
   +'<div class="filter-row">'+chips+'</div>'
   +table;
 }
@@ -2934,7 +2935,7 @@ function renderDemo(){
   }).join('');
   const step3=savedProfile?'<button class="btn ghost" onclick="restoreProfile()">查看上次结果</button>':'<button class="btn ghost" onclick="setView(\'quiz\')">先完成测评</button>';
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>'
-  +'<div class="hero"><div class="eyebrow">60 秒演示路线 · 🎬</div><h1 style="font-size:22px">从选品类到看来源，一次走完</h1><p>这条路线把常用功能串成 6 步，不新增顶部 tab；演示时按顺序点即可，全部是站内真实功能与真实数据。</p></div>'
+  +'<div class="hero"><div class="eyebrow">60 秒演示路线 · 🎬</div><h1 style="font-size:22px">从选品类到看来源，一次走完</h1><p>6 步走完常用功能：选品类 → 测口味 → 品牌对比 → 数据来源 → 巡检与纠错。</p></div>'
   +'<div class="card"><h2>演示路线 <small>约 60 秒 · 6 步</small></h2>'
   +'<div class="demo-step"><span class="demo-num">1</span><div class="demo-body"><div class="dt">选一个品类开始</div><div class="dd">七品类已收录 52 个品牌、'+VCOUNT+' 个品种；点任意品类会直接进入该品类的口味测评（以桃、草莓、猕猴桃为例也可）。</div><div class="demo-actions">'+catBtns+'</div></div></div>'
   +'<div class="demo-step"><span class="demo-num">2</span><div class="demo-body"><div class="dt">6 道题测口味</div><div class="dd">甜酸偏好、口感（脆 / 软）、香气、预算与用途；可切「专业问法」看 JAR / CATA 依据，当前品类为 '+F().emoji+' '+F().name+'。</div><div class="demo-actions"><button class="btn ghost" onclick="restartQuiz()">以当前品类（'+F().name+'）重新测评</button><button class="btn ghost" onclick="setView(\'quiz\')">继续查看测评</button></div></div></div>'
@@ -2943,13 +2944,13 @@ function renderDemo(){
   +'<div class="demo-step"><span class="demo-num">5</span><div class="demo-body"><div class="dt">专业数据与来源可追溯</div><div class="dd">品牌卡标注 A/B/C 证据等级与标准号；来源页自动聚合七品类 52 个品牌的来源，并列出 10 条方法学文献、价格口径说明与最近一次官方巡检结果。</div><div class="demo-actions"><button class="btn primary" onclick="goSourcesWatch()">直达官方巡检卡</button><button class="btn ghost" onclick="goPriceMethod()">看价格口径说明</button><button class="btn ghost" onclick="setView(\'sources\')">打开数据来源页</button></div></div></div>'
   +'<div class="demo-step"><span class="demo-num">6</span><div class="demo-body"><div class="dt">发现变化后怎么处理</div><div class="dd">每周一自动巡检 15 个官方来源，只生成报告 / Issue、不自动写入数值；发现数据过时或有误，可在品牌详情/来源页提交预填 GitHub Issue（带页面、版本、当前记录与核对清单），或复制带页面定位的纠错模板反馈。</div><div class="demo-actions"><a class="btn ghost" href="'+escAttr(correctionIssueURL())+'" target="_blank" rel="noopener">GitHub Issue 纠错 ↗</a><button class="btn ghost" onclick="copyFeedbackLink()">复制纠错反馈模板</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div></div></div>'
   +'</div>'
-  +'<div class="card"><h2>演示要点 <small>评委可能关心的 4 件事</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">七品类 52 品牌 / '+VCOUNT+' 品种</div><div class="gl-d">苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃通过同一套品质卡、测评、对比、品种科普与来源体系互通；顶部品类切换独立一行，不新增 tab。</div></div>'
+  +'<div class="card"><h2>演示要点</h2>'
+  +'<div class="gl-item"><div class="gl-t">七品类 52 品牌 / '+VCOUNT+' 品种</div><div class="gl-d">苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃通过同一套品质卡、测评、对比、品种科普与来源体系互通。</div></div>'
   +'<div class="gl-item"><div class="gl-t">每条数据都有出处</div><div class="gl-d">A 级国家标准 / 政府公告 / 地标与团标，B 级公开研究 / 高校与权威媒体，C 级待核实；未设指标写“标准未设/待核实”，不编造。</div></div>'
   +'<div class="gl-item"><div class="gl-t">官方来源自动巡检</div><div class="gl-d">15 个官方来源每周一自动比对哈希，发现变化生成报告 / Issue，由维护者核对原文后再升版，不自动写入未核实数值。</div></div>'
   +'<div class="gl-item"><div class="gl-t">纯静态 + PWA 离线</div><div class="gl-d">GitHub Pages 可直接访问，支持添加到桌面 / 主屏幕与离线缓存；本机档案与收藏保存在浏览器，可导出 / 导入备份。</div></div>'
   +'</div>'
-  +'<div class="footer-note">演示路线只做站内导航，不会修改或清空你的档案；点「以当前品类重新测评」会清除未完成的答题草稿并从头开始。</div>';
+  +'<div class="footer-note">演示路线只做站内导航，不会清空你的档案；「以当前品类重新测评」会清除未完成的答题草稿。</div>';
 }
 /* 当季品牌行（首页 / 文化页共用）：点一下直达该品牌品质卡 */
 function seasonRowsHTML(){
@@ -2966,12 +2967,12 @@ function renderHome(){
   const totalBrands=Object.keys(FRUITS).reduce(function(n,k){return n+FRUITS[k].brands.length;},0);
   const totalVarieties=Object.keys(VARIETIES).reduce(function(n,k){return n+(VARIETIES[k]?VARIETIES[k].items.length:0);},0);
   const preview=seasonFirst(F().brands).map(b=>'<div class="brand-mini" role="button" tabindex="0" aria-label="'+escAttr(b.name)+' 品质卡" onclick="goDetail(\''+b.id+'\')"><div class="n">'+b.name+'</div><div class="r">'+b.regionShort+'</div><div class="d2">'+brief(b.traits,30)+'</div><div class="g">'+(isInSeason(b)?'<span class="chip fresh">本月当季</span>':'')+'<span class="chip">'+b.tags[0]+'</span></div></div>').join('');
-  return '<div class="hero"><div class="eyebrow">GUOZHI · 果知</div><h1>懂品牌，也懂你的口味</h1><p>'+F().emoji+' '+F().name+'篇 · 把不同产区的风格翻译成你能比较、能选择的信息。</p></div>'
+  return '<div class="hero"><div class="eyebrow">GUOZHI · 果知</div><h1>懂品牌，也懂你的口味</h1><p>'+F().emoji+' '+F().name+'篇 · 产区风格与口感速览。</p></div>'
   +(savedProfile?'<div class="card profile-card"><h2>🧭 我的口味档案 <small>'+(sessionUser?'已存云端':'仅存本机')+'</small></h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">'+new Date(savedProfile.date).toLocaleDateString('zh-CN')+' 测过一次（'+(FRUITS[savedProfile.fruit]?FRUITS[savedProfile.fruit].name:'')+'），当时最合拍的是 <b>'+(savedProfile.top||[]).map(t=>t.name).join('、')+'</b>。</p>'+(sessionUser?'':(cloudEnabled?'<p style="font-size:12px;color:var(--ink3);margin-top:6px">☁️ <span class="link" style="font-size:12px" onclick="showAuthModal(\'login\')">登录后可同步到云端</span>，换设备不丢。</p>':'<p style="font-size:12px;color:var(--ink3);margin-top:6px">📱 测评记录只保存在本机浏览器（当前预览地址为纯静态模式，未启用云端同步）。</p>'))+'<div style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="restoreProfile()">查看上次结果</button> <button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="clearProfile()">清除</button></div></div>':'')
-  +'<div class="hero-grad"><span class="big">'+F().emoji+'</span><h2>站在货架前，<br>30 秒先挑出 2-3 个候选</h2><p>只问 3 件事：买来做什么、爱什么口感、回家能放多久。按产区风格、当月供应与耐储性缩小范围，不编实时价格和库存。</p><div class="cta-row"><button class="cta" onclick="setView(\'shelf\')">'+svgIcon('cart')+' 货架前 30 秒速查</button><button class="cta ghost" onclick="setView(\'mixer\')">'+svgIcon('sliders')+' 调口味看排序</button><button class="cta ghost" onclick="setView(\'quiz\')">'+svgIcon('compass')+' 6 道题测口味</button></div><div class="hero-trust"><span><b>'+totalBrands+'</b> 个区域品牌</span><span><b>'+totalVarieties+'</b> 个品种</span><span>每条数据带来源</span><span>PWA 离线可用</span></div></div>'
-  +'<div class="card" id="catOverview"><h2>七品类总览 <small>'+month+' 月 · 52 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">点任意品类切换查看；数字为已收录品牌 / 品种 / 当月当季品牌数，当季按各产区公开采收期标注，不代表具体批次。</p></div>'
+  +'<div class="hero-grad"><span class="big">'+F().emoji+'</span><h2>站在货架前，<br>30 秒先挑出 2-3 个候选</h2><p>只问 3 件事：买来做什么、爱什么口感、回家能放多久。按产区风格、当月供应与耐储性缩小范围；无实时价格/库存。</p><div class="cta-row"><button class="cta" onclick="setView(\'shelf\')">'+svgIcon('cart')+' 货架前 30 秒速查</button><button class="cta ghost" onclick="setView(\'mixer\')">'+svgIcon('sliders')+' 调口味看排序</button><button class="cta ghost" onclick="setView(\'quiz\')">'+svgIcon('compass')+' 6 道题测口味</button></div><div class="hero-trust"><span><b>'+totalBrands+'</b> 个区域品牌</span><span><b>'+totalVarieties+'</b> 个品种</span><span>每条数据带来源</span><span>PWA 离线可用</span></div></div>'
+  +'<div class="card" id="catOverview"><h2>七品类总览 <small>'+month+' 月 · 52 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">数字为已收录品牌 / 品种 / 当月当季品牌数；当季按公开采收期标注，不代表具体批次。</p></div>'
   +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">当季</span></div><p>'+mi.l+'</p><div style="margin-top:10px">'+sea+'</div></div>'
-  +'<div class="card"><h2>探索更多 <small>先速查，再深入</small></h2><div class="entry-grid">'
+  +'<div class="card"><h2>探索更多</h2><div class="entry-grid">'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">'+svgIcon('receipt')+'</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">'+svgIcon('sliders')+'</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">'+svgIcon('cart')+'</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
@@ -2983,7 +2984,7 @@ function renderHome(){
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'keep\')"><div class="left"><span class="ico">'+svgIcon('basket')+'</span><div><div class="t">存储与挑选</div><div class="d">宿舍/家庭怎么存、怎么挑好果、什么情况不能吃</div></div></div><span class="go">查看 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'culture\')"><div class="left"><span class="ico">'+svgIcon('book')+'</span><div><div class="t">十二月令·果历与文化</div><div class="d">12 个月可翻看：每月文化主卡、农谚歌谣、当月供应品牌与'+F().name+'的前世今生（史料/文学/传说分级）</div></div></div><span class="go">看看 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'people\')"><div class="left"><span class="ico">'+svgIcon('users')+'</span><div><div class="t">按人群选果</div><div class="d">健身、控糖、孕产、老人孩子，营养信息全部标注出处</div></div></div><span class="go">选人群 ›</span></div>'
-  +'</div></div><div class="card"><h2>已收录的 '+F().brands.length+' 个区域品牌 <small>'+month+' 月当季优先 · 点击查看完整介绍</small></h2><div class="brand-mini-grid">'+preview+'</div></div>'
+  +'</div></div><div class="card"><h2>已收录的 '+F().brands.length+' 个区域品牌 <small>'+month+' 月当季优先</small></h2><div class="brand-mini-grid">'+preview+'</div></div>'
   +'<div class="footer-note">所有数据均标注来源与证据等级，完整出处见「数据来源」页。</div>';
 }
 function renderQuiz(){
@@ -3075,8 +3076,8 @@ function renderBrands(){
   const fb=favBrands();
   const favBar=fb.length?'<div class="fav-bar"><span class="fb-t"><b>★ 我收藏的'+F().name+'（'+fb.length+'）</b>：'+fb.map(b=>b.name).join('、')+'</span><span class="fb-actions"><button class="btn ghost" onclick="copyFavList()">📋 复制清单</button><button class="btn ghost" onclick="clearFavs()">清空</button></span></div>':'';
   const inSea=inSeasonBrands();
-  const seaNote=(brandFilter==='all'&&!brandQuery.trim()&&inSea.length)?'<div class="card" style="padding:11px 16px;background:var(--green-soft);border:1px solid rgba(46,125,70,.18)"><div style="font-size:12.5px;color:var(--green);line-height:1.8"><b>📅 '+month+' 月当季鲜果（'+inSea.length+' 个）</b>：'+inSea.map(b=>'<span class="chip fresh" role="button" tabindex="0" style="cursor:pointer;margin:4px 6px 2px 0" onclick="goDetail(\''+b.id+'\')">'+b.name+'</span>').join('')+'<div style="font-size:11.5px;color:var(--ink3);margin-top:4px">当季品牌已优先排在下方列表前面；「当季」按各产区公开采收 / 供应期标注，不代表具体批次。</div></div></div>':'';
-  return '<div class="hero"><div class="eyebrow">品牌品质卡 · 🏷️</div><h1 style="font-size:22px">'+F().brands.length+' 大产区，一眼看懂</h1><p>标签和口感条帮你快速比较；点开任意品牌，可展开专业测量数据（SSC / TA / '+(F().firmLabel==='紧实'?'紧实度':'硬度')+'）。看中的先点「☆ 收藏」，到市场再翻清单。</p></div>'
+  const seaNote=(brandFilter==='all'&&!brandQuery.trim()&&inSea.length)?'<div class="card" style="padding:11px 16px;background:var(--green-soft);border:1px solid rgba(46,125,70,.18)"><div style="font-size:12.5px;color:var(--green);line-height:1.8"><b>📅 '+month+' 月当季鲜果（'+inSea.length+' 个）</b>：'+inSea.map(b=>'<span class="chip fresh" role="button" tabindex="0" style="cursor:pointer;margin:4px 6px 2px 0" onclick="goDetail(\''+b.id+'\')">'+b.name+'</span>').join('')+'<div style="font-size:11.5px;color:var(--ink3);margin-top:4px">「当季」按各产区公开采收 / 供应期标注，不代表具体批次。</div></div></div>':'';
+  return '<div class="hero"><div class="eyebrow">品牌品质卡 · 🏷️</div><h1 style="font-size:22px">'+F().brands.length+' 大产区，一眼看懂</h1><p>点开品牌可看 SSC / TA / '+(F().firmLabel==='紧实'?'紧实度':'硬度')+' 等专业数据；可先收藏，到市场再翻清单。</p></div>'
   +'<div class="card" style="padding:10px 16px"><div class="entry" role="button" tabindex="0" style="padding:8px 0;border-top:0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">📗</span><div><div class="t">品种科普：先认品种</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见'+F().name+'品种的来源、成熟期与口感（'+VARIETIES[fruit].items.slice(0,2).map(v=>v.name.replace(/（.*?）/g,'')).join('、')+'…）</div></div></div><span class="go">查看 ›</span></div></div>'
   +'<input class="search-input" type="search" placeholder="🔍 搜索品牌、产区、品种、俗称或标签…（如 砂糖橘 / 冰糖心）" value="'+escAttr(brandQuery)+'" oninput="brandQuery=this.value;updateBrandList()" aria-label="搜索品牌">'
   +'<div class="filter-row">'+[['all','全部'],['crisp','偏脆'],['soft',F().softLabel||'偏面'],['sweet','偏甜'],['sour','偏酸'],['fav','⭐ 收藏 ('+(favs[fruit]||[]).length+')']].map(f=>'<button class="'+(brandFilter===f[0]?'on':'')+'" aria-pressed="'+(brandFilter===f[0])+'" onclick="brandFilter=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div>'
@@ -3090,17 +3091,17 @@ function renderBrandDetail(){
   const varLinkHtml=vlinks.length?'<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span style="font-size:12px;color:var(--ink3)">品种科普：</span>'+vlinks.map(n=>'<span class="chip fresh" role="button" tabindex="0" style="cursor:pointer" onclick="goVariety(\''+n+'\')">'+n+' ›</span>').join('')+'</div>':'';
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'brands\')">‹ 返回品牌列表</a></div>'
   +'<div class="hero"><div class="eyebrow">'+b.region+'</div><h1 style="font-size:26px">'+b.name+(isInSeason(b)?' <span class="chip fresh" style="font-size:12px;vertical-align:middle;margin-left:6px">本月当季</span>':'')+'</h1><p>主要品种：'+b.mainVariety+'<br>'+b.harvestNote+'</p>'+varLinkHtml+'</div>'
-  +'<div class="card" id="verdictCard"><h2>🧾 先看三行结论 <small>货架前 10 秒能读完</small></h2>'+verdictHTML(b,false)+reviewLineHTML(b)+'</div>'
+  +'<div class="card" id="verdictCard"><h2>🧾 先看三行结论</h2>'+verdictHTML(b,false)+reviewLineHTML(b)+'</div>'
   +dataIdCardHTML(b)
   +priceGuardCardHTML(b)
-  +'<div class="card"><h2>直观感受 <small>看得懂的第一层</small></h2><div style="margin-top:10px">'+b.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><p style="font-size:13.5px;color:var(--ink2);margin-top:8px">'+b.traits+'</p>'
+  +'<div class="card"><h2>直观感受</h2><div style="margin-top:10px">'+b.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div><p style="font-size:13.5px;color:var(--ink2);margin-top:8px">'+b.traits+'</p>'
   +'<div class="bar-row"><span class="lb">甜</span><div class="bar-track"><i class="bar-fill" style="width:'+(b.profile.sweet/5*100)+'%"></i></div><span class="v">'+b.profile.sweet+'</span></div>'
   +'<div class="bar-row"><span class="lb">酸</span><div class="bar-track"><i class="bar-fill" style="width:'+(b.profile.sour/5*100)+'%"></i></div><span class="v">'+b.profile.sour+'</span></div>'
   +'<div class="bar-row"><span class="lb">'+(F().firmLabel||'脆')+'</span><div class="bar-track"><i class="bar-fill" style="width:'+(b.profile.firm/5*100)+'%"></i></div><span class="v">'+b.profile.firm+'</span></div>'
   +'<div class="bar-row"><span class="lb">香</span><div class="bar-track"><i class="bar-fill" style="width:'+(b.profile.aroma/5*100)+'%"></i></div><span class="v">'+b.profile.aroma+'</span></div>'
   +radarHTML([radarSeries(b)])
   +'<div class="radar-cap">口感雷达 · 甜 / 酸 / '+(F().firmLabel||'脆')+' / 香（0-5 分）</div>'
-  +'<p style="font-size:11.5px;color:var(--ink3);margin-top:4px">0-5 分为编辑参考值（据公开标准、品种描述与产区风格整理，非感官实验室实测，也不是文献阈值）；排序仅按这组参考值做透明计算。</p>'
+  +'<p style="font-size:11.5px;color:var(--ink3);margin-top:4px">0-5 分为编辑参考值（据公开标准、品种描述与产区风格整理），非实验室实测，也不是文献阈值。</p>'
   +'<div class="boundary-strip"><b>读图边界：</b>0-5 分是编辑参考值，不是感官实验室实测；标准门槛 ≠ 本批实测。</div>'
   +'<p style="margin-top:10px;font-size:13px;color:var(--ink2)">适合：'+b.bestFor.map(x=>'<span class="chip fresh">'+x+'</span>').join('')+'</p>'
   +'<p style="margin-top:8px;font-size:12.5px;color:var(--ink3)">价格参考：'+b.priceNote+'</p>'
@@ -3243,7 +3244,7 @@ function renderVarieties(){
     +'</div></details>';}).join('');
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'brands\')">‹ 返回品牌列表</a></div>'
   +'<div class="hero"><div class="eyebrow">品种科普 · 📗</div><h1 style="font-size:22px">先认品种，再选产区</h1><p>'+F0.emoji+' '+F0.name+'收录 '+V.items.length+' 个常见品种：来源亲本、成熟期、口感特点、代表产区与选购提示，每一条都标了出处和证据等级。</p></div>'
-  +'<div class="card"><h2>'+F0.name+'常见品种 <small>共 '+V.items.length+' 个 · 点击展开</small></h2><p style="font-size:12px;color:var(--ink3);margin-top:4px">'+V.intro+'</p>'+items+'</div>'
+  +'<div class="card"><h2>'+F0.name+'常见品种 <small>共 '+V.items.length+' 个</small></h2><p style="font-size:12px;color:var(--ink3);margin-top:4px">'+V.intro+'</p>'+items+'</div>'
   +'<div class="card"><h2>怎么用这张表</h2><div style="margin-top:6px">'
   +'<div class="gl-item"><div class="gl-t">品牌 ≠ 品种</div><div class="gl-d">品牌卡里的「'+F0.brands[0].name+'」「'+F0.brands[Math.min(1,F0.brands.length-1)].name+'」指的是产地品牌，同一产地里可能种着不同品种；先按成熟期和口感确定想吃的品种，再用「品牌卡」「测一测」挑产区。</div></div>'
   +'<div class="gl-item"><div class="gl-t">证据等级怎么看</div><div class="gl-d">'+lvBadge('A')+'国家标准 / 政府文件 / 官方登记规范；'+lvBadge('B')+'公开研究 / 高校与科研机构 / 权威媒体；'+lvBadge('C')+'待核实。查不到的如实写“待核实”，不编造。</div></div>'
@@ -3457,7 +3458,7 @@ function cultureItemHTML(c){
 function brandCultureHTML(b){
   const linked=F().culture.filter(function(c){return c.bid===b.id;});
   if(!linked.length)return '';
-  return '<div class="card" id="brandCulture"><h2>📖 果俗与来历 <small>'+F().name+'文化传承 · 每条有出处</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">与「'+escHTML(b.name)+'」直接相关的文化条目；点开可看完整故事、出处、证据等级，并可生成文化分享卡。</p>'
+  return '<div class="card" id="brandCulture"><h2>📖 果俗与来历 <small>'+F().name+'文化 · 每条有出处</small></h2>'
     +linked.map(function(c){return '<button class="culture-link" onclick="goCulture(\''+c.id+'\')"><span class="type-badge type-'+c.type+'">'+c.type+'</span><span>'+escHTML(c.t)+'</span><span class="go">查看 ›</span></button>';}).join('')
     +'<p class="culture-proof">想看更多？到「📖 文化」页看十二月令·果历、按类型筛选，或读七品类的农谚民俗与科学解释。</p></div>';
 }
@@ -3473,12 +3474,12 @@ function renderCulture(){
   const items=filtered.length?filtered.map(cultureItemHTML).join(''):'<div class="card culture-empty">这一类暂无已核实条目；可切回「全部」查看其他故事与出处。</div>';
   const tl=F().timeline.map(t=>'<div class="timeline-item"><div class="dot"></div><div><div class="era">'+t.e+' <span class="type-badge type-'+t.t+'">'+t.t+'</span></div><div class="tx">'+t.x+'</div></div></div>').join('');
   const legend='<p class="culture-proof">证据等级：<span class="ev-badge ev-a">A · 典籍/学术</span> 古籍原文、正式标准或学术文献；<span class="ev-badge ev-b">B · 官方/方志/权威媒体</span> 政府官网、地方志、权威媒体或非遗名录；<span class="ev-badge ev-c">C · 口传/当代民俗</span> 口口相传、当代新民俗，仅作文化记录，不作为功效依据。</p>';
-  return '<div class="hero"><div class="eyebrow">应季与文化 · 📖</div><h1 style="font-size:22px">跟着十二月令吃果，听'+F().name+'的前世今生</h1><p>有出处的果文化传承：十二月令·果历按月翻看，把典籍诗文、农谚民俗、地方传说与现代解释分开看；民俗说法只作文化记录，不当作功效依据。</p></div>'
+  return '<div class="hero"><div class="eyebrow">应季与文化 · 📖</div><h1 style="font-size:22px">十二月令与'+F().name+'文化</h1><p>典籍、农谚、民俗均标出处与证据等级；民俗只作文化记录，不作功效依据。</p></div>'
     +'<div class="months">'+F().months.map(m=>'<button class="'+(m.m===month?'on':'')+'" onclick="setCultureMonth('+m.m+')">'+m.m+'月</button>').join('')+'</div>'
     +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">应季提示</span></div><p>'+mi.l+'</p><div style="margin-top:8px">'+sea+'</div></div>'
     +cultureMonthHTML()
-    +'<div class="card"><h2>'+F().name+'的前世今生 <small>每步都有出处</small></h2><div style="margin-top:12px">'+tl+'</div></div>'
-    +'<h2 style="margin:24px 4px 0;font-size:17px">故事与讲究 <small style="font-weight:400;color:var(--ink3);font-size:12px">共 '+all.length+' 条 · 点击展开全文</small></h2>'
+    +'<div class="card"><h2>'+F().name+'的前世今生</h2><div style="margin-top:12px">'+tl+'</div></div>'
+    +'<h2 style="margin:24px 4px 0;font-size:17px">故事与讲究 <small style="font-weight:400;color:var(--ink3);font-size:12px">共 '+all.length+' 条</small></h2>'
     +'<div class="culture-tools"><span class="ct-label">按类型看：</span><div class="filter-row wrap">'+groups+'</div></div>'
     +legend+items;
 }
@@ -3561,10 +3562,10 @@ function renderKeep(){
   const isFolk=keepMode==='folk';
   const picks=K[keepMode].map(p=>'<div class="keep-item"><div><div class="kt">'+p.t+'</div><div class="kd">'+p.d+'</div></div></div>').join('');
   const bads=K.bad.map(x=>'<div class="warn-item"><span class="ic">'+x.ic+'</span><div><b>'+x.t+'</b><div style="margin-top:2px">'+x.d+'</div></div></div>').join('');
-  return '<div class="hero"><div class="eyebrow">存储与挑选 · 🧺</div><h1 style="font-size:22px">买回来怎么放，怎么挑出好'+F().name+'</h1><p>官方建议来自现行标准与监管要求；民间经验标注为"经验"，仅供参考。吃不了的东西，一条条列清楚。</p></div>'
+  return '<div class="hero"><h1 style="font-size:22px">怎么放，怎么挑</h1></div>'
   +'<div class="card"><h2>不同场景怎么存 <small>'+F().name+'</small></h2><div class="filter-row" style="margin-top:12px">'+sceneTab+'</div>'+seasonHint+'<div style="margin-top:4px">'+store+'<div class="keep-tip">'+(K.tip||'🧊 小贴士：冷藏前别水洗、擦干再装袋；冰箱只是延缓变质，发现霉变仍按下方警示处理。')+'</div></div></div>'
   +'<div class="card"><h2>怎么挑 <small>'+(isFolk?'经验之谈，仅供参考':'标准与监管口径')+'</small></h2><div class="filter-row" style="margin-top:12px">'+pickMode+'</div><div style="margin-top:4px">'+picks+'</div>'
-  +(isFolk?'<div class="folk-note">民间经验是多年积累的观察，但同一经验在不同品种、产地、年份上并不总是灵验。挑选仍以「外观完整 + 硬实 + 果柄新鲜」这些可核验的信号为主。</div>':'')+'</div>'
+  +(isFolk?'<div class="folk-note">民间经验因品种、产地、年份而异，仅供参照；挑选仍以外观完整、硬实、果柄新鲜为主。</div>':'')+'</div>'
   +'<div class="card warn-card"><h2>⚠️ 出现这些情况，别再吃了</h2><div style="margin-top:6px">'+bads+'</div></div>'
   +priceAdviceHTML()
   +packVerifyCardHTML()
@@ -3574,12 +3575,12 @@ function renderPeople(){
   const p=F().personas.find(x=>x.id===activePersona)||F().personas[0];
   const recs=p.recommends.map(r=>{const b=F().brands.find(x=>x.id===r.id);return '<div class="result-card" style="cursor:pointer" onclick="goDetail(\''+b.id+'\')"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+b.name+'</b><span style="color:var(--brand)">›</span></div><div style="color:var(--ink3);font-size:12px;margin-top:2px">'+b.regionShort+' · '+b.mainVariety+'</div><div class="reasons" style="margin-top:8px">为什么推荐：'+r.reason+'</div></div>';}).join('');
   const base=F().baseline.map(x=>'<div class="base-item"><div class="bh"><span class="bn">'+x.n+'</span><span style="display:flex;align-items:center">'+lvBadge(x.level)+'<span class="bv">'+x.v+'</span></span></div><div class="bnote">'+x.note+'</div><div class="bsrc">来源：'+x.src+'</div></div>').join('');
-  return '<div class="hero"><div class="eyebrow">按人群选果 · 👨‍👩‍👧</div><h1 style="font-size:22px">不同的人，果盘不一样</h1><p>营养信息全部标注出处；同一品类里品种间会有差异（见下方基线备注），真正可操作的是糖酸、质地、份量与吃法。</p></div>'
+  return '<div class="hero"><div class="eyebrow">按人群选果 · 👨‍👩‍👧</div><h1 style="font-size:22px">不同的人，果盘不一样</h1><p>营养数据均标出处；品种间有差异，见下方基线备注。</p></div>'
   +'<div style="margin-top:6px">'+F().personas.map(x=>'<span class="persona-chip '+(x.id===activePersona?'on':'')+'" role="button" tabindex="0" aria-pressed="'+(x.id===activePersona)+'" onclick="activePersona=\''+x.id+'\';render()">'+x.emoji+' '+x.name+'</span>').join('')+'</div>'
   +'<div class="card"><h2>'+p.emoji+' '+p.name+'</h2><div style="margin-top:8px">'+p.focus.map(f=>'<span class="chip">关注 · '+f+'</span>').join('')+'</div><p style="font-size:13.5px;color:var(--ink2);margin-top:6px">'+p.summary+'</p></div>'
   +recs
   +'<div class="card"><h2>食用建议</h2><ul class="reasons" style="margin-top:8px">'+p.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul><div class="uncertain" style="margin-top:12px"><b>注意</b><br>'+p.caution+'</div></div>'
-  +'<h2 style="margin:24px 4px 0;font-size:17px">'+F().name+'营养基线 <small style="font-weight:400;color:var(--ink3);font-size:12px">每 100g 可食部 · 同品类大致如此</small></h2>'+base;
+  +'<h2 style="margin:24px 4px 0;font-size:17px">'+F().name+'营养基线 <small style="font-weight:400;color:var(--ink3);font-size:12px">每 100g 可食部</small></h2>'+base;
 }
 /* 指标术语速查：品牌卡与测评题里出现的专业词，口径与正文引用一致 */
 const GLOSSARY=[
@@ -3631,7 +3632,7 @@ function loadActionsLive(force){
 }
 function updateMetaHTML(){
   return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对：苹果/梨/柑橘/桃沿用 v2.6（2026-12-25，未改原始数值），葡萄沿用 v3.5（2026-12-26），草莓沿用 v3.7（2026-12-26），猕猴桃为 v3.8 新增（2026-12-26，按公告/地标/名特优新与期刊核实）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 + 葡萄 6 + 草莓 6 + 猕猴桃 6 共 52 个品牌，'+VCOUNT+' 个品种，七品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；v3.5 新增第五品类葡萄（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃已有数值 0 改动）；v3.6 在品种科普页与搜索结果为每个品种前置 12 个月份印记（成熟月高亮、本月描边，只解析既有 mature 原文的主成熟期（忽略括号内保鲜/上市期等备注），不改任何数据）；v3.7 新增第六品类草莓（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃/葡萄已有数值 0 改动）；v3.8 新增第七品类猕猴桃（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，已有六品类数值 0 改动）；v3.9 仅升级视觉与展示层（七品类主题色、统一线性 SVG 图标、导航托盘与七品类总览卡、深色与 reduced-motion 适配），品牌/品种/文化原始数值、priceNote / priceBand 与来源 0 改动；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对：苹果/梨/柑橘/桃沿用 v2.6（2026-12-25，未改原始数值），葡萄沿用 v3.5（2026-12-26），草莓沿用 v3.7（2026-12-26），猕猴桃为 v3.8 新增（2026-12-26，按公告/地标/名特优新与期刊核实）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 + 葡萄 6 + 草莓 6 + 猕猴桃 6 共 52 个品牌，'+VCOUNT+' 个品种，七品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；v3.5 新增第五品类葡萄（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃已有数值 0 改动）；v3.6 在品种科普页与搜索结果为每个品种前置 12 个月份印记（成熟月高亮、本月描边，只解析既有 mature 原文的主成熟期（忽略括号内保鲜/上市期等备注），不改任何数据）；v3.7 新增第六品类草莓（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃/葡萄已有数值 0 改动）；v3.8 新增第七品类猕猴桃（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，已有六品类数值 0 改动）；v3.9 仅升级视觉与展示层（七品类主题色、统一线性 SVG 图标、导航托盘与七品类总览卡、深色与 reduced-motion 适配），品牌/品种/文化原始数值、priceNote / priceBand 与来源 0 改动；v3.10 仅精简界面冗余文案（删除口号式副标题与重复说明，存储页首屏改为「怎么放，怎么挑」，数据与来源 0 改动）；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
   +'<div class="gl-item"><div class="gl-t">最近一次本地巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；GitHub Actions 下次自动运行：下周一 06:00（北京时间），结果写入本次运行的 Job Summary 与 Artifact（不自动提交回仓库；本地手动运行会更新本地 <code>data/official-update-report.json</code>）。</div></div>'
   +'<div class="gl-item" id="actionsLive"><div class="gl-t">线上巡检最近一次运行（GitHub Actions）</div><div class="gl-d" id="actionsLiveBody">打开数据来源页时尝试读取公开 GitHub API 的最近一次运行状态；读不到也不影响下方本地巡检记录。</div></div>'
   +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">清单共 '+DATA_META.watchCount+' 项：11 项由脚本自动比对哈希，4 个门户首页仅作人工核对入口；清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>，已推入发布仓）。</div></div>'
@@ -3644,7 +3645,7 @@ function recordReviewHTML(){
   const rows=Object.keys(FRUITS).map(function(fk){
     const F0=FRUITS[fk];
     return F0.brands.map(function(b){
-      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+(b.verifiedAt||DATA_META.verifiedAt)+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+(b.verifiedAt||DATA_META.verifiedAt)+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值；v3.5 新增第五品类葡萄（6 品牌/10 品种/7 文化），苹果/梨/柑橘/桃已有数值 0 改动；v3.6 仅在品种科普与搜索增加月份印记展示，不改任何数据；v3.7 新增第六品类草莓（6 品牌/10 品种/7 文化），已有五品类数值 0 改动；v3.8 新增第七品类猕猴桃（6 品牌/10 品种/7 文化），已有六品类数值 0 改动；v3.9 仅升级视觉设计层，未改原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
+      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+(b.verifiedAt||DATA_META.verifiedAt)+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+(b.verifiedAt||DATA_META.verifiedAt)+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值；v3.5 新增第五品类葡萄（6 品牌/10 品种/7 文化），苹果/梨/柑橘/桃已有数值 0 改动；v3.6 仅在品种科普与搜索增加月份印记展示，不改任何数据；v3.7 新增第六品类草莓（6 品牌/10 品种/7 文化），已有五品类数值 0 改动；v3.8 新增第七品类猕猴桃（6 品牌/10 品种/7 文化），已有六品类数值 0 改动；v3.9 仅升级视觉设计层，未改原始数值；v3.10 仅精简界面文案，未改原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
     }).join('');
   }).join('');
   return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>'+Object.keys(FRUITS).reduce(function(n,k){return n+FRUITS[k].brands.length;},0)+' 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：苹果/梨/柑橘/桃最近核对为 '+DATA_META.verifiedAt+'，葡萄为 2026-12-26，草莓为 2026-12-26，猕猴桃为 2026-12-26，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
@@ -3753,11 +3754,11 @@ function renderSources(){
   const aggFiltered=agg.filter(x=>srcLevel==='all'||x.level===srcLevel);
   const aggHTML='<div class="card"><h2>品牌品质数据来源 <small>自动聚合 · 共 '+agg.length+' 条</small></h2>'
     +'<div class="filter-row wrap" style="margin-top:10px">'+[['all','全部 ('+agg.length+')'],['A','A 级 ('+lvCnt('A')+')'],['B','B 级 ('+lvCnt('B')+')'],['C','C / 待核实 ('+lvCnt('C')+')']].map(f=>'<button class="'+(srcLevel===f[0]?'on':'')+'" aria-pressed="'+(srcLevel===f[0])+'" onclick="srcLevel=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div>'
-    +'<div style="font-size:12px;color:var(--ink3);margin:2px 0 8px">这一块自动读取苹果 / 梨 / 柑橘 / 桃 / 葡萄 / 草莓 / 猕猴桃各品牌卡与营养基线里登记的来源，改品牌数据后自动更新。A = 国家标准 / 政府文件 / 官方登记规范 · B = 公开研究 / 高校专家（经权威渠道核实） · C = 待核实。当前显示 '+aggFiltered.length+' 条，点开看原文表述。</div>'
+    +'<div style="font-size:12px;color:var(--ink3);margin:2px 0 8px">A = 国家标准 / 政府文件 / 官方登记规范 · B = 公开研究 / 高校专家（经权威渠道核实） · C = 待核实。当前显示 '+aggFiltered.length+' 条。</div>'
     +(aggFiltered.length?aggFiltered.map(x=>'<details class="src-item"><summary style="flex-wrap:wrap">'+lvBadge(x.level)+'<b>'+x.fruit+' · '+x.brands.join(' / ')+'</b><span class="brief">'+brief(x.text,26)+'</span><span class="more">▾</span></summary><div class="sd">'+x.text+'</div></details>').join(''):'<div style="font-size:13px;color:var(--ink3);padding:8px 0">该等级暂无已核实来源。</div>')
     +'</div>';
-  const glosHTML='<div class="card"><h2>📖 指标术语速查 <small>看懂品牌卡里的专业词</small></h2><div style="margin-top:8px">'+GLOSSARY.map(g=>'<div class="gl-item"><div class="gl-t">'+g[0]+'</div><div class="gl-d">'+g[1]+'</div></div>').join('')+'</div></div>';
-  return '<div class="hero"><div class="eyebrow">数据来源 · 📚</div><h1 style="font-size:22px">每一条数据都有出处</h1><p>本平台的原则：能查到官方标准、政府文件、学术报告的，标 A/B 并写明出处；查不到的如实标注"待核实"，不编造。测评题目设计引用 JAR / CATA 与 Harker 等（2002、2008、2024）文献；风格分值明确标为编辑参考值；官方来源每周自动巡检，核对原文后才升版。</p></div>'
+  const glosHTML='<div class="card"><h2>📖 指标术语速查</h2><div style="margin-top:8px">'+GLOSSARY.map(g=>'<div class="gl-item"><div class="gl-t">'+g[0]+'</div><div class="gl-d">'+g[1]+'</div></div>').join('')+'</div></div>';
+  return '<div class="hero"><div class="eyebrow">数据来源 · 📚</div><h1 style="font-size:22px">每一条数据都有出处</h1><p>官方标准、政府文件、学术报告标 A/B 并写明出处；查不到的标“待核实”，不编造。风格分值为编辑参考值；官方来源每周自动巡检，核对原文后升版。</p></div>'
   +updateMetaHTML()
   +dataLedgerHTML()
   +priceMethodHTML()
@@ -3765,6 +3766,7 @@ function renderSources(){
   +correctionCardHTML()
   +theoryRefsHTML()
   +'<div class="card"><h2>数据说明与更新记录</h2><ul class="sources-list">'
+  +'<li><b>2026-12-26 · v3.10</b>：界面文案精简（品牌原始数值、priceNote / priceBand、品种、78 条文化、方法学来源与 15 项巡检清单 0 改动，不新增第 9 个顶部 tab、不引入后端）：删除品牌卡「货架前 10 秒能读完」、数据身份证「先看口径，再看数字」、价格卡「先对总价 · 低价先核对」、直观感受「看得懂的第一层」、探索更多「先速查，再深入」、品牌预览「点击查看完整介绍」、文化时间线「每步都有出处」、故事「点击展开全文」、演示要点「评委可能关心的 4 件事」等冗余副标题；存储与挑选页首屏改为「怎么放，怎么挑」，移除重复的官方/民间长说明（模式切换、卡片口径与民间经验提示保留）；精简首页 / 货架速查 / 调音台 / 对比 / 演示 / 文化 / 按人群 / 来源 / 买前清单 / 账户页的重复引导语；所有价格、非实测、民俗文化与来源边界保留；sw.js 缓存升 guozhi-v31。</li>'
   +'<li><b>2026-12-26 · v3.9</b>：视觉与展示层升级「七品类主题色 + 统一线性图标」（品牌原始数值、priceNote / priceBand、品种、78 条文化、方法学来源与 15 项巡检清单 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 七品类主题色系统：苹果柿红、梨橄榄绿、柑橘暖橙、桃豆沙红、葡萄紫、草莓莓红、猕猴桃藤绿，每品类浅色/深色各一套 CSS 变量，覆盖主色、深色、浅底、Hero 渐变、active 导航、主按钮、focus ring、进度条与选中态，主色对比度均按 WCAG 相对亮度校到 ≥4.5:1；② 统一线性 SVG 图标：内联 symbol sprite（17 个符号），替换顶部 8 个导航 tab、搜索/深浅色/本机档案按钮、首页 Hero 3 个 CTA 与 11 个探索入口的 emoji 图标，水果 emoji 仍作品类内容标识；③ 顶栏导航改为独立圆角托盘并适配 390/360 宽度 4×2 布局，七品类总览每张卡使用各自品类色瓷贴/选中态；Hero 果徽改玻璃圆形，卡片标题竖条、入口图标瓷贴与按钮统一跟随当前品类色；④ 新增 prefers-reduced-motion 降级与主题色切换过渡；⑤ 同步重拍 PWA 截图、重制 1200×630 分享图；sw.js 缓存升 guozhi-v30。</li>'
   +'<li><b>2026-12-26 · v3.8</b>：新增第七水果品类「猕猴桃」（苹果/梨/柑橘/桃/葡萄/草莓已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的猕猴桃品牌——周至猕猴桃（2007 年第 44 号公告 + 2025 鲜果等级标准/名特优新 + DB61/T 2093.7-2025）、眉县猕猴桃（2025 年第 646 号公告 + DB61/T 2161-2026 + 2026 采收指导）、苍溪红心猕猴桃（2004 年第 33 号公告 + DB5108/T 24.5-2021/43-2023 + 全国名特优新）、修文猕猴桃（2014 年第 139 号公告 + DB5201/T 122-2022 + DB52/T 1503.7-2020）、蒲江猕猴桃（2010 年第 109 号公告 + DB5101/T 155-2023）、西峡猕猴桃（2008 年第 104 号公告 + DB41/T 823-2022）；② 10 个猕猴桃品种科普：徐香、翠香、海沃德、秦美、红阳、东红、金艳、贵长、瑞玉、农大金猕，逐条标来源与 A/B 证据等级；③ 7 条猕猴桃文化条目：中国原产与 1904 新西兰引种、诗经苌楚（B）、眉县国家地标、苍溪红心、修文贵长、后熟与乙烯（B）、毛桃/奇异果 C 级民俗（folk + now）；④ 猕猴桃 12 个月当季提示、7 项营养基线（中国食物成分表第 6 版 + GI 约 52）、4 类人群、11 条时间线、存储/挑选/民间经验/警示、测评题与货架速查接入；⑤ 搜索新增 猕猴桃/奇异果/红心猕猴桃/黄心猕猴桃/绿心猕猴桃/徐香/翠香/海沃德/秦美/红阳/东红/金艳/贵长/瑞玉/农大金猕 等别名与拼音；NOT_COVERED 拆出猕猴桃加工品与软枣猕猴桃；⑥ 顶部品类切换 6→7 项（≤560px 两行 4+3 布局），首页总览、演示路线、搜索页、来源页与价格口径计数同步为七品类 52 品牌 / '+VCOUNT+' 品种 / 78 条文化；价格口径文案适配猕猴桃 2.5–5kg 整箱/礼盒；sw.js 缓存升 guozhi-v29；资料核实表见《猕猴桃品类资料核实表-v3.8.md》。</li>'
   +'<li><b>2026-12-26 · v3.7</b>：新增第六水果品类「草莓」（苹果/梨/柑橘/桃/葡萄已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的草莓品牌——丹东草莓（公告第 646 号 + 东港草莓 T/DGSS 002-2023）、长丰草莓（公告第 632 号 + T/AHFIA 050-2020G + 安徽省农业农村厅 2025 名特优新实测）、建德草莓（公告第 640 号 + T/ZNZ 255.1-2024 + 建德红 2026 果树学报）、昌平草莓（DB11/T 992-2021 + 2025 地理标志保护要求）、双流冬草莓（2005 年第 194 号公告 + DB5101/T 88-2020）、满城草莓（2016 国家地理标志 + 河北省农业农村厅 2026 全国名特优新推介）；② 10 个草莓品种科普：红颜（九九/红颊）、章姬、丰香、甜查理、京藏香、艳丽、幸香、建德红（浙莓17号）、阿尔比、卡玛罗莎，逐条标来源与 A/B 证据等级；③ 7 条草莓文化条目：1915 年引种、世界第一生产大国、花托瘦果、大棚草莓、双流冬草莓、2012 昌平世界草莓大会、丹东“九九草莓”C 级民俗（folk + now）；④ 草莓 12 个月当季提示、7 项营养基线（中国食物成分表第 6 版 + GI 约 40）、4 类人群、8 条时间线、存储/挑选/民间经验/警示、测评题与货架速查接入；⑤ 搜索新增 草莓/冬草莓/九九/红颊/红颜/章姬/牛奶草莓/丰香/甜查理/京藏香/艳丽/幸香/建德红/浙莓17号/阿尔比/卡玛罗莎 等别名与拼音；⑥ 顶部品类切换 5→6 项，首页总览、演示路线、搜索页、来源页与价格口径计数同步为六品类 46 品牌 / '+VCOUNT+' 品种 / 71 条文化；价格口径文案适配草莓 1.5–3kg 礼盒；sw.js 缓存升 guozhi-v28；资料核实表见《草莓品类资料核实表-v3.7.md》。</li>'
@@ -3913,7 +3915,7 @@ function renderAccount(){
   if(!u){
     return '<div class="hero"><div class="eyebrow">我的档案 · 👤 本机</div><h1 style="font-size:24px">本机口味档案</h1><p>当前是纯静态预览地址，账号登录与云端同步未开启；口味档案和最近 20 条测评历史保存在这台设备的浏览器里，换设备或清理浏览器数据会丢失。</p></div>'
     +prof
-    +'<div class="card"><h2>本机测评历史 <small>'+hl.length+' 条</small></h2><div style="margin-top:8px">'+hist+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">历史记录只保存在本机浏览器（最多 20 条），点任意一条可回看当次结果。</p></div>'
+    +'<div class="card"><h2>本机测评历史 <small>'+hl.length+' 条</small></h2><div style="margin-top:8px">'+hist+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">历史记录只保存在本机浏览器（最多 20 条）。</p></div>'
     +installCard
     +'<div class="card"><h2>备份与迁移 <small>导出 / 导入</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:8px">把本机的口味档案、测评历史和收藏导出成一个 JSON 文件；换设备或清理浏览器前先导出，在新设备上导入即可恢复。备份只在本机读写，不上传云端。</p><div class="detail-actions" style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="exportBackup()">⬇️ 导出备份</button><button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="document.getElementById(\'importFile\').click()">⬆️ 导入备份</button><input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px">导入会覆盖本机当前的档案、历史与收藏；文件只含答案摘要、推荐品牌 id 与收藏品牌 id。</p></div>'
     +'<div class="quiz-nav" style="margin-top:16px"><button class="btn ghost" onclick="restartQuiz()">再测一次</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div>';
