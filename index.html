@@ -788,12 +788,26 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.opt:focus-vi
 @media (max-width:560px){.price-guard .pg-top{grid-template-columns:1fr}.price-guard h2{flex-wrap:wrap;gap:4px 8px}.price-guard h2 small{flex-basis:100%;text-align:left}}
 @media (prefers-color-scheme:dark){.pg-box{background:rgba(240,129,60,.1)}}
 [data-theme="dark"] .pg-box{background:rgba(240,129,60,.1)}
+/* ===== v3.4 买前清单 / 更新提示 ===== */
+.buylist-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bl-item .bl-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.bl-item .bl-title{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.4}
+.bl-item .bl-sub{font-size:12.5px;color:var(--ink3);margin-top:3px}
+.bl-item .bl-row{font-size:13px;color:var(--ink2);line-height:1.75;margin-top:9px}
+.bl-item .bl-label{font-weight:700;color:var(--ink)}
+.bl-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:8px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.bl-checks li::before{content:'☐ ';color:var(--brand)}
+.sw-update{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1200;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 28px);box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--line-strong);border-radius:16px;box-shadow:0 14px 34px -14px rgba(40,25,10,.55);padding:10px 14px;font-size:13px}
+.sw-update .btn{padding:7px 13px;font-size:12.5px}
+@media (max-width:560px){.bl-checks{grid-template-columns:1fr}.sw-update{bottom:16px}}
+[data-theme="dark"] .sw-update{background:#241e18;border-color:#4a3a2a}
+@media print{header.top,.gz-toast,.sw-update,.no-print,.quiz-nav,.footer-note{display:none!important}body{background:#fff!important}.wrap{max-width:none!important;padding:0!important}.card{box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid}}
 </style>
 </head>
 <body data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.3</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.4</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn">🔍</button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE">🌙</button>
@@ -846,7 +860,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.3',
+  version:'v3.4',
   verifiedAt:'2026-12-25',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -864,6 +878,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-26',ver:'v3.4',scope:'交互与展示层 + PWA 更新层',target:'我的买前清单（#/buylist）、品牌详情/推荐/货架速查/调音台/对比入口、Service Worker 更新提示、来源页 Actions 运行状态只读展示',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源与 15 项巡检清单数量均 0 改动；新增「我的买前清单」（本机 localStorage 保存，最多 3 个品牌，不新增顶部 tab）：从货架速查、6 题推荐、调音台、对比表、品牌详情一键加入；清单页汇总参考价与净重、当月供应、怎么挑/怎么放、6 项买前核对，并可对每个品牌做价格自查（复用 v3.3 总价优先规则）；支持保存 PNG 图片、打印、复制文字与清空；对比页原本已支持 2-3 个品牌，本版在对比列头补「加入买前清单」入口；PWA 新增「发现新版本，立即刷新」提示条（Service Worker 更新改为等待用户确认后 skipWaiting，首次安装仍自动激活）；来源页新增只读读取 GitHub Actions 最近一次官方巡检运行状态（失败不影响内置巡检记录）；sw.js 缓存升 guozhi-v25。',basis:'买前清单仅复用既有品牌 name / regionShort / mainVariety / priceNote / tags，以及既有 SHELF_PICK、SHELF_STORE、cap 耐储等级与 KEEP 现有说明，不新增任何品牌数据；价格自查沿用 v3.3 evalPriceCheck 总价优先规则与《明码标价和禁止价格欺诈规定》第 7、13 条；Actions 状态来自公开 GitHub REST API 只读查询，不写入仓库、不自动改数值。'},
   {date:'2026-12-26',ver:'v3.3',scope:'交互与展示层 + 巡检发布层',target:'价格自查判定、品牌详情价格卡、对比页价格行、来源页价格口径卡、60 秒演示路线、官方巡检文件',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源均 0 改动；价格自查由 v3.2 的「元/kg折算中值判定」改为总价优先：净重 2.5–5kg 时直接对照参考总价区间（低于下限→低价预警；区间内→正常；高于上限→看礼盒/精品溢价），元/kg 仅辅助，不再用中值把正常高价判成偏低端；净重低于 2.5kg 或高于 5kg 时提示超出参考净重范围、不直接对比整箱总价，只给元/kg粗参考并提示同规格核对；对比页价格行新增「价格自查」入口，演示路线第 4 步加自查入口、第 5 步加口径入口；来源页新增「价格口径与复核说明」卡；官方来源巡检脚本/清单/快照/GitHub Actions 工作流推入发布仓；sw.js 缓存升 guozhi-v24。',basis:'沿用既有 34 品牌 priceNote（市场常见区间，非官方数据；31 整箱、3 礼盒，参考净重均为 2.5–5kg）；判定规则为编辑整理的透明度边界，未新增市场采样；核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）第 7、13 条，中国政府网国务院公报 https://www.gov.cn/gongbao/content/2022/content_5699926.htm 。'},
   {date:'2026-12-26',ver:'v3.2',scope:'交互与展示层',target:'品牌详情价格参考区、存储挑选页买前价格提示',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源均 0 改动；新增「价格区间与低价自查」卡：从既有 priceNote 解析整箱/礼盒参考区间（元 / 2.5-5kg），按最宽口径粗算元/kg 区间；输入总价与净重后在浏览器本地判四档：低于折算下限（低价预警）、贴近下限（偏低端提示）、区间内、高于上限；附 6 条低价核对清单；存储挑选页新增「买前看价格」卡；不改写/不新增官方价格数据，不做实时比价、不称假货；sw.js 缓存升 guozhi-v23。',basis:'沿用既有 34 品牌 priceNote（市场常见区间，非官方数据）；核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）第 7、13 条，中国政府网国务院公报 https://www.gov.cn/gongbao/content/2022/content_5699926.htm 。'},
   {date:'2026-12-26',ver:'v3.1',scope:'品种科普层',target:'四品类品种科普 34→46（苹果、梨、柑橘、桃各 +3）',change:'新增苹果 瑞阳 / 瑞香红 / 维纳斯黄金（威海金）；梨 翠冠 / 红香酥 / 山农酥；柑橘 春见（耙耙柑）/ 爱媛38号（果冻橙）/ 不知火（丑橘、丑柑）；桃 中油桃4号（中油4号）/ 金霞油蟠 / 映霜红。已有品种条目、品牌原始数值、文化条目、方法学来源均未改；搜索新增别名（耙耙柑→春见、丑橘/丑柑→不知火、果冻橙→爱媛38号、威海金→维纳斯黄金、中油4号→中油桃4号）；sw.js 缓存升 guozhi-v22。',basis:'每个新品种均标注 A/B 来源：地方标准 DB3710/T 129-2020、DB3707/T 066-2022；团体标准 T/MSAH 002-2020；品种登记 GPD桃(2018)320049；中国农业科学院官网、西北农林科技大学新闻网、山东农业大学、日本农研机构 NARO 与《果树学报》《园艺学报》《落叶果树》等；详见《新增品种资料核实表-v3.1.md》。'},
@@ -1765,6 +1780,23 @@ function clearFavs(){
   if(brandFilter==='fav')brandFilter='all';
   toast('已清空'+F().name+'收藏');render();
 }
+/* ===== v3.4：我的买前清单（最多 3 个品牌；本机保存，不上传） ===== */
+let buyList=(function(){try{const d=JSON.parse(localStorage.getItem('guozhi_buylist')||'[]');return Array.isArray(d)?d.filter(function(x,i,a){return typeof x==='string'&&a.indexOf(x)===i;}).slice(0,3):[];}catch(e){return [];}})();
+let buyChecks=(function(){try{const d=JSON.parse(localStorage.getItem('guozhi_buylist_checks')||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{};}catch(e){return {};}})();
+function saveBuyList(){try{localStorage.setItem('guozhi_buylist',JSON.stringify(buyList.slice(0,3)));}catch(e){}}
+function saveBuyChecks(){try{localStorage.setItem('guozhi_buylist_checks',JSON.stringify(buyChecks));}catch(e){}}
+function findBrandAny(id){let out=null;Object.keys(FRUITS).some(function(fk){const b=FRUITS[fk].brands.find(function(x){return x.id===id;});if(b){out={b:b,fk:fk};return true;}return false;});return out;}
+function isInBuyList(id){return buyList.indexOf(id)>=0;}
+function toggleBuyList(id){
+  const hit=findBrandAny(id);if(!hit){toast('没有找到这个品牌');return;}
+  const i=buyList.indexOf(id);
+  if(i>=0){buyList.splice(i,1);delete buyChecks[id];saveBuyList();saveBuyChecks();toast('已从买前清单移除');}
+  else{if(buyList.length>=3){toast('买前清单最多放 3 个品牌');return;}buyList.push(id);saveBuyList();toast('已加入买前清单（'+buyList.length+'/3）');}
+  if(view==='buylist'||view==='brand'||view==='compare'||view==='result'||view==='shelf'||view==='mixer'||view==='home')render();
+}
+function buyListBtnHTML(id){const on=isInBuyList(id);return '<button class="btn '+(on?'primary':'ghost')+'" aria-pressed="'+on+'" onclick="toggleBuyList(\''+id+'\')">'+(on?'✓ 已在买前清单':'🧾 加入买前清单')+'</button>';}
+function goBuyList(){setView('buylist');}
+function clearBuyList(){if(!buyList.length){toast('买前清单还是空的');return;}if(typeof window.confirm==='function'&&!window.confirm('确定清空我的买前清单吗？'))return;buyList=[];buyChecks={};saveBuyList();saveBuyChecks();toast('已清空买前清单');render();}
 const TABS=[{k:'home',t:'🏠 首页'},{k:'quiz',t:'🧭 测一测'},{k:'brands',t:'🏷️ 品牌卡'},{k:'compare',t:'⚖️ 对比'},{k:'culture',t:'📖 文化'},{k:'people',t:'👨‍👩‍👧 按人群'},{k:'keep',t:'🧺 存储与挑选'},{k:'sources',t:'📚 数据来源'}];
 /* 测评草稿：中途离开可续答 */
 function saveQuizDraft(){try{localStorage.setItem('guozhi_quiz_draft',JSON.stringify({fruit:fruit,quizStep:quizStep,answers:answers,cataSel:cataSel.slice(),qPro:qPro,ts:Date.now()}))}catch(e){}}
@@ -1774,7 +1806,7 @@ function restoreQuizDraft(d){answers=d.answers||{};quizStep=d.quizStep||0;cataSe
 function resetQuizState(){answers={};quizStep=0;cataSel=[];qPro=false;quizResumed=false;}
 function restartQuiz(){clearQuizDraft();resetQuizState();resExclude=[];setView('quiz');}
 /* Hash 路由：#/brand/luochuan 等，支持刷新、后退与深链分享 */
-const HASH_VIEWS=['home','quiz','brands','varieties','compare','culture','people','keep','sources','account','search','shelf','demo','mixer'];
+const HASH_VIEWS=['home','quiz','brands','varieties','compare','culture','people','keep','sources','account','search','shelf','demo','mixer','buylist'];
 function setHash(h){try{if(location.hash!==h)location.hash=h;}catch(e){}}
 function applyHash(){
   let raw='';try{raw=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));}catch(e){raw=(location.hash||'').replace(/^#\/?/,'');}
@@ -2003,10 +2035,10 @@ function renderShelf(){
     +'<div style="margin-top:8px">'+b.tags.slice(0,3).map(function(t){return '<span class="chip">'+t+'</span>';}).join('')+'</div>'
     +verdictHTML(b,true)
     +'<div class="ex-note">为什么排进来：'+escHTML(why)+'</div>'
-    +'<div class="detail-actions"><button class="btn ghost" onclick="goDetail(\''+b.id+'\')">看完整品质卡 ›</button><button class="btn ghost" onclick="toggleCompare(\''+b.id+'\')">'+(compareSel.indexOf(b.id)>=0?'✓ 已加入对比':'⚖️ 加入对比')+'</button></div></div>';
+    +'<div class="detail-actions"><button class="btn ghost" onclick="goDetail(\''+b.id+'\')">看完整品质卡 ›</button><button class="btn ghost" onclick="toggleCompare(\''+b.id+'\')">'+(compareSel.indexOf(b.id)>=0?'✓ 已加入对比':'⚖️ 加入对比')+'</button>'+buyListBtnHTML(b.id)+'</div></div>';
   }).join('');
   return back+hero+'<div class="card"><div class="shelf-head"><h2>候选结果 <small>按匹配度排序 · 仅 3 个</small></h2><span class="chip" style="margin:0">'+F().emoji+' '+F().name+'</span></div>'+stepBar+'<p style="font-size:12px;color:var(--ink3);margin-top:8px">下面按「本月供应 / 怎么挑 / 回家怎么放」三行给出结论；点任意候选看完整品质卡与来源。</p>'+(recData.avail===0?'<div class="verify-warn"><b>本月提醒：</b>'+F().name+'本月基本非应季，下面只是按风格给的参考候选，不建议当季购买；可切到苹果、柑橘等当季品类。</div>':'')+rec+'</div>'+cards
-  +'<div class="quiz-nav" style="flex-wrap:wrap"><button class="btn ghost" onclick="setView(\'mixer\')">🎛️ 用调音台细调</button><button class="btn ghost" onclick="setView(\'brands\')">看全部 '+F().brands.length+' 个品牌</button><button class="btn ghost" onclick="shelfReset()">重新速查</button><button class="btn ghost" onclick="setView(\'quiz\')">想要更准？做 6 道题</button></div>'
+  +'<div class="quiz-nav" style="flex-wrap:wrap"><button class="btn ghost" onclick="setView(\'mixer\')">🎛️ 用调音台细调</button><button class="btn ghost" onclick="setView(\'brands\')">看全部 '+F().brands.length+' 个品牌</button><button class="btn ghost" onclick="shelfReset()">重新速查</button><button class="btn ghost" onclick="setView(\'quiz\')">想要更准？做 6 道题</button>'+(buyList.length?'<button class="btn ghost" onclick="setView(\'buylist\')">🧾 查看买前清单（'+buyList.length+'/3）</button>':'')+'</div>'
   +'<div class="footer-note">速查只负责「缩小范围」：候选按 bestFor、0-5 分编辑参考值、公开供应期与耐储等级透明排序，不是实测预测；价格、库存和这一箱的批次质量请以门店和包装信息为准。</div>';
 }
 /* ================= v2.7 辅助函数结束 ================= */
@@ -2105,7 +2137,7 @@ function mixerResultsHTML(){
       +'<div class="mixer-parts">'+parts+'</div>'
       +'<div class="mixer-why"><b>为什么排进来：</b>'+escHTML(bestTxt)+'</div>'
       +'<div class="mixer-why"><b>边界：</b>'+escHTML(worstTxt)+'</div>'
-      +'<div class="detail-actions"><button class="btn ghost" onclick="goDetail(\''+b.id+'\')">看完整品质卡 ›</button><button class="btn ghost" onclick="mixerToggleCompare(\''+b.id+'\')">'+(compareSel.indexOf(b.id)>=0?'✓ 已加入对比':'⚖️ 加入对比')+'</button></div></div>';
+      +'<div class="detail-actions"><button class="btn ghost" onclick="goDetail(\''+b.id+'\')">看完整品质卡 ›</button><button class="btn ghost" onclick="mixerToggleCompare(\''+b.id+'\')">'+(compareSel.indexOf(b.id)>=0?'✓ 已加入对比':'⚖️ 加入对比')+'</button>'+buyListBtnHTML(b.id)+'</div></div>';
   }).join('');
   const alt=mixerBestAlt(mixerTargets,r.items[0].b.id);
   const counter=alt?'<div class="mixer-counter"><b>换一种偏好会怎样：</b>如果你把「'+alt.axis+'」调到 '+alt.v+'（'+mixerWord(alt.k,alt.v)+'），第一名会从「'+escHTML(r.items[0].b.name)+'」换成「'+escHTML(alt.top.b.name)+'」（'+escHTML(alt.top.b.regionShort)+'）。</div>':'<div class="mixer-counter"><b>换一种偏好会怎样：</b>当前第一名在单轴调到 1 或 5 的情况下都比较稳；继续拖动其他滑杆看看换位。</div>';
@@ -2244,18 +2276,12 @@ function priceGuardCardHTML(b){
    +'</ul></details>'
    +'<p class="pg-src">参考口径来自本页原有 <code>priceNote</code>（市场常见区间，非官方数据，非实时行情）；核对依据：<a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）</a>第 7、13 条。价格随季节、地区、渠道、等级波动，本工具不做实时比价。<button type="button" class="prov-link" onclick="goPriceMethod()">查看价格口径与复核说明 ↗</button></p></div>';
 }
-function runPriceCheck(id){
-  const b=F().brands.find(function(x){return x.id===id;});
+function evalPriceCheck(b,priceRaw,weightRaw){
   const r=b?parsePriceRef(b):null;
-  const out=document.getElementById('pgResult');
-  if(!out)return;
-  const pEl=document.getElementById('pgPrice'),wEl=document.getElementById('pgWeight');
-  const price=Number(String((pEl&&pEl.value)||'').replace(',','.'));
-  const weight=Number(String((wEl&&wEl.value)||'').replace(',','.'));
+  const price=Number(String(priceRaw==null?'':priceRaw).replace(',','.'));
+  const weight=Number(String(weightRaw==null?'':weightRaw).replace(',','.'));
   if(!r||!(price>0)||!(weight>0)||!isFinite(price)||!isFinite(weight)){
-    out.className='pg-result warn';
-    out.innerHTML='<span class="pg-tag">请补充：</span>总价和净重都要填大于 0 的数字（例如总价 59.9、净重 5），只填价格不填净重无法判断。';
-    return;
+    return {cls:'pg-result warn',tag:'请补充',html:'<span class="pg-tag">请补充：</span>总价和净重都要填大于 0 的数字（例如总价 59.9、净重 5），只填价格不填净重无法判断。'};
   }
   const unit=price/weight,unitTxt=fmtPriceNum(unit);
   const totalRangeTxt=fmtPriceNum(r.low)+'–'+fmtPriceNum(r.high)+' 元/'+r.kind;
@@ -2279,8 +2305,17 @@ function runPriceCheck(id){
     cls='high';tag='🔵 高于参考总价上限';
     body='你填的 <b>'+fmtPriceNum(price)+' 元 / '+fmtPriceNum(weight)+'kg</b>，高于参考总价上限 <b>'+fmtPriceNum(r.high)+' 元/'+r.kind+'</b>（原口径 '+totalRangeTxt+'，折合约 '+unitTxt+' 元/kg）。先确认是否礼盒、精品大果、空运/顺丰、有机/绿色认证等溢价，再决定值不值；高价不等于一定更好。';
   }
-  out.className='pg-result '+cls;
-  out.innerHTML='<span class="pg-tag">'+tag+'</span>'+body+'<div style="margin-top:6px;font-size:11.5px;color:var(--ink3)">按你输入的总价 '+fmtPriceNum(price)+' 元 ÷ 净重 '+fmtPriceNum(weight)+' kg 折合；净重在 '+fmtPriceNum(r.wMin)+'–'+fmtPriceNum(r.wMax)+'kg 时优先对照总价（'+totalRangeTxt+'），超出范围才只用元/kg粗参考。参考区间来自本页 priceNote，不是实时行情。</div>';
+  const html='<span class="pg-tag">'+tag+'</span>'+body+'<div style="margin-top:6px;font-size:11.5px;color:var(--ink3)">按你输入的总价 '+fmtPriceNum(price)+' 元 ÷ 净重 '+fmtPriceNum(weight)+' kg 折合；净重在 '+fmtPriceNum(r.wMin)+'–'+fmtPriceNum(r.wMax)+'kg 时优先对照总价（'+totalRangeTxt+'），超出范围才只用元/kg粗参考。参考区间来自本页 priceNote，不是实时行情。</div>';
+  return {cls:'pg-result '+cls,tag:tag,html:html};
+}
+function runPriceCheck(id){
+  const b=F().brands.find(function(x){return x.id===id;});
+  const out=document.getElementById('pgResult');
+  if(!out)return;
+  const pEl=document.getElementById('pgPrice'),wEl=document.getElementById('pgWeight');
+  const v=evalPriceCheck(b,pEl&&pEl.value,wEl&&wEl.value);
+  out.className=v.cls;
+  out.innerHTML=v.html;
 }
 function priceAdviceHTML(){
   return '<div class="card price-guard" id="priceAdvice"><h2>💰 买前看价格 <small>先对总价 · 低价先核对</small></h2>'
@@ -2302,6 +2337,131 @@ function priceMethodHTML(){
    +'<div class="gl-item"><div class="gl-t">④ 法规依据（只支撑明码标价，不提供价格区间）</div><div class="gl-d"><a href="'+PRICE_REGULATION_URL+'" target="_blank" rel="noopener">《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号，2022-07-01 施行）</a>第 7 条要求同一品牌或种类因规格、产地、等级不同实行不同价格应分别标示；第 13 条要求网络销售明码标价。具体参考区间仍是编辑整理值，法规不是价格来源。</div></div>'
    +'<div class="gl-item"><div class="gl-t">⑤ 多久复核一次 / 怎么纠错</div><div class="gl-d">最近复核 '+DATA_META.toolsVerifiedAt+'，下次复核 '+DATA_META.nextReview+'（与季度复核同步）；官方来源每周巡检只查标准和公告是否变化，不会自动改价格。若你所在城市同规格常见价明显偏离卡片区间，请走下方「发现错误或过时？」入口，附<b>日期、城市/渠道、同规格净重与商品链接或价签</b>，维护者核对后再改 <code>priceNote</code> 并升版。</div></div>'
    +'</div>';
+}
+/* ===== v3.4：我的买前清单视图 / 本地自查 / 图片与打印 ===== */
+function buyStoreLine(fk,b){const cap=(FRUITS[fk]&&FRUITS[fk].cap&&FRUITS[fk].cap[b.id]!==undefined)?FRUITS[fk].cap[b.id]:2;return (SHELF_STORE[fk]||'先吃碰伤/软果，冷藏前别水洗')+'（耐储：'+capNames(cap)+'）';}
+function buyCheckShort(v){
+  if(!v)return '未自查';
+  if(String(v.cls).indexOf(' low')>=0)return '低于参考总价下限';
+  if(String(v.cls).indexOf(' ok')>=0)return '落在参考总价区间内';
+  if(String(v.cls).indexOf(' high')>=0)return '高于参考总价上限';
+  if(String(v.cls).indexOf(' warn')>=0)return '净重超出参考范围（仅元/kg粗参考）';
+  return '请输入总价与净重';
+}
+function runBuyPriceCheck(id){
+  const hit=findBrandAny(id);if(!hit)return;
+  const out=document.getElementById('blResult_'+id);if(!out)return;
+  const pEl=document.getElementById('blPrice_'+id),wEl=document.getElementById('blWeight_'+id);
+  const pv=String((pEl&&pEl.value)||'').trim(),wv=String((wEl&&wEl.value)||'').trim();
+  const v=evalPriceCheck(hit.b,pv,wv);
+  out.className=v.cls;out.innerHTML=v.html;
+  const pn=Number(pv.replace(',','.')),wn=Number(wv.replace(',','.'));
+  if(pv&&wv&&pn>0&&wn>0&&isFinite(pn)&&isFinite(wn)){buyChecks[id]={price:pv,weight:wv};saveBuyChecks();}
+  else{delete buyChecks[id];saveBuyChecks();}
+}
+function buyListChecksHTML(){
+  return '<ul class="bl-checks"><li>净重还是毛重（含箱/冰袋别算净重）</li><li>果径、单果重与等级</li><li>新鲜度与季节（冷库/临期）</li><li>品种与产地是否对得上</li><li>运费、预售、拼团等附加条件</li><li>保留商品页、订单聊天与开箱凭证</li></ul>';
+}
+function renderBuyList(){
+  const items=buyList.map(findBrandAny).filter(Boolean);
+  const hero='<div class="hero"><div class="eyebrow">我的买前清单 · 🧾</div><h1 style="font-size:22px">把候选变成一张买前清单</h1><p>最多放 3 个品牌；汇总参考价、当月供应、怎么挑/怎么放、6 项核对清单，还能逐个做价格自查。清单与输入只保存在本机浏览器，不上传云端，也不代表实时行情。</p></div>';
+  if(!items.length){
+    return hero+'<div class="card"><h2>清单还是空的 <small>最多 3 个品牌</small></h2><p style="font-size:13px;color:var(--ink2);line-height:1.75;margin-top:8px">在货架速查、6 道题推荐、选果调音台、对比表或品牌详情里点「🧾 加入买前清单」，就会出现在这里；可以保存成图片、打印或复制文字带去水果店。</p><div class="quiz-nav" style="flex-wrap:wrap"><button class="btn primary" onclick="setView(\'shelf\')">🛒 去货架前速查</button><button class="btn ghost" onclick="setView(\'quiz\')">🧭 6 道题测口味</button><button class="btn ghost" onclick="setView(\'mixer\')">🎛️ 去调音台</button><button class="btn ghost" onclick="setView(\'brands\')">🏷️ 看品牌卡</button></div></div>'
+    +'<div class="footer-note">买前清单是本地选购辅助，不替代开箱验货；价格参考为市场常见区间，非官方定价、非实时报价。</div>';
+  }
+  const cards=items.map(function(hit){
+    const b=hit.b,fk=hit.fk,F0=FRUITS[fk],st=seasonStateTag(b);
+    const c=buyChecks[b.id];
+    const chk=(c&&c.price&&c.weight)?evalPriceCheck(b,c.price,c.weight):null;
+    const pv=c?escAttr(c.price):'',wv=c?escAttr(c.weight):'';
+    return '<div class="card bl-item" id="buyItem_'+escAttr(b.id)+'"><div class="bl-head"><div><div class="bl-title">'+F0.emoji+' '+escHTML(b.name)+' <span class="chip '+st.cls+'" style="margin:0;padding:2px 8px;font-size:11px;vertical-align:middle">'+st.label+'</span></div><div class="bl-sub">'+escHTML(b.regionShort)+' · '+escHTML(b.mainVariety)+' · '+escHTML(F0.name)+'</div></div><div class="detail-actions" style="margin:0"><button class="btn ghost" style="padding:7px 12px;font-size:12.5px" onclick="goDetail(\''+b.id+'\')">看品质卡 ›</button><button class="btn ghost" style="padding:7px 12px;font-size:12.5px" onclick="toggleBuyList(\''+b.id+'\')">移除</button></div></div>'
+    +'<div class="bl-row"><span class="bl-label">参考价：</span>'+escHTML(b.priceNote)+'</div>'
+    +'<div class="bl-row"><span class="bl-label">怎么挑：</span>'+escHTML(SHELF_PICK[fk]||'选果形完整、硬实有弹性、果柄/果蒂新鲜的')+'</div>'
+    +'<div class="bl-row"><span class="bl-label">回家怎么放：</span>'+escHTML(buyStoreLine(fk,b))+'</div>'
+    +'<div class="bl-row"><span class="bl-label">价格自查：</span>输入你看到的总价与净重，本地对照参考区间（和品牌详情同一套总价优先规则）。</div>'
+    +'<div class="pg-form"><label class="pg-field">看到的总价（元）<input id="blPrice_'+escAttr(b.id)+'" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 59.9" value="'+pv+'"></label><label class="pg-field">标示净重（kg）<input id="blWeight_'+escAttr(b.id)+'" type="number" inputmode="decimal" min="0" step="0.1" placeholder="例如 5" value="'+wv+'"></label><button class="btn primary" type="button" onclick="runBuyPriceCheck(\''+b.id+'\')">对照参考区间</button></div>'
+    +'<div id="blResult_'+escAttr(b.id)+'" class="'+(chk?chk.cls:'pg-result')+'" role="status" aria-live="polite">'+(chk?chk.html:'填总价与净重后点「对照参考区间」；填写结果只保存在这台设备的浏览器里。')+'</div>'
+    +'<div class="bl-row"><span class="bl-label">买前核对：</span></div>'+buyListChecksHTML()
+    +'</div>';
+  }).join('');
+  const actions='<div class="card no-print" style="padding:14px 16px"><div class="buylist-actions" style="margin-top:0"><button class="btn primary" onclick="exportBuyListCard()">🖼️ 保存清单图片</button><button class="btn ghost" onclick="printBuyList()">🖨️ 打印清单</button><button class="btn ghost" onclick="copyBuyListText()">📋 复制文字</button><button class="btn ghost" onclick="setView(\'compare\')">⚖️ 去对比</button><button class="btn ghost" onclick="clearBuyList()">清空</button></div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.65">清单保存在本机浏览器（最多 3 个品牌）；保存图片与打印内容仅供采购时核对，价格参考为市场常见区间，不是官方定价或实时报价。</p></div>';
+  return hero+actions+cards+'<div class="footer-note">买前清单是本地选购辅助，不替代开箱验货；价格参考与 6 项核对清单来自品牌卡既有 priceNote 与《明码标价和禁止价格欺诈规定》第 7、13 条。</div>';
+}
+function buyListText(){
+  const items=buyList.map(findBrandAny).filter(Boolean);
+  if(!items.length)return '';
+  const lines=['果知 · 我的买前清单（'+items.length+'/3 个）',new Date().toLocaleDateString('zh-CN')+' · '+month+' 月',''];
+  items.forEach(function(hit,i){
+    const b=hit.b,F0=FRUITS[hit.fk],st=seasonStateTag(b);
+    lines.push((i+1)+'. '+F0.emoji+' '+b.name+'（'+b.regionShort+' · '+b.mainVariety+'）· '+st.label);
+    lines.push('   参考价：'+b.priceNote);
+    const c=buyChecks[b.id];
+    if(c&&c.price&&c.weight){const v=evalPriceCheck(b,c.price,c.weight);lines.push('   价格自查：'+c.price+' 元 / '+c.weight+' kg → '+buyCheckShort(v));}
+    lines.push('   怎么挑：'+(SHELF_PICK[hit.fk]||'选果形完整、硬实有弹性'));
+    lines.push('   回家怎么放：'+buyStoreLine(hit.fk,b));
+    lines.push('');
+  });
+  lines.push('买前核对 6 件事：净重/毛重 · 规格等级 · 新鲜度与季节 · 品种产地 · 运费与附加条件 · 凭证售后');
+  lines.push('价格参考为市场常见区间，非官方定价、非实时报价；清单只在本机生成 · 果知·选果指南');
+  return lines.join('\n');
+}
+function copyBuyListText(){
+  const txt=buyListText();if(!txt){toast('买前清单还是空的');return;}
+  const done=function(){toast('已复制买前清单文字');};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallbackCopy(txt);done();});}else{fallbackCopy(txt);done();}}catch(e){fallbackCopy(txt);done();}
+}
+function printBuyList(){try{window.print();}catch(e){toast('当前浏览器不支持打印，可保存清单图片');}}
+function exportBuyListCard(){
+  const items=buyList.map(findBrandAny).filter(Boolean);
+  if(!items.length){toast('买前清单还是空的，先加入 1-3 个品牌');return;}
+  try{
+    const cv=document.createElement('canvas'),W=750;cv.width=W;
+    const g=cv.getContext&&cv.getContext('2d');if(!g){toast('当前浏览器不支持生成清单图片，可用打印或复制文字');return;}
+    const pad=44,maxW=W-pad*2;
+    const wrap=function(text,font,width){g.font=font;const chars=Array.from(String(text||''));let lines=[],cur='';chars.forEach(function(ch){if(ch==='\n'){lines.push(cur);cur='';return;}if(g.measureText(cur+ch).width>width&&cur){lines.push(cur);cur=ch;}else{cur+=ch;}});if(cur)lines.push(cur);return lines;};
+    const titleFont='bold 38px "PingFang SC","Microsoft YaHei",sans-serif';
+    const nameFont='bold 27px "PingFang SC","Microsoft YaHei",sans-serif';
+    const subFont='20px "PingFang SC","Microsoft YaHei",sans-serif';
+    const bodyFont='21px "PingFang SC","Microsoft YaHei",sans-serif';
+    const metaFont='18px "PingFang SC","Microsoft YaHei",sans-serif';
+    const blocks=items.map(function(hit){
+      const b=hit.b,F0=FRUITS[hit.fk],st=seasonStateTag(b);
+      const priceLines=wrap('参考价：'+b.priceNote,bodyFont,maxW-40);
+      const pickLines=wrap('怎么挑：'+(SHELF_PICK[hit.fk]||'选果形完整、硬实有弹性'),bodyFont,maxW-40);
+      const storeLines=wrap('回家怎么放：'+buyStoreLine(hit.fk,b),bodyFont,maxW-40);
+      const c=buyChecks[b.id];let chkTxt='价格自查：未填写（按参考价与 6 项核对清单现场核对）';
+      if(c&&c.price&&c.weight){const v=evalPriceCheck(b,c.price,c.weight);chkTxt='价格自查：'+c.price+' 元 / '+c.weight+' kg → '+buyCheckShort(v);}
+      const chkLines=wrap(chkTxt,metaFont,maxW-40);
+      return {hit:hit,b:b,F0:F0,st:st,priceLines:priceLines,pickLines:pickLines,storeLines:storeLines,chkLines:chkLines,h:88+(priceLines.length+pickLines.length+storeLines.length)*32+chkLines.length*28+34};
+    });
+    const listH=blocks.reduce(function(a,x){return a+x.h+18;},0);
+    const H=186+listH+150;cv.height=H;
+    g.fillStyle='#faf6ef';g.fillRect(0,0,W,H);
+    g.fillStyle='#bf4310';g.fillRect(0,0,W,12);
+    g.fillStyle='#3d3025';g.font=titleFont;g.fillText('果知 · 我的买前清单',pad,92);
+    g.fillStyle='#7d6552';g.font=metaFont;g.fillText(new Date().toLocaleDateString('zh-CN')+' · '+month+' 月 · '+items.length+' / 3 个品牌 · 本机生成',pad,132);
+    let y=182;
+    blocks.forEach(function(x,i){
+      g.fillStyle='#ffffff';g.fillRect(pad,y,maxW,x.h);
+      g.fillStyle='#e6d8c6';g.fillRect(pad,y,maxW,2);
+      g.fillStyle='#bf4310';g.font=nameFont;g.fillText((i+1)+'. '+x.F0.emoji+' '+x.b.name,pad+20,y+48);
+      g.fillStyle='#7d6552';g.font=subFont;g.fillText(x.b.regionShort+' · '+x.b.mainVariety+' · '+x.st.label,pad+20,y+80);
+      let yy=y+118;g.fillStyle='#3d3025';g.font=bodyFont;
+      x.priceLines.forEach(function(l){g.fillText(l,pad+20,yy);yy+=32;});
+      x.pickLines.forEach(function(l){g.fillText(l,pad+20,yy);yy+=32;});
+      x.storeLines.forEach(function(l){g.fillText(l,pad+20,yy);yy+=32;});
+      g.fillStyle='#5e4a38';g.font=metaFont;
+      x.chkLines.forEach(function(l){g.fillText(l,pad+20,yy);yy+=28;});
+      y+=x.h+18;
+    });
+    g.fillStyle='#7d6552';g.font=metaFont;
+    const tip=wrap('买前核对 6 件事：净重/毛重 · 规格等级 · 新鲜度与季节 · 品种产地 · 运费与附加条件 · 凭证售后',metaFont,maxW);
+    let fy=H-100;tip.forEach(function(l){g.fillText(l,pad,fy);fy+=28;});
+    g.fillStyle='#bf4310';g.font='bold 21px "PingFang SC","Microsoft YaHei",sans-serif';g.fillText('果知 · 选果指南',pad,H-26);
+    g.textAlign='right';g.fillStyle='#7d6552';g.font=metaFont;g.fillText('非官方定价 · 非实时报价',W-pad,H-26);g.textAlign='left';
+    const ofn='guozhi-buylist-'+new Date().toISOString().slice(0,10)+'.png';
+    const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=ofn;document.body.appendChild(a);a.click();a.remove();toast('已生成买前清单图片：'+ofn);
+  }catch(e){toast('清单图片生成失败，可用打印或复制文字');}
 }
 function proDetails(b){
   const F0=F();
@@ -2348,7 +2508,7 @@ function renderCompare(){
     const row=(label,fn,note)=>'<tr><th>'+label+'</th>'+sel.map(b=>'<td>'+fn(b)+'</td>').join('')+'</tr>'+(note?'':'');
     table='<div class="card"><h2>并排比较 <small>'+sel.length+' / 3 个</small></h2>'
     +'<div style="margin-top:8px">'+radarHTML(sel.map(radarSeries))+radarLegend(sel)+'<div class="radar-cap">口感雷达 · 甜 / 酸 / '+(F().firmLabel||'脆')+' / 香（0-5 分，编辑参考值）</div></div>'
-    +'<div style="overflow-x:auto"><table class="cmp-table"><thead><tr><th></th>'+sel.map(b=>'<td><b>'+b.name+'</b><div class="cr">'+b.regionShort+'</div></td>').join('')+'</tr></thead><tbody>'
+    +'<div style="overflow-x:auto"><table class="cmp-table"><thead><tr><th></th>'+sel.map(b=>'<td><b>'+b.name+'</b><div class="cr">'+b.regionShort+'</div><div style="margin-top:6px"><button class="prov-link" type="button" onclick="toggleBuyList(\''+b.id+'\')">'+(isInBuyList(b.id)?'✓ 已在买前清单':'＋ 加入买前清单')+'</button></div></td>').join('')+'</tr></thead><tbody>'
     +row('主栽品种',b=>b.mainVariety)
     +row('产区',b=>b.region)
     +row('采收与供应',b=>b.harvestNote)
@@ -2446,6 +2606,7 @@ function renderHome(){
   +'<div class="card" id="catOverview"><h2>四品类总览 <small>'+month+' 月 · 34 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">点任意品类切换查看；数字为已收录品牌 / 品种 / 当月当季品牌数，当季按各产区公开采收期标注，不代表具体批次。</p></div>'
   +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">当季</span></div><p>'+mi.l+'</p><div style="margin-top:10px">'+sea+'</div></div>'
   +'<div class="card"><h2>探索更多 <small>先速查，再深入</small></h2><div class="entry-grid">'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">🧾</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">🎛️</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">🛒</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">🎬</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与官方巡检，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
@@ -2519,9 +2680,9 @@ function renderResult(){
   +'<div style="margin-top:8px">'+(r.excluded?'<span class="chip store">已按排除项降权</span>':'')+r.b.tags.slice(0,3).map(t=>'<span class="chip">'+t+'</span>').join('')+'</div>'
   +'<div class="reasons"><b style="font-size:12px;color:var(--ink3)">为什么推荐它</b><ul>'+r.reasons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'
   +'<details class="probox"><summary>🔬 专业对照（SSC · TA · '+(F().firmLabel==='紧实'?'紧实度':'硬度')+'）<span class="arrow">▼</span></summary><div class="inner" style="font-size:12.5px;color:var(--ink2);line-height:1.9">可溶性固形物 SSC：'+r.b.pro.ssc+'<br>可滴定酸 TA：'+r.b.pro.ta+'<br>'+(F().firmLabel==='紧实'?'果肉紧实度（参考）':'果实硬度')+'：'+r.b.pro.firmness+'<br><span style="font-size:11px;color:var(--ink3)">'+r.b.pro.sources.map(s=>lvBadge(s.level)+s.text).join('<br>')+'</span></div></details>'
-  +'<div class="uncertain"><b>留意</b><br>'+r.b.uncertainty+'</div></div>').join('');
+  +'<div class="uncertain"><b>留意</b><br>'+r.b.uncertainty+'</div><div class="detail-actions" style="margin-top:8px"><button class="btn ghost" onclick="goDetail(\''+r.b.id+'\')">看完整品质卡 ›</button>'+buyListBtnHTML(r.b.id)+'</div></div>').join('');
   return '<div class="hero"><div class="eyebrow">推荐结果 · 🎯</div><h1 style="font-size:22px">这 3 个产区和你的口味最合拍</h1><p>按甜酸、口感、风味与用途综合匹配'+(hasEx?'，并已按排除项重新排序':'')+'。</p></div>'+exRow+cards
-  +'<div class="quiz-nav" style="margin-top:18px;flex-wrap:wrap"><button class="btn primary" onclick="restartQuiz()">🔄 重新测一次</button><button class="btn ghost" onclick="compareTop3()">⚖️ 把 Top3 加入对比</button><button class="btn ghost" onclick="shareCard()">🖼️ 保存分享卡片</button><button class="btn ghost" id="copyBtn" onclick="copyResult()">📋 复制文字</button></div>'
+  +'<div class="quiz-nav" style="margin-top:18px;flex-wrap:wrap"><button class="btn primary" onclick="restartQuiz()">🔄 重新测一次</button><button class="btn ghost" onclick="compareTop3()">⚖️ 把 Top3 加入对比</button><button class="btn ghost" onclick="shareCard()">🖼️ 保存分享卡片</button><button class="btn ghost" id="copyBtn" onclick="copyResult()">📋 复制文字</button>'+(buyList.length?'<button class="btn ghost" onclick="setView(\'buylist\')">🧾 查看买前清单（'+buyList.length+'/3）</button>':'')+'</div>'
   +'<div class="footer-note">推荐基于编辑整理的风格参考值与公开数据，按透明规则排序，不是经同行评议的预测模型；不代表具体批次品质，购买前建议先小量尝试。</div>';
 }
 function brandSearchHit(b,terms){
@@ -2577,8 +2738,8 @@ function renderBrandDetail(){
   +'<div class="boundary-strip"><b>读图边界：</b>0-5 分是编辑参考值，不是感官实验室实测；标准门槛 ≠ 本批实测。</div>'
   +'<p style="margin-top:10px;font-size:13px;color:var(--ink2)">适合：'+b.bestFor.map(x=>'<span class="chip fresh">'+x+'</span>').join('')+'</p>'
   +'<p style="margin-top:8px;font-size:12.5px;color:var(--ink3)">价格参考：'+b.priceNote+'</p>'
-  +'<div class="detail-actions"><button class="btn '+(isFav(b.id)?'primary':'ghost')+'" aria-pressed="'+isFav(b.id)+'" onclick="toggleFav(\''+b.id+'\')">'+(isFav(b.id)?'★ 已收藏':'☆ 收藏')+'</button><button class="btn '+(compareSel.includes(b.id)?'primary':'ghost')+'" aria-pressed="'+compareSel.includes(b.id)+'" onclick="toggleCompare(\''+b.id+'\')">'+(compareSel.includes(b.id)?'✓ 已加入对比':'⚖️ 加入对比')+'</button>'+(compareSel.length>=2?'<button class="btn ghost" onclick="setView(\'compare\')">去对比（'+compareSel.length+'/3）›</button>':'')+'</div>'
-  +'<p style="margin-top:8px;font-size:11.5px;color:var(--ink3)">收藏与对比清单只保存在本机浏览器，不上传云端。</p></div>'
+  +'<div class="detail-actions"><button class="btn '+(isFav(b.id)?'primary':'ghost')+'" aria-pressed="'+isFav(b.id)+'" onclick="toggleFav(\''+b.id+'\')">'+(isFav(b.id)?'★ 已收藏':'☆ 收藏')+'</button><button class="btn '+(compareSel.includes(b.id)?'primary':'ghost')+'" aria-pressed="'+compareSel.includes(b.id)+'" onclick="toggleCompare(\''+b.id+'\')">'+(compareSel.includes(b.id)?'✓ 已加入对比':'⚖️ 加入对比')+'</button>'+buyListBtnHTML(b.id)+(compareSel.length>=2?'<button class="btn ghost" onclick="setView(\'compare\')">去对比（'+compareSel.length+'/3）›</button>':'')+(buyList.length?'<button class="btn ghost" onclick="setView(\'buylist\')">🧾 查看买前清单（'+buyList.length+'/3）›</button>':'')+'</div>'
+  +'<p style="margin-top:8px;font-size:11.5px;color:var(--ink3)">收藏、对比与买前清单只保存在本机浏览器，不上传云端。</p></div>'
   +metricPlainHTML(b)
   +'<div class="card">'+proDetails(b)+'</div>'
   +'<div class="uncertain"><b>需要注意的不确定性</b><br>'+b.uncertainty+'<br><br>此外：同一品牌不同批次、不同果园、不同储存条件都会带来差异。</div>'
@@ -2995,10 +3156,35 @@ function theoryRefsHTML(){
   +'<div class="folk-note" style="margin-top:10px;line-height:1.75"><b>评分与算法边界：</b>34 个品牌的「甜 / 酸 / 紧实或脆 / 香」0-5 分与 <code>SCORE_RULES</code> 阈值是编辑参考值（据公开标准、品种描述和产区风格整理），不是感官实验室实测，也不是论文阈值；测评与「口味相近」只按这组参考值做透明排序，用来缩小选择范围，不能替代亲口试吃。上述文献支撑题目设计与指标解释，不代表本 App 的推荐算法经过同行评议验证。</div>'
   +'</div>';
 }
+let actionsLiveCache=null,actionsLiveAt=0;
+function loadActionsLive(force){
+  const body=document.getElementById('actionsLiveBody');if(!body)return;
+  if(typeof fetch!=='function'||typeof location==='undefined'||!/^https?:$/.test(location.protocol)){body.textContent='当前环境未联网或为本地测试环境，未读取线上运行状态；下方为页面内置的本地巡检记录。';return;}
+  const now=Date.now();
+  if(!force&&actionsLiveCache&&now-actionsLiveAt<300000){body.innerHTML=actionsLiveCache;return;}
+  const render=function(html){actionsLiveCache=html;actionsLiveAt=Date.now();const el=document.getElementById('actionsLiveBody');if(el)el.innerHTML=html;};
+  const fail=function(msg){render('<span style="color:var(--ink3)">'+escHTML(msg)+' 这不影响页面其他内容；下方仍展示页面内置的巡检结果与限制。</span>');};
+  try{
+    const ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    const timer=ctl?setTimeout(function(){try{ctl.abort();}catch(e){}},7000):null;
+    fetch('https://api.github.com/repos/'+FEEDBACK_REPO+'/actions/workflows/official-watch.yml/runs?per_page=1',ctl?{cache:'no-store',signal:ctl.signal}:{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(j){
+      if(timer)clearTimeout(timer);
+      const run=j&&Array.isArray(j.workflow_runs)&&j.workflow_runs[0];
+      if(!run){render('尚未读取到线上运行记录；可在 GitHub 仓库 Actions 页面查看。');return;}
+      const map={success:'✅ 成功',failure:'❌ 失败',cancelled:'⏹️ 已取消',skipped:'⏭️ 跳过',timed_out:'⌛ 超时'};
+      const st=run.status==='completed'?(map[run.conclusion]||run.conclusion||'已结束'):(run.status==='in_progress'?'⏳ 运行中':'🕒 排队中');
+      const when=run.updated_at||run.created_at;let wt=when||'—';try{wt=new Date(when).toLocaleString('zh-CN',{hour12:false});}catch(e){}
+      const ev=run.event==='schedule'?'定时（每周一 06:00 北京时间）':(run.event==='workflow_dispatch'?'手动触发':escHTML(run.event||'—'));
+      const link='<a href="'+escAttr(run.html_url||'')+'" target="_blank" rel="noopener">查看本次运行记录 ↗</a>';
+      render('最近一次线上运行：<b>'+st+'</b> · '+escHTML(wt)+' · '+ev+' · 第 '+escHTML(String(run.run_number||'—'))+' 次 · '+link+'<br><span style="font-size:11.5px;color:var(--ink3)">数据来自 GitHub 公开 API（未登录限流 60 次/小时，页面缓存 5 分钟）；只读取运行状态，不会修改仓库或数据；完整内容看该次运行的 Job Summary 与 Artifact。</span>');
+    }).catch(function(err){if(timer)clearTimeout(timer);fail('线上运行状态暂时读取不到（可能是网络或 API 限流）。');});
+  }catch(e){fail('线上运行状态暂时读取不到。');}
+}
 function updateMetaHTML(){
   return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对沿用 v2.6（2026-12-25，未改原始数值）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 共 34 个品牌，'+VCOUNT+' 个品种，四品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓，仍不改任何品牌原始数值与 priceNote；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对沿用 v2.6（2026-12-25，未改原始数值）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 共 34 个品牌，'+VCOUNT+' 个品种，四品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
   +'<div class="gl-item"><div class="gl-t">最近一次本地巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；GitHub Actions 下次自动运行：下周一 06:00（北京时间），结果写入本次运行的 Job Summary 与 Artifact（不自动提交回仓库；本地手动运行会更新本地 <code>data/official-update-report.json</code>）。</div></div>'
+  +'<div class="gl-item" id="actionsLive"><div class="gl-t">线上巡检最近一次运行（GitHub Actions）</div><div class="gl-d" id="actionsLiveBody">打开数据来源页时尝试读取公开 GitHub API 的最近一次运行状态；读不到也不影响下方本地巡检记录。</div></div>'
   +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">清单共 '+DATA_META.watchCount+' 项：11 项由脚本自动比对哈希，4 个门户首页仅作人工核对入口；清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>，已推入发布仓）。</div></div>'
   +'<div class="gl-item"><div class="gl-t">发现变更后怎么处理</div><div class="gl-d">'+DATA_META.policy+' 自动巡检不修改页面、不提交数值；变化先进入巡检报告的 Job Summary / Artifact，再由维护者核对原文、更新标准号/指标/来源、升版发布。仓库未开启 Issues 时，工作流降级为警告并保留 Job Summary / Artifact。</div></div>'
   +'<div class="folk-note" style="margin-top:8px;line-height:1.75"><b>巡检口径与限制：</b>'+DATA_META.watchNote+'</div>'
@@ -3009,7 +3195,7 @@ function recordReviewHTML(){
   const rows=Object.keys(FRUITS).map(function(fk){
     const F0=FRUITS[fk];
     return F0.brands.map(function(b){
-      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+DATA_META.verifiedAt+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+DATA_META.verifiedAt+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明，仍不改 priceNote / priceBand 与品牌原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
+      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+DATA_META.verifiedAt+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+DATA_META.verifiedAt+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
     }).join('');
   }).join('');
   return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>34 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：最近核对均为 '+DATA_META.verifiedAt+'，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
@@ -3111,6 +3297,7 @@ function renderSources(){
   +correctionCardHTML()
   +theoryRefsHTML()
   +'<div class="card"><h2>数据说明与更新记录</h2><ul class="sources-list">'
+  +'<li><b>2026-12-26 · v3.4</b>：买前清单 + PWA 更新提示 + 线上巡检状态只读展示（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源与 15 项巡检清单数量 0 改动，不新增顶部 tab、不引入后端）：① 新增内部视图「🧾 我的买前清单」（#/buylist，不占顶部 tab，首页「探索更多」、推荐结果、货架速查、调音台、对比表、品牌详情均有入口）：最多放 3 个品牌，汇总参考价与净重、当月供应状态、怎么挑/怎么放与 6 项买前核对清单；每个品牌可输入总价与净重做本地价格自查（复用 v3.3 总价优先规则，结果只存本机）；支持保存 PNG 清单图片、打印、复制文字与清空；② 对比页列头新增「加入买前清单」入口（对比本身仍支持 2-3 个品牌）；③ PWA 新增「发现新版本，立即刷新」提示条：Service Worker 更新时等待用户点击后 skipWaiting 并刷新（首次安装仍自动激活），避免老用户长期停留在旧缓存；④ 来源页「更新机制与最近核对」新增「线上巡检最近一次运行（GitHub Actions）」：通过 GitHub 公开 API 只读读取最近一次运行状态与链接，失败静默降级，不影响内置本地巡检记录；⑤ 备份导出/导入 JSON 新增可选的买前清单与自查输入，旧备份仍可导入；缓存升 guozhi-v25。</li>'
   +'<li><b>2026-12-26 · v3.3</b>：价格判定修正 + 价格口径说明 + 官方巡检落地上线（品牌原始数值、priceNote / priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 修正 v3.2 价格自查判定：净重 2.5–5kg 时改为<b>总价优先</b>对照参考总价区间（低于下限预警 / 区间内正常 / 高于上限提示看礼盒与精品溢价），元/kg 只作辅助，不再用折算中值把正常高价误判成偏低端；净重低于 2.5kg 或高于 5kg 时不直接对比整箱总价，只给元/kg粗参考并提示按同规格核对；② 品牌详情价格卡、存储挑选页「买前看价格」、品牌对比表均加价格自查入口/口径指引；③ 来源页新增「🏷️ 价格口径与复核说明」卡：写明区间来自 34 个品牌卡既有 priceNote（编辑整理常见参考，非官方定价、非实时比价、未做标准化市场抽样）、总价优先的判定公式、净重边界、法规只支撑明码标价、复核日期与纠错方式；④ 60 秒演示路线第 4 步加入价格自查入口；⑤ 官方来源巡检脚本、清单、快照与 GitHub Actions 工作流推入发布仓（每周一 06:00 北京时间自动运行，发现变化只生成报告/Issue，人工核对原文后才升版）；缓存升 guozhi-v24。</li>'
   +'<li><b>2026-12-26 · v3.2</b>：价格区间与低价自查（品牌原始数值、priceNote/priceBand、品种、文化、方法学来源 0 改动，不新增顶部 tab、不引入后端）：① 品牌详情在「数据身份证」后新增「💰 价格区间与低价自查」：显示卡片原口径（整箱/礼盒 X–Y 元）并按最宽口径粗算元/kg 参考区间；输入你看到的总价与净重后，本地判断四档——低于折算下限（低价预警，不等于假货，附 6 条核对清单）、贴近下限、区间内、高于上限；输入只在本机计算，不上传、不保存；② 品牌详情与存储挑选页补 6 条低价核对清单（净重/毛重、规格等级、新鲜度、品种产地、运费与附加条件、凭证售后）；③ 存储挑选页新增「买前看价格」卡；④ 核对依据：《明码标价和禁止价格欺诈规定》（市场监管总局令第 56 号）第 7、13 条；缓存升 guozhi-v23。</li>'
   +'<li><b>2026-12-26 · v3.1</b>：品种科普扩充（品牌原始数值、已有品种、文化条目、方法学来源 0 改动，不新增顶部 tab）：① 四品类品种科普 34→46，各新增 3 个：苹果 瑞阳、瑞香红、维纳斯黄金（威海金）；梨 翠冠、红香酥、山农酥；柑橘 春见（耙耙柑）、爱媛38号（果冻橙）、不知火（丑橘、丑柑）；桃 中油桃4号（中油4号）、金霞油蟠、映霜红；② 每个新品种逐条标注成熟期、来源、口感、代表产区、选购提示与 A/B 来源，覆盖地方标准、团体标准、品种登记、高校/农科院与期刊；③ 搜索新增俗称别名：耙耙柑→春见，丑橘/丑柑→不知火，果冻橙→爱媛38号，威海金→维纳斯黄金，中油4号→中油桃4号；“茂谷柑/红美人（爱媛28号）”等仍保留暂未收录提示；④ 首页、搜索页、演示页与来源页的品种数改为动态显示（34 品牌 / 46 品种）；缓存升 guozhi-v22。</li>'
@@ -3155,7 +3342,8 @@ function openHistory(i){
 }
 function backupPayload(){
   const hist=(localHistory&&localHistory.length?localHistory:(savedProfile?[savedProfile]:[])).slice(0,20);
-  return {app:'guozhi',version:2,exportedAt:new Date().toISOString(),profile:savedProfile||null,history:hist,favs:(function(){const o={};Object.keys(FRUITS).forEach(function(k){o[k]=((favs[k]||[])).slice();});return o;})()};
+  const bc={};buyList.forEach(function(id){if(buyChecks[id])bc[id]={price:String(buyChecks[id].price),weight:String(buyChecks[id].weight)};});
+  return {app:'guozhi',version:2,exportedAt:new Date().toISOString(),profile:savedProfile||null,history:hist,favs:(function(){const o={};Object.keys(FRUITS).forEach(function(k){o[k]=((favs[k]||[])).slice();});return o;})(),buyList:buyList.filter(function(id){return !!findBrandAny(id);}).slice(0,3),buyChecks:bc};
 }
 function exportBackup(){
   const data=backupPayload(),txt=JSON.stringify(data,null,2);
@@ -3184,7 +3372,11 @@ function parseBackup(txt){
         outFavs[k]=arr.filter(id=>typeof id==='string'&&valid.indexOf(id)>=0).filter((id,i,a)=>a.indexOf(id)===i).slice(0,50);
       });
     }
-    return {profile:prof,history:hist,favs:outFavs};
+    const validAll=[];Object.keys(FRUITS).forEach(function(k){FRUITS[k].brands.forEach(function(b){validAll.push(b.id);});});
+    const outBuy=(Array.isArray(d.buyList)?d.buyList:[]).filter(function(id,i,a){return typeof id==='string'&&validAll.indexOf(id)>=0&&a.indexOf(id)===i;}).slice(0,3);
+    const outChecks={};
+    if(d.buyChecks&&typeof d.buyChecks==='object'){outBuy.forEach(function(id){const c=d.buyChecks[id];if(c&&typeof c==='object'&&c.price!==undefined&&c.weight!==undefined)outChecks[id]={price:String(c.price).slice(0,12),weight:String(c.weight).slice(0,12)};});}
+    return {profile:prof,history:hist,favs:outFavs,buyList:outBuy,buyChecks:outChecks};
   }catch(e){return null;}
 }
 function applyBackup(b){
@@ -3193,15 +3385,16 @@ function applyBackup(b){
   else{savedProfile=null;try{localStorage.removeItem('guozhi_profile')}catch(e){}}
   localHistory=b.history.slice(0,20);saveLocalHistory();
   const nf={};Object.keys(FRUITS).forEach(function(k){nf[k]=((b.favs&&b.favs[k])||[]).slice();});favs=nf;saveFavs();
+  buyList=(b.buyList||[]).filter(function(id){return !!findBrandAny(id);}).slice(0,3);buyChecks=b.buyChecks||{};saveBuyList();saveBuyChecks();
   return true;
 }
 function importBackupText(txt,skipConfirm){
   const b=parseBackup(txt);
   const favTotal=function(x){return Object.keys(FRUITS).reduce(function(s,k){return s+((x.favs&&x.favs[k]&&x.favs[k].length)||0);},0);};
-  if(!b||(!b.profile&&!b.history.length&&!favTotal(b))){toast('备份文件格式不正确或内容为空');return false;}
-  if(!skipConfirm&&typeof window.confirm==='function'&&!window.confirm('导入备份会用备份内容覆盖本机当前的口味档案、测评历史与收藏，确定继续吗？'))return false;
+  if(!b||(!b.profile&&!b.history.length&&!favTotal(b)&&!((b.buyList||[]).length))){toast('备份文件格式不正确或内容为空');return false;}
+  if(!skipConfirm&&typeof window.confirm==='function'&&!window.confirm('导入备份会用备份内容覆盖本机当前的口味档案、测评历史、收藏与买前清单，确定继续吗？'))return false;
   applyBackup(b);render();
-  toast('已导入备份：档案'+(b.profile?'✓':'—')+' · 历史 '+b.history.length+' 条 · 收藏 '+favTotal(b)+' 个');
+  toast('已导入备份：档案'+(b.profile?'✓':'—')+' · 历史 '+b.history.length+' 条 · 收藏 '+favTotal(b)+' 个 · 买前清单 '+((b.buyList||[]).length)+' 个');
   return true;
 }
 function importBackup(input){
@@ -3258,10 +3451,11 @@ function renderAccount(){
   +installCard
   +'<div class="quiz-nav" style="margin-top:16px"><button class="btn ghost" onclick="restartQuiz()">再测一次</button><button class="btn ghost" onclick="exportBackup()">⬇️ 导出本机备份</button><button class="btn ghost" onclick="logout()">退出登录</button></div>';
 }
-const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer};
+const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer,buylist:renderBuyList};
 function render(){
-  document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+t.t+'</a>').join('');
+  document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+t.t+'</a>').join('');
   document.getElementById('app').innerHTML=VIEWS[view]();
+  if(view==='sources')loadActionsLive(false);
   Object.keys(FRUITS).forEach(function(k){
     const el=document.getElementById('fs'+k.charAt(0).toUpperCase()+k.slice(1));
     if(el&&el.classList)el.classList.toggle('on',fruit===k);
@@ -3355,6 +3549,37 @@ function runSelfCheck(){
   return out;
 }
 window.runSelfCheck=runSelfCheck;
+/* ===== v3.4：PWA 更新提示（发现新版本由用户确认后刷新） ===== */
+let swWaitingWorker=null,swReloading=false,swUpdateFallback=null,swHadController=false;
+function showSwUpdateBar(){
+  if(typeof document==='undefined'||!document.body)return;
+  let bar=document.getElementById('swUpdateBar');
+  if(!bar){bar=document.createElement('div');bar.id='swUpdateBar';bar.className='sw-update';bar.setAttribute('role','status');bar.setAttribute('aria-live','polite');bar.innerHTML='<span>发现新版本，刷新后生效</span><button type="button" class="btn primary" id="swUpdateBtn" onclick="applySwUpdate()">立即刷新</button>';document.body.appendChild(bar);}
+}
+function applySwUpdate(){
+  if(swReloading)return;swReloading=true;
+  const reload=function(){try{window.location.reload();}catch(e){}};
+  if(swWaitingWorker){try{swWaitingWorker.postMessage({type:'SKIP_WAITING'});}catch(e){}}
+  try{clearTimeout(swUpdateFallback);}catch(e){}
+  swUpdateFallback=setTimeout(reload,1200);
+  if(!swWaitingWorker)reload();
+}
+function initSwUpdate(){
+  if(typeof navigator==='undefined'||!navigator.serviceWorker)return;
+  swHadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    if(reg.waiting&&swHadController){swWaitingWorker=reg.waiting;showSwUpdateBar();}
+    reg.addEventListener('updatefound',function(){
+      const nw=reg.installing;if(!nw)return;
+      nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){swWaitingWorker=nw;showSwUpdateBar();}});
+    });
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(swReloading){try{clearTimeout(swUpdateFallback);}catch(e){}try{window.location.reload();}catch(e){}return;}
+      if(swHadController){showSwUpdateBar();}
+    });
+    if(typeof reg.update==='function'){try{reg.update();}catch(e){}}
+  }).catch(function(){});
+}
 /* 初始化：主题、口味档案、离线缓存 */
 (function(){
   let t=null;try{t=localStorage.getItem('guozhi_theme')}catch(e){}
@@ -3383,7 +3608,7 @@ window.runSelfCheck=runSelfCheck;
 })();
 if(location.hash&&location.hash.length>1)applyHash();else render();
 if(location.search&&location.search.indexOf('debug=1')>=0){try{runSelfCheck();}catch(e){}}
-if(typeof navigator!=='undefined'&&navigator.serviceWorker&&typeof location!=='undefined'&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
+if(typeof navigator!=='undefined'&&navigator.serviceWorker&&typeof location!=='undefined'&&/^https?:$/.test(location.protocol)){try{initSwUpdate();}catch(e){}}
 </script>
 </body>
 </html>

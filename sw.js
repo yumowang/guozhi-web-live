@@ -1,9 +1,15 @@
-const CACHE = 'guozhi-v24';
+const CACHE = 'guozhi-v25';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'og-image.png', 'screenshot-mobile-home.png', 'screenshot-wide-home.png'];
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => {})
+    caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => {
+      // v3.4：首次安装（尚无 active worker）直接激活；已有旧版本时先等待，页面上点「立即刷新」发 SKIP_WAITING 再切换，避免用户停留在旧页面被新缓存顶替
+      if (!self.registration.active) return self.skipWaiting();
+    }).catch(() => {})
   );
+});
+self.addEventListener('message', e => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('activate', e => {
   e.waitUntil(
