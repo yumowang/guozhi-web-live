@@ -1,15 +1,20 @@
 {
   "name": "果知 · 区域品牌选果指南",
   "short_name": "果知",
-  "description": "区域公用品牌特色农产品选购指导与文化传播平台：品牌品质卡、偏好测试、按人群选果，数据均标注来源。",
+  "description": "区域公用品牌特色农产品选购指导与文化传播平台：覆盖苹果、梨、柑橘、桃四大品类的品牌品质卡、偏好测试、按人群选果，数据均标注来源。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#faf6ef",
-  "theme_color": "#d9581e",
+  "theme_color": "#bf4310",
   "lang": "zh-CN",
   "categories": ["food", "shopping", "lifestyle"],
+  "screenshots": [
+    { "src": "screenshot-mobile-home.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "四品类首页：苹果、梨、柑橘、桃切换，货架前 30 秒速查与四品类总览" },
+    { "src": "screenshot-wide-home.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "首页：苹果、梨、柑橘、桃四品类选果指南（34 个产区品牌 / 34 个品种）" }
+  ],
   "shortcuts": [
+    { "name": "货架前 30 秒速查", "short_name": "货架速查", "url": "./#/shelf", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "测一测口味", "short_name": "测一测", "url": "./#/quiz", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "品牌品质卡", "short_name": "品牌卡", "url": "./#/brands", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
     { "name": "存储与挑选", "short_name": "存储", "url": "./#/keep", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
