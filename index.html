@@ -813,16 +813,153 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,.opt:focus-vi
 @media (max-width:560px){.bl-checks{grid-template-columns:1fr}.sw-update{bottom:16px}}
 [data-theme="dark"] .sw-update{background:#241e18;border-color:#4a3a2a}
 @media print{header.top,.gz-toast,.sw-update,.no-print,.quiz-nav,.footer-note{display:none!important}body{background:#fff!important}.wrap{max-width:none!important;padding:0!important}.card{box-shadow:none!important;border:1px solid #ddd!important;break-inside:avoid}}
+
+/* ===== v3.9 七品类主题色 · 统一线性图标 · 视觉收口 ===== */
+.ui-ico{width:18px;height:18px;display:inline-block;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+body{transition:background-color .35s ease,color .25s ease}
+header.top,.card,.hero-grad,.fs-btn,nav.tabs a,.btn,.chip,.cat-card,.season,.entry-grid .entry,.theme-btn,.user-btn{transition:background-color .28s ease,border-color .28s ease,color .2s ease,box-shadow .2s ease,transform .18s ease}
+::selection{background:color-mix(in srgb,var(--brand) 22%,transparent)}
+body{background-image:radial-gradient(1100px 520px at 6% -8%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 60%),radial-gradient(900px 480px at 100% 2%,rgba(47,93,80,.10),transparent 58%),radial-gradient(700px 420px at 50% 108%,rgba(193,138,61,.07),transparent 65%)}
+[data-theme="dark"] body{background-image:radial-gradient(900px 500px at 6% -8%,color-mix(in srgb,var(--brand) 12%,transparent),transparent 60%),radial-gradient(800px 440px at 100% 2%,rgba(143,199,182,.07),transparent 58%)}
+
+/* 七品类主题色：浅色（主色/深色对白字对比度均校到 ≥4.5:1） */
+body[data-fruit="apple"]{--brand:#bd4218;--brand-deep:#9f3410;--brand-soft:#fbf0e4;--brand-2:#d45c22;--hero-a:#752a0f;--hero-b:#a23911;--hero-c:#c95720;--cta-ink:#8b3010}
+body[data-fruit="pear"]{--brand:#66701a;--brand-deep:#535c12;--brand-soft:#f1f3e1;--brand-2:#858f2a;--hero-a:#3c4510;--hero-b:#5c6818;--hero-c:#8a9838;--cta-ink:#4a520f}
+body[data-fruit="citrus"]{--brand:#b6540c;--brand-deep:#9a4406;--brand-soft:#fff1df;--brand-2:#d2761e;--hero-a:#733407;--hero-b:#a34b0b;--hero-c:#cf701d;--cta-ink:#8f3f06}
+body[data-fruit="peach"]{--brand:#b04a56;--brand-deep:#963a46;--brand-soft:#fcedef;--brand-2:#cb6672;--hero-a:#69252e;--hero-b:#993c47;--hero-c:#c26470;--cta-ink:#8d3440}
+body[data-fruit="grape"]{--brand:#6b3e91;--brand-deep:#573079;--brand-soft:#f2ecf9;--brand-2:#8859ad;--hero-a:#33204d;--hero-b:#513072;--hero-c:#74489b;--cta-ink:#4f2b6e}
+body[data-fruit="strawberry"]{--brand:#b02d4b;--brand-deep:#96213d;--brand-soft:#fdebee;--brand-2:#cf4a66;--hero-a:#611726;--hero-b:#92233a;--hero-c:#bf4660;--cta-ink:#882039}
+body[data-fruit="kiwi"]{--brand:#3f7845;--brand-deep:#32623a;--brand-soft:#ecf4e8;--brand-2:#5f955f;--hero-a:#27452b;--hero-b:#3f6b43;--hero-c:#679466;--cta-ink:#315f38}
+/* 七品类主题色：深色（浅底强调 + 深色中性描边文字） */
+[data-theme="dark"] body[data-fruit="apple"]{--brand:#ee8341;--brand-deep:#f3a878;--brand-soft:#352619;--brand-2:#f09a63;--hero-a:#411c0e;--hero-b:#61280f;--hero-c:#873b17;--brand-ink:#14110e}
+[data-theme="dark"] body[data-fruit="pear"]{--brand:#c7d46a;--brand-deep:#e0e8a5;--brand-soft:#2a2d18;--brand-2:#d7df8c;--hero-a:#252b12;--hero-b:#37401b;--hero-c:#505d27;--brand-ink:#14110e}
+[data-theme="dark"] body[data-fruit="citrus"]{--brand:#f0a04b;--brand-deep:#f7c184;--brand-soft:#3a2816;--brand-2:#f5b56d;--hero-a:#3d220f;--hero-b:#5c3313;--hero-c:#814a1d;--brand-ink:#14110e}
+[data-theme="dark"] body[data-fruit="peach"]{--brand:#ef8f9b;--brand-deep:#f6b3bc;--brand-soft:#3a2024;--brand-2:#f4a3ad;--hero-a:#3a1a1f;--hero-b:#58272e;--hero-c:#7c3b44;--brand-ink:#14110e}
+[data-theme="dark"] body[data-fruit="grape"]{--brand:#c59be6;--brand-deep:#dcbaf5;--brand-soft:#2d2038;--brand-2:#d3b0ef;--hero-a:#251735;--hero-b:#392450;--hero-c:#54386f;--brand-ink:#14110e}
+[data-theme="dark"] body[data-fruit="strawberry"]{--brand:#f07f98;--brand-deep:#f6a8ba;--brand-soft:#3a1c23;--brand-2:#f39ab0;--hero-a:#33161d;--hero-b:#52202c;--hero-c:#763342;--brand-ink:#14110e}
+[data-theme="dark"] body[data-fruit="kiwi"]{--brand:#8fc79a;--brand-deep:#b5ddbb;--brand-soft:#1d3022;--brand-2:#a4d4ac;--hero-a:#16261a;--hero-b:#243c29;--hero-c:#3a5c40;--brand-ink:#14110e}
+
+/* 顶栏、导航托盘、按钮 */
+.logo small{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 26%,var(--line));color:var(--brand-deep)}
+[data-theme="dark"] .logo small{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 28%,var(--line));color:var(--brand-deep)}
+.theme-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+.theme-btn:hover{color:var(--brand-deep);border-color:color-mix(in srgb,var(--brand) 32%,var(--line));background:var(--brand-soft);transform:translateY(-1px)}
+.theme-btn .ui-ico{width:17px;height:17px;vertical-align:0}
+.user-btn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.user-btn:hover{color:var(--brand-deep);border-color:color-mix(in srgb,var(--brand) 32%,var(--line));background:var(--brand-soft);transform:translateY(-1px)}
+.user-btn .ui-ico{width:15px;height:15px;vertical-align:0}
+.fs-btn.on{background:linear-gradient(135deg,var(--brand-deep) 0%,var(--brand) 100%);color:var(--brand-ink);box-shadow:0 6px 15px -9px color-mix(in srgb,var(--brand) 72%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+nav.tabs{width:calc(100% - 16px);max-width:648px;padding:5px;gap:4px;border-radius:18px;background:rgba(255,253,248,.56);border:1px solid rgba(216,198,174,.55);box-shadow:0 8px 22px -20px rgba(60,40,20,.45)}
+[data-theme="dark"] nav.tabs{background:rgba(30,26,21,.72);border-color:#342c24;box-shadow:0 8px 22px -18px rgba(0,0,0,.7)}
+nav.tabs a{display:flex;align-items:center;justify-content:center;gap:3px;padding:7px 2px;font-size:12.5px;border-radius:12px;border:1px solid transparent;line-height:1.25}
+nav.tabs a .ui-ico{width:15px;height:15px;vertical-align:0}
+nav.tabs a:hover{background:rgba(255,253,248,.8);color:var(--ink)}
+[data-theme="dark"] nav.tabs a:hover{background:#2c251e;color:var(--ink)}
+nav.tabs a.on{background:linear-gradient(135deg,var(--brand-deep) 0%,var(--brand) 100%);color:var(--brand-ink);border-color:color-mix(in srgb,var(--brand) 55%,#000 8%);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--brand) 68%,transparent),inset 0 1px 0 rgba(255,255,255,.2)}
+nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(--brand) 100%);color:var(--brand-ink)}
+
+/* Hero、卡片、按钮 */
+.hero-grad{background:radial-gradient(210px 210px at 88% 14%,rgba(255,255,255,.13),transparent 70%),radial-gradient(120px 120px at 8% 100%,rgba(255,244,229,.08),transparent 70%),linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 48%,var(--hero-c) 100%)}
+.hero-grad .big{width:72px;height:72px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:42px;line-height:1;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 26px -16px rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hero-grad .cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--cta-ink)}
+.hero-grad .cta .ui-ico{width:16px;height:16px;stroke-width:2;vertical-align:0}
+.hero-grad .cta.ghost{color:#fff5e8}
+.card>h2::before{background:linear-gradient(180deg,var(--brand-2),var(--brand))}
+.btn.primary{background:linear-gradient(135deg,var(--brand-deep) 0%,var(--brand) 100%);color:var(--brand-ink);box-shadow:0 10px 20px -12px color-mix(in srgb,var(--brand) 64%,transparent)}
+#catOverview{background:linear-gradient(180deg,var(--card) 0%,var(--brand-soft) 100%)}
+[data-theme="dark"] #catOverview{background:linear-gradient(180deg,var(--card) 0%,var(--brand-soft) 100%)}
+.progress i,.bar-fill{background:linear-gradient(90deg,var(--brand-2),var(--brand))}
+
+/* 七品类总览卡：每张卡保留自己的品类色 */
+.cat-card{--cat:var(--brand);--cat-soft:var(--brand-soft)}
+.cat-card[data-cat="apple"]{--cat:#b6421a;--cat-soft:#fbf0e4}
+.cat-card[data-cat="pear"]{--cat:#66701a;--cat-soft:#f1f3e1}
+.cat-card[data-cat="citrus"]{--cat:#b6540c;--cat-soft:#fff1df}
+.cat-card[data-cat="peach"]{--cat:#b04a56;--cat-soft:#fcedef}
+.cat-card[data-cat="grape"]{--cat:#6b3e91;--cat-soft:#f2ecf9}
+.cat-card[data-cat="strawberry"]{--cat:#b02d4b;--cat-soft:#fdebee}
+.cat-card[data-cat="kiwi"]{--cat:#3f7845;--cat-soft:#ecf4e8}
+[data-theme="dark"] .cat-card[data-cat="apple"]{--cat:#ee8341;--cat-soft:#352619}
+[data-theme="dark"] .cat-card[data-cat="pear"]{--cat:#c7d46a;--cat-soft:#2a2d18}
+[data-theme="dark"] .cat-card[data-cat="citrus"]{--cat:#f0a04b;--cat-soft:#3a2816}
+[data-theme="dark"] .cat-card[data-cat="peach"]{--cat:#ef8f9b;--cat-soft:#3a2024}
+[data-theme="dark"] .cat-card[data-cat="grape"]{--cat:#c59be6;--cat-soft:#2d2038}
+[data-theme="dark"] .cat-card[data-cat="strawberry"]{--cat:#f07f98;--cat-soft:#3a1c23}
+[data-theme="dark"] .cat-card[data-cat="kiwi"]{--cat:#8fc79a;--cat-soft:#1d3022}
+.cat-card:hover{border-color:color-mix(in srgb,var(--cat) 42%,var(--line));transform:translateY(-2px)}
+.cat-card.on{border-color:var(--cat);background:linear-gradient(145deg,var(--card) 0%,var(--cat-soft) 100%);box-shadow:0 16px 30px -22px color-mix(in srgb,var(--cat) 60%,transparent)}
+.cat-card.on::before{background:linear-gradient(180deg,var(--cat),color-mix(in srgb,var(--cat) 72%,#000))}
+.cat-card .ce{display:inline-flex;width:31px;height:31px;align-items:center;justify-content:center;border-radius:10px;background:var(--cat-soft);border:1px solid color-mix(in srgb,var(--cat) 18%,transparent);font-size:17px;margin-right:7px;vertical-align:-6px}
+.cat-card .cf{color:var(--cat)}
+
+/* 首页入口：统一线性图标 + 品类色瓷贴 */
+.entry-grid .entry .ico{display:inline-flex;align-items:center;justify-content:center;color:var(--brand-deep);background:var(--brand-soft)}
+.entry-grid .entry .ico .ui-ico{width:19px;height:19px;vertical-align:0}
+.entry-grid .entry:hover .ico{background:var(--brand);color:var(--brand-ink)}
+
+/* 深色模式覆盖：确保高优先级旧规则不压过七品类色 */
+[data-theme="dark"] .fs-btn.on{background:linear-gradient(135deg,var(--brand-deep) 0%,var(--brand) 100%);color:var(--brand-ink);box-shadow:0 6px 15px -9px color-mix(in srgb,var(--brand) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.2)}
+[data-theme="dark"] .hero-grad{background:radial-gradient(210px 210px at 88% 14%,rgba(255,255,255,.11),transparent 70%),radial-gradient(120px 120px at 8% 100%,rgba(255,244,229,.06),transparent 70%),linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 48%,var(--hero-c) 100%);border-color:color-mix(in srgb,var(--brand) 26%,#2a2118)}
+[data-theme="dark"] .cat-card.on{background:linear-gradient(145deg,var(--card) 0%,var(--cat-soft) 100%);border-color:var(--cat)}
+.cat-card .cb i{background:color-mix(in srgb,var(--cat) 12%,var(--card));color:var(--cat)}
+[data-theme="dark"] .cat-card .cb i{background:color-mix(in srgb,var(--cat) 16%,var(--card));color:var(--cat)}
+[data-theme="dark"] .theme-btn,[data-theme="dark"] .user-btn{background:rgba(30,26,21,.86);border-color:var(--line);color:var(--ink2)}
+[data-theme="dark"] .theme-btn:hover,[data-theme="dark"] .user-btn:hover{color:var(--brand-deep);border-color:color-mix(in srgb,var(--brand) 34%,var(--line));background:var(--brand-soft)}
+
+/* 响应式微调 */
+@media (max-width:560px){
+  nav.tabs{padding:4px;gap:4px}
+  nav.tabs a{font-size:12px;gap:2px;padding:7px 2px}
+  nav.tabs a .ui-ico{width:14px;height:14px}
+  .hero-grad .big{width:56px;height:56px;font-size:31px;right:14px;top:15px}
+  .hero-grad h2{padding-right:62px}
+  .cat-card .ce{width:28px;height:28px;font-size:15px;border-radius:9px;margin-right:6px}
+}
+@media (max-width:380px){
+  .top-inner{padding:9px 10px 7px;gap:5px}
+  .logo{font-size:14.5px;gap:5px}
+  .logo .apple{width:26px;height:26px;border-radius:9px;font-size:15px}
+  .logo small{font-size:9.5px;padding:1px 5px}
+  .top-right{gap:4px}
+  .theme-btn{width:30px;height:30px}
+  .user-btn{padding:6px 8px;font-size:11px;gap:4px}
+  .user-btn .ui-ico{width:14px;height:14px}
+  nav.tabs a{font-size:11.5px}
+  nav.tabs a .ui-ico{width:13px;height:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
 </style>
 </head>
-<body data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
+<body data-fruit="apple" data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.8 9.7V20.5h12.4V9.7"/><path d="M9.7 20.5v-5.8h4.6v5.8"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.4 13.4 13.6 20.2a2 2 0 0 1-2.8 0L3.6 13V3.8h9.2l7.6 6.8a2 2 0 0 1 0 2.8Z"/><circle cx="8.1" cy="8.3" r="1.3"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.5v17"/><path d="M5 7h14"/><path d="M5 7 2.7 13.2h4.6L5 7Z"/><path d="M19 7l-2.3 6.2h4.6L19 7Z"/><path d="M8.2 20.5h7.6"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.2 5.8c2.9-.9 5.9-.6 8.8 1.1 2.9-1.7 5.9-2 8.8-1.1v12.7c-2.9-.9-5.9-.6-8.8 1.1-2.9-1.7-5.9-2-8.8-1.1V5.8Z"/><path d="M12 6.9v12.7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.2" r="3.1"/><path d="M3.8 20c.4-3.2 2.4-5.1 5.4-5.1s5 1.9 5.4 5.1"/><path d="M15.8 5.5a2.9 2.9 0 0 1 0 5.7"/><path d="M17.3 14.9c1.8.7 2.9 2.4 3.2 4.9"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 9.8h16l-1.7 9.1a2 2 0 0 1-2 1.6H7.7a2 2 0 0 1-2-1.6L4 9.8Z"/><path d="M8.2 9.8 10.2 4"/><path d="m15.8 9.8-2-5.8"/><path d="M9 13.8v3.3"/><path d="M12 13.8v3.3"/><path d="M15 13.8v3.3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10.5"/><path d="M10 20V4.5"/><path d="M16 20v-6.5"/><path d="M2.5 20.5h19"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.6 4.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.4A8.4 8.4 0 1 1 9.6 3.8a7 7 0 0 0 10.6 10.6Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.2 20c.5-3.5 2.9-5.4 6.8-5.4s6.3 1.9 6.8 5.4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3v-17Z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h6M14 7h6M4 17h10M18 17h2"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.2l2.1 10.2h10.3l1.7-7.2H6"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m10 8.4 5.2 3.6-5.2 3.6V8.4Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5.3-13.2 14-13.4.2 8.7-5 14-13 14"/><path d="M5 19c2.7-5 5.7-7.6 9.8-9.4"/></symbol>
+</svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.8</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.9</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
-      <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn">🔍</button>
-      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE">🌙</button>
-      <button class="user-btn" id="userBtn" onclick="openAuth()" aria-label="登录或注册" data-page-node-id="EoQRvuYLbBRtsDw35kNt5F">👤 登录</button>
+      <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
+      <button class="user-btn" id="userBtn" onclick="openAuth()" aria-label="登录或注册" data-page-node-id="EoQRvuYLbBRtsDw35kNt5F"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-user"></use></svg><span class="ub-t">登录</span></button>
     </div>
   </div>
   <div class="fruit-row">
@@ -874,7 +1011,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.8',
+  version:'v3.9',
   verifiedAt:'2026-12-26',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -892,6 +1029,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-26',ver:'v3.9',scope:'视觉与信息设计层',target:'七品类主题色系统、统一线性 SVG 图标（顶部导航 / 搜索 / 深浅色切换 / 本机档案 / 首页 Hero CTA / 探索更多入口）、导航托盘与七品类总览卡、深色模式与 prefers-reduced-motion 适配',change:'仅升级视觉与展示层：按苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃 7 个品类切换品牌强调色（浅色与深色各一套，主色对白字与深色底对文字均做对比度校准）；顶部 8 个导航 tab、搜索/主题/档案按钮、首页 3 个 Hero CTA 与 11 个探索入口统一为内联 SVG 线性图标，水果 emoji 继续只作品类内容标识；导航改为独立托盘，七品类总览每张卡使用各自品类色瓷贴与选中态；Hero 果徽改玻璃圆形，卡片/按钮/进度条统一跟随当前品类色；新增 prefers-reduced-motion 降级；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源与 15 项巡检清单均 0 改动；不新增第 9 个顶部 tab；sw.js 缓存升 guozhi-v30。',basis:'不涉及数据与口径变更：复用 v3.8 全部品牌/品种/文化数据与来源；主题色按 WCAG 相对亮度公式逐品类校验主色对白字/深色底对比度（均 ≥4.5:1），仅作为视觉强调色，不表达品质或安全等级。'},
   {date:'2026-12-26',ver:'v3.8',scope:'品类扩容层',target:'新增第七水果品类「猕猴桃」：6 个地理标志/区域品牌（周至、眉县、苍溪红心、修文、蒲江、西峡）、10 个猕猴桃品种、7 条猕猴桃文化、12 个月当季提示、营养基线、4 类人群、存储与挑选、货架速查、测评题、十二月令果历、全局搜索别名/拼音与七品类文案',change:'苹果、梨、柑橘、桃、葡萄、草莓已有品牌数值、priceNote/priceBand、品种、文化、方法学来源与 15 项巡检清单均 0 改动；新增猕猴桃品牌 6 个（周至猕猴桃、眉县猕猴桃、苍溪红心猕猴桃、修文猕猴桃、蒲江猕猴桃、西峡猕猴桃），逐项标 A/B 来源：2007 年第 44 号、2025 年第 646 号、2004 年第 33 号、2014 年第 139 号、2010 年第 109 号、2008 年第 104 号等地理标志公告，DB61/T 2161-2026、DB61/T 2093.7-2025、DB5108/T 24.5-2021、DB5108/T 43-2023、DB5101/T 155-2023、DB5201/T 122-2022、DB52/T 1503.7-2020、DB41/T 823-2022 等地方标准，全国名特优新与政府公开数据；新增猕猴桃品种 10 个（徐香、翠香、海沃德、秦美、红阳、东红、金艳、贵长、瑞玉、农大金猕）；新增猕猴桃文化 7 条（中国原产与 1904 新西兰引种、诗经苌楚、眉县地标、苍溪红心、修文贵长、后熟与乙烯、毛桃/奇异果 C 级民俗）；新增 KIWI_MONTHS/SEASON/BASELINE/PERSONAS/KEEP/Q/TIMELINE、SHELF_PICK.kiwi/SHELF_STORE.kiwi、SCORE_RULES.kiwi/firmBands.kiwi、CULTURE_MONTH_PICKS.kiwi/CULTURE_MONTH_DEFAULT.kiwi；搜索新增 猕猴桃/奇异果/红心猕猴桃/黄心猕猴桃/绿心猕猴桃/徐香/翠香/海沃德/秦美/红阳/东红/金艳/贵长/瑞玉/农大金猕/周至/眉县/苍溪/修文/蒲江/西峡 等别名与拼音；NOT_COVERED 拆出猕猴桃加工品与软枣猕猴桃；顶部品类切换增至 7 项（≤560px 自动两行 4+3 布局避免挤压）；目标规模 7 品类 / 52 品牌 / 76 品种 / 78 条文化；sw.js 缓存升 guozhi-v29。',basis:'逐品牌来源见《猕猴桃品类资料核实表-v3.8.md》与各品牌 pro.sources；猕猴桃价格区间为市场常见参考（非官方数据：周至/西峡 30-70、25-60 元 整箱，眉县/修文 40-90 元 整箱，苍溪/蒲江 50-100/50-110 元 礼盒，均为 2.5-5kg 参考净重）；SSC/TA/硬度/固酸比为公告、地方标准或全国名特优新原值；未设项写“标准未设”，不把苹果硬度区间套到猕猴桃；未给“猕猴桃缓解便秘”等功效结论。'},
   {date:'2026-12-26',ver:'v3.7',scope:'品类扩容层',target:'新增第六水果品类「草莓」：6 个品牌（丹东、长丰、建德、昌平、双流冬、满城）、10 个草莓品种、7 条草莓文化、12 个月当季提示、营养基线、4 类人群、存储与挑选、货架速查、测评题、十二月令果历、全局搜索别名/拼音与六品类文案',change:'苹果、梨、柑橘、桃、葡萄已有品牌数值、priceNote/priceBand、品种、文化、方法学来源与 15 项巡检清单均 0 改动；新增草莓品牌 6 个（丹东草莓、长丰草莓、建德草莓、昌平草莓、双流冬草莓、满城草莓），逐项标 A/B 来源：国家知识产权局公告第 632/640/646 号、DB11/T 992-2021、DB5101/T 88-2020、T/DGSS 002-2023、T/AHFIA 050-2020G、河北省农业农村厅全国名特优新满城草莓推介、北京市农林科学院京藏香资料、园艺学报艳丽、果树学报建德红与新中国70年草莓综述等；新增草莓品种 10 个（红颜、章姬、丰香、甜查理、京藏香、艳丽、幸香、建德红、阿尔比、卡玛罗莎）；新增草莓文化 7 条（1915引种、世界第一生产大国、花托瘦果、大棚草莓、双流冬草莓、昌平世界草莓大会、九九草莓C级民俗）；新增 STRAWBERRY_MONTHS/SEASON/BASELINE/PERSONAS/KEEP/Q/TIMELINE、SHELF_PICK.strawberry/SHELF_STORE.strawberry、SCORE_RULES.strawberry/firmBands.strawberry、CULTURE_MONTH_PICKS.strawberry/CULTURE_MONTH_DEFAULT.strawberry；搜索新增 草莓/冬草莓/九九/红颊/红颜/章姬/牛奶草莓/丰香/甜查理/京藏香/艳丽/幸香/建德红/浙莓17号/阿尔比/卡玛罗莎/昌平/长丰/双流/满城 等别名与拼音；顶部品类切换增至 6 项；目标规模 6 品类 / 46 品牌 / 66 品种 / 71 条文化；sw.js 缓存升 guozhi-v28。',basis:'逐品牌来源见《草莓品类资料核实表-v3.7.md》与各品牌 pro.sources；草莓价格区间为市场常见参考（非官方数据），SSC/TA/硬度/固酸比为公告、地标、团标或全国名特优新申请表原值；未设项写“标准未设/检测报告未列”，不把苹果硬度区间套到草莓。'},
   {date:'2026-12-26',ver:'v3.6',scope:'交互与展示层',target:'品种科普页 56 个品种折叠前的「月份印记」与搜索结果品种月份标签',change:'品牌原始数值、priceNote / priceBand、品种、文化、方法学来源与 15 项巡检清单均 0 改动；新增 varietyMonths() / varietyMonthLabel() / monthStampHTML()：从各品种既有 mature 原文解析主成熟月份（支持 4-5 月、7 月下旬-8 月、11 月-次年 1 月等写法；括号内留树/挂树保鲜/上市期/发育期备注与逗号后“最佳”赏味期不计入），在品种科普每条 summary 折叠前常驻显示 12 个月份印记（成熟月高亮、本月描边）与月份范围，并写入无障碍 aria-label；搜索结果品种条目同步显示月份范围；不改任何来源或新增月份数据；sw.js 缓存升 guozhi-v27。',basis:'只解析并展示 VARIETIES 原有 mature 字段原文，不新增、不改写品种原始数据；只取主成熟期，括号内留树/挂树保鲜/设施完熟/上市期等备注与逗号后“最佳”赏味期不计入（如奉园72-1 只高亮 11 月-次年 1 月、春见只高亮 12 月-次年 2 月、爱媛38号只高亮 11 月）；本月描边按当前月份（2026-12-26 为 12 月）。'},
@@ -1866,11 +2004,13 @@ function toggleTheme(){
   try{localStorage.setItem('guozhi_theme',cur)}catch(e){}
   applyThemeIcon();
 }
+function svgIcon(name,extra){return '<svg class="ui-ico'+(extra?' '+extra:'')+'" aria-hidden="true" focusable="false"><use href="#i-'+name+'"></use></svg>';}
+const FRUIT_THEME_COLORS={apple:'#bd4218',pear:'#66701a',citrus:'#b6540c',peach:'#b04a56',grape:'#6b3e91',strawberry:'#b02d4b',kiwi:'#3f7845'};
 function applyThemeIcon(){
   const dark=document.documentElement&&document.documentElement.getAttribute('data-theme')==='dark';
   const b=document.getElementById('themeBtn');
-  if(b)b.textContent=dark?'☀️':'🌙';
-  if(typeof document.querySelector==='function'){const m=document.querySelector('meta[name="theme-color"]');if(m&&m.setAttribute)m.setAttribute('content',dark?'#17130f':'#bf4310');}
+  if(b)b.innerHTML=svgIcon(dark?'sun':'moon');
+  if(typeof document.querySelector==='function'){const m=document.querySelector('meta[name="theme-color"]');if(m&&m.setAttribute)m.setAttribute('content',dark?'#14110e':(FRUIT_THEME_COLORS[fruit]||'#bf4310'));}
 }
 /* ================= 推荐算法 ================= */
 function capNames(i){return ['不耐久储','可存 1-2 月','可存 2-3 月','可存 3 月以上'][i]||'可存 1-2 月';}
@@ -2023,7 +2163,7 @@ function toggleBuyList(id){
 function buyListBtnHTML(id){const on=isInBuyList(id);return '<button class="btn '+(on?'primary':'ghost')+'" aria-pressed="'+on+'" onclick="toggleBuyList(\''+id+'\')">'+(on?'✓ 已在买前清单':'🧾 加入买前清单')+'</button>';}
 function goBuyList(){setView('buylist');}
 function clearBuyList(){if(!buyList.length){toast('买前清单还是空的');return;}if(typeof window.confirm==='function'&&!window.confirm('确定清空我的买前清单吗？'))return;buyList=[];buyChecks={};saveBuyList();saveBuyChecks();toast('已清空买前清单');render();}
-const TABS=[{k:'home',t:'🏠 首页'},{k:'quiz',t:'🧭 测一测'},{k:'brands',t:'🏷️ 品牌卡'},{k:'compare',t:'⚖️ 对比'},{k:'culture',t:'📖 文化'},{k:'people',t:'👨‍👩‍👧 按人群'},{k:'keep',t:'🧺 存储与挑选'},{k:'sources',t:'📚 数据来源'}];
+const TABS=[{k:'home',t:'首页',ic:'home'},{k:'quiz',t:'测一测',ic:'compass'},{k:'brands',t:'品牌卡',ic:'tag'},{k:'compare',t:'对比',ic:'scale'},{k:'culture',t:'文化',ic:'book'},{k:'people',t:'按人群',ic:'users'},{k:'keep',t:'存储与挑选',ic:'basket'},{k:'sources',t:'数据来源',ic:'chart'}];
 /* 测评草稿：中途离开可续答 */
 function saveQuizDraft(){try{localStorage.setItem('guozhi_quiz_draft',JSON.stringify({fruit:fruit,quizStep:quizStep,answers:answers,cataSel:cataSel.slice(),qPro:qPro,ts:Date.now()}))}catch(e){}}
 function loadQuizDraft(){try{const d=JSON.parse(localStorage.getItem('guozhi_quiz_draft')||'null');if(d&&d.fruit===fruit&&d.answers&&(Date.now()-(d.ts||0))<7*864e5)return d;}catch(e){}return null;}
@@ -2766,7 +2906,7 @@ function categoryOverviewHTML(){
     const f=FRUITS[k],inSea=f.brands.filter(function(b){return Array.isArray(b.freshMonths)&&b.freshMonths.indexOf(month)>=0;}).length;
     const top2=seasonFirst(f.brands).slice(0,2).map(function(b){return '<i>'+b.name+'</i>';}).join('');
     const vc=VARIETIES[k]?VARIETIES[k].items.length:0,cur=fruit===k;
-    return '<div class="cat-card'+(cur?' on':'')+'" role="button" tabindex="0" aria-label="切换到'+f.name+'：'+f.brands.length+' 个品牌，'+inSea+' 个当季" onclick="goCat(\''+k+'\')">'
+    return '<div class="cat-card'+(cur?' on':'')+'" data-cat="'+k+'" role="button" tabindex="0" aria-label="切换到'+f.name+'：'+f.brands.length+' 个品牌，'+inSea+' 个当季" onclick="goCat(\''+k+'\')">'
     +'<div class="ct"><span><span class="ce">'+f.emoji+'</span>'+f.name+'</span><span class="chip '+(inSea?'fresh':'store')+'" style="margin:0">'+(inSea?inSea+' 个当季':'非应季')+'</span></div>'
     +'<div class="cs">'+f.brands.length+' 个品牌 · '+vc+' 个品种</div>'
     +'<div class="cb">'+top2+'</div>'
@@ -2828,21 +2968,21 @@ function renderHome(){
   const preview=seasonFirst(F().brands).map(b=>'<div class="brand-mini" role="button" tabindex="0" aria-label="'+escAttr(b.name)+' 品质卡" onclick="goDetail(\''+b.id+'\')"><div class="n">'+b.name+'</div><div class="r">'+b.regionShort+'</div><div class="d2">'+brief(b.traits,30)+'</div><div class="g">'+(isInSeason(b)?'<span class="chip fresh">本月当季</span>':'')+'<span class="chip">'+b.tags[0]+'</span></div></div>').join('');
   return '<div class="hero"><div class="eyebrow">GUOZHI · 果知</div><h1>懂品牌，也懂你的口味</h1><p>'+F().emoji+' '+F().name+'篇 · 把不同产区的风格翻译成你能比较、能选择的信息。</p></div>'
   +(savedProfile?'<div class="card profile-card"><h2>🧭 我的口味档案 <small>'+(sessionUser?'已存云端':'仅存本机')+'</small></h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">'+new Date(savedProfile.date).toLocaleDateString('zh-CN')+' 测过一次（'+(FRUITS[savedProfile.fruit]?FRUITS[savedProfile.fruit].name:'')+'），当时最合拍的是 <b>'+(savedProfile.top||[]).map(t=>t.name).join('、')+'</b>。</p>'+(sessionUser?'':(cloudEnabled?'<p style="font-size:12px;color:var(--ink3);margin-top:6px">☁️ <span class="link" style="font-size:12px" onclick="showAuthModal(\'login\')">登录后可同步到云端</span>，换设备不丢。</p>':'<p style="font-size:12px;color:var(--ink3);margin-top:6px">📱 测评记录只保存在本机浏览器（当前预览地址为纯静态模式，未启用云端同步）。</p>'))+'<div style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="restoreProfile()">查看上次结果</button> <button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="clearProfile()">清除</button></div></div>':'')
-  +'<div class="hero-grad"><span class="big">'+F().emoji+'</span><h2>站在货架前，<br>30 秒先挑出 2-3 个候选</h2><p>只问 3 件事：买来做什么、爱什么口感、回家能放多久。按产区风格、当月供应与耐储性缩小范围，不编实时价格和库存。</p><div class="cta-row"><button class="cta" onclick="setView(\'shelf\')">🛒 货架前 30 秒速查</button><button class="cta ghost" onclick="setView(\'mixer\')">🎛️ 调口味看排序</button><button class="cta ghost" onclick="setView(\'quiz\')">🧭 6 道题测口味</button></div><div class="hero-trust"><span><b>'+totalBrands+'</b> 个区域品牌</span><span><b>'+totalVarieties+'</b> 个品种</span><span>每条数据带来源</span><span>PWA 离线可用</span></div></div>'
+  +'<div class="hero-grad"><span class="big">'+F().emoji+'</span><h2>站在货架前，<br>30 秒先挑出 2-3 个候选</h2><p>只问 3 件事：买来做什么、爱什么口感、回家能放多久。按产区风格、当月供应与耐储性缩小范围，不编实时价格和库存。</p><div class="cta-row"><button class="cta" onclick="setView(\'shelf\')">'+svgIcon('cart')+' 货架前 30 秒速查</button><button class="cta ghost" onclick="setView(\'mixer\')">'+svgIcon('sliders')+' 调口味看排序</button><button class="cta ghost" onclick="setView(\'quiz\')">'+svgIcon('compass')+' 6 道题测口味</button></div><div class="hero-trust"><span><b>'+totalBrands+'</b> 个区域品牌</span><span><b>'+totalVarieties+'</b> 个品种</span><span>每条数据带来源</span><span>PWA 离线可用</span></div></div>'
   +'<div class="card" id="catOverview"><h2>七品类总览 <small>'+month+' 月 · 52 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">点任意品类切换查看；数字为已收录品牌 / 品种 / 当月当季品牌数，当季按各产区公开采收期标注，不代表具体批次。</p></div>'
   +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">当季</span></div><p>'+mi.l+'</p><div style="margin-top:10px">'+sea+'</div></div>'
   +'<div class="card"><h2>探索更多 <small>先速查，再深入</small></h2><div class="entry-grid">'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">🧾</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">🎛️</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">🛒</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">🎬</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与官方巡检，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="openSearch()"><div class="left"><span class="ico">🔎</span><div><div class="t">跨品类搜索</div><div class="d">52 个品牌 + '+VCOUNT+' 个品种 + 文化条目，一次搜遍苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃；支持俗称/别名/拼音，未收录会明确提示</div></div></div><span class="go">去搜 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'brands\')"><div class="left"><span class="ico">🏷️</span><div><div class="t">品牌品质卡</div><div class="d">'+F().brands.length+' 大产区的直观标签，点开可看专业测量值</div></div></div><span class="go">浏览 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">📗</span><div><div class="t">品种科普</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见品种的来历、成熟期、口感与选购提示</div></div></div><span class="go">认品种 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'compare\')"><div class="left"><span class="ico">⚖️</span><div><div class="t">品牌对比</div><div class="d">选 2-3 个品牌，并排比较口感与专业指标</div></div></div><span class="go">比较 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'keep\')"><div class="left"><span class="ico">🧺</span><div><div class="t">存储与挑选</div><div class="d">宿舍/家庭怎么存、怎么挑好果、什么情况不能吃</div></div></div><span class="go">查看 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'culture\')"><div class="left"><span class="ico">📖</span><div><div class="t">十二月令·果历与文化</div><div class="d">12 个月可翻看：每月文化主卡、农谚歌谣、当月供应品牌与'+F().name+'的前世今生（史料/文学/传说分级）</div></div></div><span class="go">看看 ›</span></div>'
-  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'people\')"><div class="left"><span class="ico">👨‍👩‍👧</span><div><div class="t">按人群选果</div><div class="d">健身、控糖、孕产、老人孩子，营养信息全部标注出处</div></div></div><span class="go">选人群 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">'+svgIcon('receipt')+'</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">'+svgIcon('sliders')+'</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">'+svgIcon('cart')+'</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'demo\')"><div class="left"><span class="ico">'+svgIcon('play')+'</span><div><div class="t">60 秒评审演示路线</div><div class="d">评审/展示用：从选品类、测口味到看来源与官方巡检，6 步走完</div></div></div><span class="go">开始演示 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="openSearch()"><div class="left"><span class="ico">'+svgIcon('search')+'</span><div><div class="t">跨品类搜索</div><div class="d">52 个品牌 + '+VCOUNT+' 个品种 + 文化条目，一次搜遍苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃；支持俗称/别名/拼音，未收录会明确提示</div></div></div><span class="go">去搜 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'brands\')"><div class="left"><span class="ico">'+svgIcon('tag')+'</span><div><div class="t">品牌品质卡</div><div class="d">'+F().brands.length+' 大产区的直观标签，点开可看专业测量值</div></div></div><span class="go">浏览 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">'+svgIcon('leaf')+'</span><div><div class="t">品种科普</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见品种的来历、成熟期、口感与选购提示</div></div></div><span class="go">认品种 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'compare\')"><div class="left"><span class="ico">'+svgIcon('scale')+'</span><div><div class="t">品牌对比</div><div class="d">选 2-3 个品牌，并排比较口感与专业指标</div></div></div><span class="go">比较 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'keep\')"><div class="left"><span class="ico">'+svgIcon('basket')+'</span><div><div class="t">存储与挑选</div><div class="d">宿舍/家庭怎么存、怎么挑好果、什么情况不能吃</div></div></div><span class="go">查看 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'culture\')"><div class="left"><span class="ico">'+svgIcon('book')+'</span><div><div class="t">十二月令·果历与文化</div><div class="d">12 个月可翻看：每月文化主卡、农谚歌谣、当月供应品牌与'+F().name+'的前世今生（史料/文学/传说分级）</div></div></div><span class="go">看看 ›</span></div>'
+  +'<div class="entry" role="button" tabindex="0" onclick="setView(\'people\')"><div class="left"><span class="ico">'+svgIcon('users')+'</span><div><div class="t">按人群选果</div><div class="d">健身、控糖、孕产、老人孩子，营养信息全部标注出处</div></div></div><span class="go">选人群 ›</span></div>'
   +'</div></div><div class="card"><h2>已收录的 '+F().brands.length+' 个区域品牌 <small>'+month+' 月当季优先 · 点击查看完整介绍</small></h2><div class="brand-mini-grid">'+preview+'</div></div>'
   +'<div class="footer-note">所有数据均标注来源与证据等级，完整出处见「数据来源」页。</div>';
 }
@@ -3491,7 +3631,7 @@ function loadActionsLive(force){
 }
 function updateMetaHTML(){
   return '<div class="card" id="updateMeta"><h2>🛰️ 更新机制与最近核对 <small>'+DATA_META.version+'</small></h2>'
-  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对：苹果/梨/柑橘/桃沿用 v2.6（2026-12-25，未改原始数值），葡萄沿用 v3.5（2026-12-26），草莓沿用 v3.7（2026-12-26），猕猴桃为 v3.8 新增（2026-12-26，按公告/地标/名特优新与期刊核实）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 + 葡萄 6 + 草莓 6 + 猕猴桃 6 共 52 个品牌，'+VCOUNT+' 个品种，七品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；v3.5 新增第五品类葡萄（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃已有数值 0 改动）；v3.6 在品种科普页与搜索结果为每个品种前置 12 个月份印记（成熟月高亮、本月描边，只解析既有 mature 原文的主成熟期（忽略括号内保鲜/上市期等备注），不改任何数据）；v3.7 新增第六品类草莓（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃/葡萄已有数值 0 改动）；v3.8 新增第七品类猕猴桃（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，已有六品类数值 0 改动）；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
+  +'<div class="gl-item"><div class="gl-t">最近人工核对：'+DATA_META.verifiedAt+'（品牌数据）+ '+DATA_META.cultureVerifiedAt+'（文化传承层）+ '+DATA_META.toolsVerifiedAt+'（交互与展示层）</div><div class="gl-d">品牌数据核对：苹果/梨/柑橘/桃沿用 v2.6（2026-12-25，未改原始数值），葡萄沿用 v3.5（2026-12-26），草莓沿用 v3.7（2026-12-26），猕猴桃为 v3.8 新增（2026-12-26，按公告/地标/名特优新与期刊核实）；核对范围：苹果 10 + 梨 8 + 柑橘 8 + 桃 8 + 葡萄 6 + 草莓 6 + 猕猴桃 6 共 52 个品牌，'+VCOUNT+' 个品种，七品类营养基线与测评方法。v2.7 只升级展示层与检索层；v2.8 只升级文化传承层（本月文化卡、类型筛选、农谚民俗与“现在怎么看”双层说明、文化↔品牌互链、文化分享卡），新增/改写文化条目均逐条标注出处与 A/B/C 证据等级（A 典籍/学术/政府原文、B 官方/方志/权威媒体、C 口传/当代民俗），未改任何品牌原始数值；v2.9 只升级交互与展示层（选果调音台、十二月令·果历、数据身份证与字段级变更台账），仍不改任何品牌原始数值；v3.0 只升级视觉与首页信息设计层，数据 0 改动；v3.1 只扩充品种科普层（四品类品种 34→46，新增 12 个有官方/学术来源的品种），不改已有品种与任何品牌原始数值；v3.2 只升级交互与展示层：品牌详情新增「价格区间与低价自查」（从既有 priceNote 解析区间并粗算元/kg，输入总价和净重后本地四档自查），存储挑选页新增「买前看价格」卡，不改 priceNote 原始数值、不做实时比价、不新增顶部 tab；v3.3 修正价格自查判定为总价优先（净重 2.5–5kg 先比总价，元/kg 只作辅助；净重超出范围只给元/kg粗参考并提示），来源页新增「价格口径与复核说明」卡、对比页价格行与演示路线新增自查入口，官方巡检文件推入发布仓；v3.4 新增「我的买前清单」（本机保存、最多 3 个品牌，可从货架速查 / 推荐结果 / 调音台 / 对比 / 品牌详情加入，含价格自查、核对清单、保存图片、打印与复制文字）、PWA 新版本提示条与来源页 Actions 运行状态只读展示，品牌原始数值、priceNote / priceBand 与巡检清单均 0 改动；v3.5 新增第五品类葡萄（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃已有数值 0 改动）；v3.6 在品种科普页与搜索结果为每个品种前置 12 个月份印记（成熟月高亮、本月描边，只解析既有 mature 原文的主成熟期（忽略括号内保鲜/上市期等备注），不改任何数据）；v3.7 新增第六品类草莓（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，苹果/梨/柑橘/桃/葡萄已有数值 0 改动）；v3.8 新增第七品类猕猴桃（6 个品牌、10 个品种、7 条文化条目，逐项标来源与 A/B/C 证据等级，已有六品类数值 0 改动）；v3.9 仅升级视觉与展示层（七品类主题色、统一线性 SVG 图标、导航托盘与七品类总览卡、深色与 reduced-motion 适配），品牌/品种/文化原始数值、priceNote / priceBand 与来源 0 改动；下次季度人工复核：'+DATA_META.nextReview+'。</div></div>'
   +'<div class="gl-item"><div class="gl-t">最近一次本地巡检：'+DATA_META.lastWatchCheck+'</div><div class="gl-d">'+DATA_META.lastWatchResult+'（清单 '+DATA_META.watchCount+' 项）；GitHub Actions 下次自动运行：下周一 06:00（北京时间），结果写入本次运行的 Job Summary 与 Artifact（不自动提交回仓库；本地手动运行会更新本地 <code>data/official-update-report.json</code>）。</div></div>'
   +'<div class="gl-item" id="actionsLive"><div class="gl-t">线上巡检最近一次运行（GitHub Actions）</div><div class="gl-d" id="actionsLiveBody">打开数据来源页时尝试读取公开 GitHub API 的最近一次运行状态；读不到也不影响下方本地巡检记录。</div></div>'
   +'<div class="gl-item"><div class="gl-t">自动巡检：'+DATA_META.watchCadence+'</div><div class="gl-d">清单共 '+DATA_META.watchCount+' 项：11 项由脚本自动比对哈希，4 个门户首页仅作人工核对入口；清单见 <code>'+DATA_META.watchList+'</code>，巡检脚本 <code>'+DATA_META.watchScript+'</code>（GitHub Actions 工作流 <code>.github/workflows/official-watch.yml</code>，已推入发布仓）。</div></div>'
@@ -3504,7 +3644,7 @@ function recordReviewHTML(){
   const rows=Object.keys(FRUITS).map(function(fk){
     const F0=FRUITS[fk];
     return F0.brands.map(function(b){
-      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+(b.verifiedAt||DATA_META.verifiedAt)+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+(b.verifiedAt||DATA_META.verifiedAt)+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值；v3.5 新增第五品类葡萄（6 品牌/10 品种/7 文化），苹果/梨/柑橘/桃已有数值 0 改动；v3.6 仅在品种科普与搜索增加月份印记展示，不改任何数据；v3.7 新增第六品类草莓（6 品牌/10 品种/7 文化），已有五品类数值 0 改动；v3.8 新增第七品类猕猴桃（6 品牌/10 品种/7 文化），已有六品类数值 0 改动）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
+      return '<details class="src-item review-item" data-brand="'+b.id+'"><summary style="flex-wrap:wrap"><b>'+b.name+'</b><span class="chip" style="margin:0 0 0 4px;padding:2px 8px;font-size:11px">'+F0.name+'</span><span class="brief">核对 '+(b.verifiedAt||DATA_META.verifiedAt)+' · 复核 '+DATA_META.nextReview+'</span><span class="more">▾</span></summary><div class="sd"><div><b>本卡最近核对：</b>'+(b.verifiedAt||DATA_META.verifiedAt)+'（v2.6 数据核对；v2.7 仅升级展示层与检索层；v2.8 仅升级文化传承层，未改原始数值；v2.9 仅升级交互与展示层，未改原始数值；v3.0 仅升级视觉设计层，未改原始数值；v3.1 仅扩充品种科普层，未改品牌原始数值；v3.2 仅升级价格自查展示层，priceNote / priceBand 与品牌原始数值均未改；v3.3 修正价格自查判定为总价优先并新增价格口径说明；v3.4 新增本机买前清单与 PWA 更新提示，仍不改 priceNote / priceBand 与品牌原始数值；v3.5 新增第五品类葡萄（6 品牌/10 品种/7 文化），苹果/梨/柑橘/桃已有数值 0 改动；v3.6 仅在品种科普与搜索增加月份印记展示，不改任何数据；v3.7 新增第六品类草莓（6 品牌/10 品种/7 文化），已有五品类数值 0 改动；v3.8 新增第七品类猕猴桃（6 品牌/10 品种/7 文化），已有六品类数值 0 改动；v3.9 仅升级视觉设计层，未改原始数值）</div><div><b>下次复核：</b>'+DATA_META.nextReview+'</div><div><b>来源版本：</b>'+escHTML(b.pro.dataYear)+'</div><div><b>核对范围：</b>品牌基本资料、产区/主栽品种、0-5 分编辑参考值、公开标准/公告与来源原文；不包含具体批次实测。</div><div><b>标准现行性：</b>以「数据来源」页原文与每周官方巡检为准；发现修订先提示，再人工核对升版。</div></div></details>';
     }).join('');
   }).join('');
   return '<div class="card" id="recordReview"><h2>🗂️ 逐条核对日期 <small>'+Object.keys(FRUITS).reduce(function(n,k){return n+FRUITS[k].brands.length;},0)+' 个品牌 · 每条可展开</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:7px;line-height:1.7">本版逐条登记：苹果/梨/柑橘/桃最近核对为 '+DATA_META.verifiedAt+'，葡萄为 2026-12-26，草莓为 2026-12-26，猕猴桃为 2026-12-26，下次复核 '+DATA_META.nextReview+'。日期表示“这张卡核过”，不等于该品牌标准永远现行；标准修订与官方页面变化按巡检和季度复核更新。</p>'+rows+'</div>';
@@ -3625,6 +3765,7 @@ function renderSources(){
   +correctionCardHTML()
   +theoryRefsHTML()
   +'<div class="card"><h2>数据说明与更新记录</h2><ul class="sources-list">'
+  +'<li><b>2026-12-26 · v3.9</b>：视觉与展示层升级「七品类主题色 + 统一线性图标」（品牌原始数值、priceNote / priceBand、品种、78 条文化、方法学来源与 15 项巡检清单 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 七品类主题色系统：苹果柿红、梨橄榄绿、柑橘暖橙、桃豆沙红、葡萄紫、草莓莓红、猕猴桃藤绿，每品类浅色/深色各一套 CSS 变量，覆盖主色、深色、浅底、Hero 渐变、active 导航、主按钮、focus ring、进度条与选中态，主色对比度均按 WCAG 相对亮度校到 ≥4.5:1；② 统一线性 SVG 图标：内联 symbol sprite（17 个符号），替换顶部 8 个导航 tab、搜索/深浅色/本机档案按钮、首页 Hero 3 个 CTA 与 11 个探索入口的 emoji 图标，水果 emoji 仍作品类内容标识；③ 顶栏导航改为独立圆角托盘并适配 390/360 宽度 4×2 布局，七品类总览每张卡使用各自品类色瓷贴/选中态；Hero 果徽改玻璃圆形，卡片标题竖条、入口图标瓷贴与按钮统一跟随当前品类色；④ 新增 prefers-reduced-motion 降级与主题色切换过渡；⑤ 同步重拍 PWA 截图、重制 1200×630 分享图；sw.js 缓存升 guozhi-v30。</li>'
   +'<li><b>2026-12-26 · v3.8</b>：新增第七水果品类「猕猴桃」（苹果/梨/柑橘/桃/葡萄/草莓已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的猕猴桃品牌——周至猕猴桃（2007 年第 44 号公告 + 2025 鲜果等级标准/名特优新 + DB61/T 2093.7-2025）、眉县猕猴桃（2025 年第 646 号公告 + DB61/T 2161-2026 + 2026 采收指导）、苍溪红心猕猴桃（2004 年第 33 号公告 + DB5108/T 24.5-2021/43-2023 + 全国名特优新）、修文猕猴桃（2014 年第 139 号公告 + DB5201/T 122-2022 + DB52/T 1503.7-2020）、蒲江猕猴桃（2010 年第 109 号公告 + DB5101/T 155-2023）、西峡猕猴桃（2008 年第 104 号公告 + DB41/T 823-2022）；② 10 个猕猴桃品种科普：徐香、翠香、海沃德、秦美、红阳、东红、金艳、贵长、瑞玉、农大金猕，逐条标来源与 A/B 证据等级；③ 7 条猕猴桃文化条目：中国原产与 1904 新西兰引种、诗经苌楚（B）、眉县国家地标、苍溪红心、修文贵长、后熟与乙烯（B）、毛桃/奇异果 C 级民俗（folk + now）；④ 猕猴桃 12 个月当季提示、7 项营养基线（中国食物成分表第 6 版 + GI 约 52）、4 类人群、11 条时间线、存储/挑选/民间经验/警示、测评题与货架速查接入；⑤ 搜索新增 猕猴桃/奇异果/红心猕猴桃/黄心猕猴桃/绿心猕猴桃/徐香/翠香/海沃德/秦美/红阳/东红/金艳/贵长/瑞玉/农大金猕 等别名与拼音；NOT_COVERED 拆出猕猴桃加工品与软枣猕猴桃；⑥ 顶部品类切换 6→7 项（≤560px 两行 4+3 布局），首页总览、演示路线、搜索页、来源页与价格口径计数同步为七品类 52 品牌 / '+VCOUNT+' 品种 / 78 条文化；价格口径文案适配猕猴桃 2.5–5kg 整箱/礼盒；sw.js 缓存升 guozhi-v29；资料核实表见《猕猴桃品类资料核实表-v3.8.md》。</li>'
   +'<li><b>2026-12-26 · v3.7</b>：新增第六水果品类「草莓」（苹果/梨/柑橘/桃/葡萄已有数值与 priceNote / priceBand 0 改动，不新增第 9 个顶部 tab、不引入后端）：① 6 个有官方依据的草莓品牌——丹东草莓（公告第 646 号 + 东港草莓 T/DGSS 002-2023）、长丰草莓（公告第 632 号 + T/AHFIA 050-2020G + 安徽省农业农村厅 2025 名特优新实测）、建德草莓（公告第 640 号 + T/ZNZ 255.1-2024 + 建德红 2026 果树学报）、昌平草莓（DB11/T 992-2021 + 2025 地理标志保护要求）、双流冬草莓（2005 年第 194 号公告 + DB5101/T 88-2020）、满城草莓（2016 国家地理标志 + 河北省农业农村厅 2026 全国名特优新推介）；② 10 个草莓品种科普：红颜（九九/红颊）、章姬、丰香、甜查理、京藏香、艳丽、幸香、建德红（浙莓17号）、阿尔比、卡玛罗莎，逐条标来源与 A/B 证据等级；③ 7 条草莓文化条目：1915 年引种、世界第一生产大国、花托瘦果、大棚草莓、双流冬草莓、2012 昌平世界草莓大会、丹东“九九草莓”C 级民俗（folk + now）；④ 草莓 12 个月当季提示、7 项营养基线（中国食物成分表第 6 版 + GI 约 40）、4 类人群、8 条时间线、存储/挑选/民间经验/警示、测评题与货架速查接入；⑤ 搜索新增 草莓/冬草莓/九九/红颊/红颜/章姬/牛奶草莓/丰香/甜查理/京藏香/艳丽/幸香/建德红/浙莓17号/阿尔比/卡玛罗莎 等别名与拼音；⑥ 顶部品类切换 5→6 项，首页总览、演示路线、搜索页、来源页与价格口径计数同步为六品类 46 品牌 / '+VCOUNT+' 品种 / 71 条文化；价格口径文案适配草莓 1.5–3kg 礼盒；sw.js 缓存升 guozhi-v28；资料核实表见《草莓品类资料核实表-v3.7.md》。</li>'
   +'<li><b>2026-12-26 · v3.6</b>：品种「月份印记」前置（品牌原始数值、priceNote / priceBand、品种、文化与巡检清单 0 改动，不新增顶部 tab、不引入后端）：① 品种科普页 56 个品种每条折叠前常驻显示 12 个月份印记（1-12 月小格），该品种成熟/上市月份高亮，当前月份再加描边；右侧同时给出月份范围（如「7–9 月」「4–5 月、7–9 月」）；② 月份全部从各品种既有 <code>mature</code> 原文解析主成熟期（支持 4-5 月、7 月下旬-8 月、11 月-次年 1 月等写法；括号内挂树保鲜/留树/设施完熟/上市期等备注与逗号后“最佳”赏味期不计入），不新增、不改写任何原始数据；③ 搜索结果中的品种条目同步显示月份范围；④ sw.js 缓存升 guozhi-v27；新增 test-v36.mjs，全量测试与本地/线上验收。</li>'
@@ -3785,7 +3926,8 @@ function renderAccount(){
 }
 const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer,buylist:renderBuyList};
 function render(){
-  document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+t.t+'</a>').join('');
+  document.body.setAttribute('data-fruit',fruit);
+  document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+svgIcon(t.ic)+'<span>'+t.t+'</span></a>').join('');
   document.getElementById('app').innerHTML=VIEWS[view]();
   if(view==='sources')loadActionsLive(false);
   Object.keys(FRUITS).forEach(function(k){
@@ -3793,7 +3935,7 @@ function render(){
     if(el&&el.classList)el.classList.toggle('on',fruit===k);
   });
   const ub=document.getElementById('userBtn');
-  if(ub){const cu=currentUser();ub.textContent=cu?('👤 '+cu):(cloudEnabled?'👤 登录':'👤 本机档案');if(ub.setAttribute){ub.setAttribute('title',cu?'查看我的账户':(cloudEnabled?'登录或注册':'查看本机口味档案'));ub.setAttribute('aria-label',cu?'我的账户':(cloudEnabled?'登录或注册':'查看本机口味档案'));}}
+  if(ub){const cu=currentUser();const label=cu?cu:(cloudEnabled?'登录':'本机档案');const sl=ub.querySelector('.ub-t');if(sl)sl.textContent=label;else ub.textContent=label;if(ub.setAttribute){ub.setAttribute('title',cu?'查看我的账户':(cloudEnabled?'登录或注册':'查看本机口味档案'));ub.setAttribute('aria-label',cu?'我的账户':(cloudEnabled?'登录或注册':'查看本机口味档案'));}}
   applyThemeIcon();
 }
 /* 数据自检：控制台或在地址后加 ?debug=1 执行 */
