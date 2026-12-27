@@ -1,0 +1,50 @@
+name: v3.14 build and docs
+
+on:
+  push:
+    paths:
+      - 'scripts/v314-apply.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install pillow playwright
+          playwright install --with-deps chromium
+
+      - name: Apply v3.14 code patch
+        run: python scripts/v314-apply.py
+
+      - name: Build v3.14 visual assets
+        run: python scripts/v314-build-assets.py
+
+      - name: Commit code and assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html sw.js manifest.json og-image.png screenshot-mobile-home.png screenshot-wide-home.png
+          git commit -m "feat: v3.14 首页采购月历速览与跨品类供应对比"
+          echo "CODE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Update docs and clean bootstrap files
+        run: |
+          python scripts/v314-docs.py "$CODE_SHA"
+          git add 说明书.md 自有域名切换清单.md
+          git rm -q scripts/v314-apply.py scripts/v314-build-assets.py scripts/v314-docs.py .github/workflows/v314-build.yml
+          git commit -m "docs: v3.14 说明书与域名切换清单（静态代码 ${CODE_SHA:0:7}）"
+          git push origin HEAD:main
