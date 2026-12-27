@@ -922,6 +922,43 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 @media (max-width:560px){
   .industry-card .ind-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* v3.13：采购月历（按公开供应期整理，不新增数据） */
+.proc-overview{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:12px}
+.proc-mbtn{appearance:none;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 2px;border:1px solid var(--line);background:var(--bg);border-radius:11px;color:var(--ink2);cursor:pointer;min-width:0;line-height:1.2;overflow:hidden}
+.proc-mbtn b{font-size:12px;color:var(--ink);white-space:nowrap}
+.proc-mbtn span{font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.proc-mbtn:hover{border-color:var(--brand)}
+.proc-mbtn.cur{box-shadow:inset 0 0 0 1px var(--brand)}
+.proc-mbtn.on{background:var(--brand);border-color:var(--brand);box-shadow:0 4px 12px rgba(191,67,16,.22)}
+.proc-mbtn.on b,.proc-mbtn.on span{color:var(--brand-ink)}
+.proc-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.proc-stat{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;min-width:0}
+.proc-stat span{display:block;font-size:11px;color:var(--ink3);line-height:1.35}
+.proc-stat b{display:block;font-size:18px;color:var(--ink);margin-top:2px;line-height:1.25}
+.proc-stat b small{font-size:11px;font-weight:500;color:var(--ink3);margin-left:2px}
+.proc-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.proc-count{font-size:11.5px;color:var(--ink3)}
+.proc-cat-group{margin-top:16px}
+.proc-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.proc-cat-head small{font-weight:400;color:var(--ink3);font-size:11.5px}
+.proc-list{display:flex;flex-direction:column;gap:8px}
+.proc-item{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);background:var(--bg);border-radius:13px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.proc-item:hover{border-color:var(--brand);box-shadow:var(--shadow)}
+.proc-item .pe{font-size:20px;flex-shrink:0;line-height:1.2}
+.proc-item .pm{min-width:0;flex:1;display:block}
+.proc-item .pn{font-weight:700;font-size:14px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.45}
+.proc-item .pn .chip{margin:0;padding:2px 8px;font-size:10.5px}
+.proc-item .ps{display:block;font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.55}
+.proc-item .ps span{display:block;overflow-wrap:anywhere}
+.proc-item .pgo{flex:0 0 auto;color:var(--brand);font-size:16px}
+.proc-empty{padding:14px 0;color:var(--ink3);font-size:13px}
+.proc-boundary{font-size:11.5px;color:var(--ink3);line-height:1.75;margin-top:12px}
+@media (max-width:560px){
+  .proc-overview{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .proc-summary{gap:6px}
+  .proc-stat{padding:9px 8px}
+  .proc-stat b{font-size:16px}
+}
 /* 响应式微调 */
 @media (max-width:560px){
   nav.tabs{padding:4px;gap:4px}
@@ -971,7 +1008,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.12</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.13</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1027,7 +1064,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.12',
+  version:'v3.13',
   verifiedAt:'2026-12-26',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -1045,6 +1082,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-27',ver:'v3.13',scope:'农林经济管理特色与供应信息层',target:'品牌卡页入口「采购月历」与采购月历内部视图',change:'新增「采购月历」内部视图（不新增顶部 tab）：品牌卡页顶部增加入口；可按 12 个月切换查看当月在供品牌数、鲜果应季/贮藏期品牌数与覆盖品类数，支持全部/七品类筛选、全部/鲜果应季/贮藏期筛选，按品类分组列出品牌并展示鲜果期、贮藏期、相对价格带与 A 级依据条数，可一键复制当月采购清单；全部复用既有 freshMonths / storageMonths / priceBand / pro.sources，品牌、品种、文化、价格、来源与 15 项巡检清单 0 改动；sw.js 缓存升 guozhi-v34。',basis:'只重组既有公开供应期与相对价格带：鲜果/贮藏月份直接取既有 freshMonths / storageMonths，同一品牌按鲜果优先归类不重复计数；相对价格带取既有 priceBand 编辑档位（非官方定价）；A 级依据条数按既有 pro.sources 中 level=A 计数；不新增或改写任何原始数值，不表示实时产量、库存或报价。'},
   {date:'2026-12-27',ver:'v3.12',scope:'农林经济管理特色与产业信息层',target:'品牌详情「产地与产业档案」卡、品牌对比页产业维度、首页品牌品质卡入口与演示路线',change:'新增「产地与产业档案」卡：复用既有 freshMonths / storageMonths / priceBand / pro.sources 与 dataYear，展示鲜果供应、贮藏期、相对价格带、依据类型（按 A 级来源原文归类）及标准/公告依据；对比页新增供应窗口、依据类型、标准/公告依据三行产业维度，并替换原主要来源行；首页品牌卡入口与演示路线同步指出产业档案/对比维度；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源与 15 项巡检清单均 0 改动；不新增顶部 tab；sw.js 缓存升 guozhi-v33。',basis:'不改任何品牌/品种/文化/价格原始数值与来源：鲜果与贮藏月份直接取既有 freshMonths / storageMonths，价格带取既有 priceBand 相对档位（非官方定价），依据类型仅按 A 级来源原文关键词归类（地理标志/原产地保护、名特优新、证明商标、国家标准、地方标准、团体标准，未命中则标公开检测/评价或政府公开资料），标准/公告标题从既有 pro.sources 原文截取；所有来源与既有数据一一对应，不新增未核实数据。'},
   {date:'2026-12-26',ver:'v3.11',scope:'信息层级与来源展示层',target:'数据来源页（hero、更新机制/最近核对、字段级变更台账、逐条核对日期、价格口径卡、纠错卡、更新记录）与演示页巡检口径',change:'数据来源页去内部化：删除面向维护者的版本更新记录、逐条核对版本历史、字段级变更台账、巡检/Actions 状态、巡检口径与限制等内部流程说明；首屏改为简洁标题「数据来源与依据」；来源页只保留用户需要查的内容：品牌品质数据来源（A/B/C 筛选）、标准/公告/资料出处、价格区间说明、理论与方法依据、指标术语速查与纠错入口；同步精简演示页与品牌详情页的巡检/升版表述；品牌/品种/文化/价格原始数值与来源 0 改动；sw.js 缓存升 guozhi-v32。',basis:'只调整来源页信息层级与文案，不改任何数据、口径与算法：A/B/C 证据等级、核对日期、价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据等必要边界保留；内部核对与版本记录保留在 DATA_META / DATA_CHANGE_LEDGER 与《说明书.md》中，不再在用户界面展示。'},
   {date:'2026-12-26',ver:'v3.10',scope:'文案与信息层级层',target:'品牌详情、数据身份证、价格卡、品牌/对比/演示/文化/存储/按人群/来源/买前清单/账户页的标题副注与引导段落',change:'仅精简界面冗余文案：删除「货架前 10 秒能读完」「先看口径，再看数字」「先对总价 · 低价先核对」「看得懂的第一层」「先速查，再深入」「点击查看完整介绍」「每步都有出处」「点击展开全文」「评委可能关心的 4 件事」等口号/操作说明式副标题；存储页首屏改为「怎么放，怎么挑」，移除重复的官方/民间长说明（官方/民间切换按钮、卡片口径与民间提示保留）；精简首页、货架速查、调音台、对比、演示、文化、按人群、来源、买前清单与账户页的重复引导句；品牌原始数值、priceNote/priceBand、品种、78 条文化、方法学来源、15 项巡检清单与全部来源/价格/民俗/非实测边界均 0 改动；不新增顶部 tab；sw.js 缓存升 guozhi-v31。',basis:'只改呈现文案，不改数据、口径与算法：保留价格非官方/非实时、0-5 分编辑参考值非实测、文化民俗不作功效依据、核对日期≠批次实测等必要边界；改前文案保存在 index.html.bak-20261226-v39。'},
@@ -2126,7 +2164,7 @@ function recommend(a,ex){
 }
 function toggleExclude(k){const i=resExclude.indexOf(k);if(i>=0)resExclude.splice(i,1);else resExclude.push(k);render();}
 /* ================= 应用状态与渲染 ================= */
-let view='home',month=new Date().getMonth()+1,answers={},quizStep=0,cataSel=[],brandFilter='all',brandQuery='',globalQuery='',activePersona='fitness',cultureType='all',cultureOpen='',qPro=false,compareSel=[],keepMode='official',keepScene='home',quizResumed=false,resExclude=[],srcLevel='all',deferredInstallPrompt=null,shelfStep=1,shelfAns={scene:'',taste:'',store:''};
+let view='home',month=new Date().getMonth()+1,answers={},quizStep=0,cataSel=[],brandFilter='all',brandQuery='',globalQuery='',activePersona='fitness',cultureType='all',cultureOpen='',qPro=false,compareSel=[],keepMode='official',keepScene='home',quizResumed=false,resExclude=[],srcLevel='all',deferredInstallPrompt=null,shelfStep=1,shelfAns={scene:'',taste:'',store:''},procureMonth=month,procureCat='all',procureStatus='all';
 /* 收藏 / 想买清单：按品类分开，仅存本机（不上传云端） */
 let favs=(function(){const o={};const d=(function(){try{return JSON.parse(localStorage.getItem('guozhi_favs')||'null')}catch(e){return null}})();Object.keys(FRUITS).forEach(function(k){o[k]=d&&Array.isArray(d[k])?d[k]:[];});return o;})();
 function saveFavs(){try{localStorage.setItem('guozhi_favs',JSON.stringify(favs));}catch(e){}}
@@ -2182,7 +2220,7 @@ function restoreQuizDraft(d){answers=d.answers||{};quizStep=d.quizStep||0;cataSe
 function resetQuizState(){answers={};quizStep=0;cataSel=[];qPro=false;quizResumed=false;}
 function restartQuiz(){clearQuizDraft();resetQuizState();resExclude=[];setView('quiz');}
 /* Hash 路由：#/brand/luochuan 等，支持刷新、后退与深链分享 */
-const HASH_VIEWS=['home','quiz','brands','varieties','compare','culture','people','keep','sources','account','search','shelf','demo','mixer','buylist'];
+const HASH_VIEWS=['home','quiz','brands','varieties','procure','compare','culture','people','keep','sources','account','search','shelf','demo','mixer','buylist'];
 function setHash(h){try{if(location.hash!==h)location.hash=h;}catch(e){}}
 function applyHash(){
   let raw='';try{raw=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));}catch(e){raw=(location.hash||'').replace(/^#\/?/,'');}
@@ -3154,7 +3192,7 @@ function renderBrands(){
   const inSea=inSeasonBrands();
   const seaNote=(brandFilter==='all'&&!brandQuery.trim()&&inSea.length)?'<div class="card" style="padding:11px 16px;background:var(--green-soft);border:1px solid rgba(46,125,70,.18)"><div style="font-size:12.5px;color:var(--green);line-height:1.8"><b>📅 '+month+' 月当季鲜果（'+inSea.length+' 个）</b>：'+inSea.map(b=>'<span class="chip fresh" role="button" tabindex="0" style="cursor:pointer;margin:4px 6px 2px 0" onclick="goDetail(\''+b.id+'\')">'+b.name+'</span>').join('')+'<div style="font-size:11.5px;color:var(--ink3);margin-top:4px">「当季」按各产区公开采收 / 供应期标注，不代表具体批次。</div></div></div>':'';
   return '<div class="hero"><div class="eyebrow">品牌品质卡 · 🏷️</div><h1 style="font-size:22px">'+F().brands.length+' 大产区，一眼看懂</h1><p>点开品牌可看 SSC / TA / '+(F().firmLabel==='紧实'?'紧实度':'硬度')+' 等专业数据；可先收藏，到市场再翻清单。</p></div>'
-  +'<div class="card" style="padding:10px 16px"><div class="entry" role="button" tabindex="0" style="padding:8px 0;border-top:0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">📗</span><div><div class="t">品种科普：先认品种</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见'+F().name+'品种的来源、成熟期与口感（'+VARIETIES[fruit].items.slice(0,2).map(v=>v.name.replace(/（.*?）/g,'')).join('、')+'…）</div></div></div><span class="go">查看 ›</span></div></div>'
+  +'<div class="card" style="padding:10px 16px"><div class="entry" role="button" tabindex="0" style="padding:8px 0;border-top:0" onclick="setView(\'varieties\')"><div class="left"><span class="ico">📗</span><div><div class="t">品种科普：先认品种</div><div class="d">'+VARIETIES[fruit].items.length+' 个常见'+F().name+'品种的来源、成熟期与口感（'+VARIETIES[fruit].items.slice(0,2).map(v=>v.name.replace(/（.*?）/g,'')).join('、')+'…）</div></div></div><span class="go">查看 ›</span></div>'+'<div class="entry" role="button" tabindex="0" style="padding:8px 0" onclick="setView(\'procure\')"><div class="left"><span class="ico">📅</span><div><div class="t">采购月历：按月看产区供应</div><div class="d">查看每月鲜果、贮藏期品牌数、相对价格带与 A 级依据，可复制当月清单</div></div></div><span class="go">查看 ›</span></div></div>'
   +'<input class="search-input" type="search" placeholder="🔍 搜索品牌、产区、品种、俗称或标签…（如 砂糖橘 / 冰糖心）" value="'+escAttr(brandQuery)+'" oninput="brandQuery=this.value;updateBrandList()" aria-label="搜索品牌">'
   +'<div class="filter-row">'+[['all','全部'],['crisp','偏脆'],['soft',F().softLabel||'偏面'],['sweet','偏甜'],['sour','偏酸'],['fav','⭐ 收藏 ('+(favs[fruit]||[]).length+')']].map(f=>'<button class="'+(brandFilter===f[0]?'on':'')+'" aria-pressed="'+(brandFilter===f[0])+'" onclick="brandFilter=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div>'
   +seaNote
@@ -3304,6 +3342,103 @@ function monthStampHTML(v){
   return '<span class="vm-bar" role="img" aria-label="成熟月份印记：'+(ms.length?ms.join('、')+' 月':'未标注')+(ms.length?(ms.indexOf(now)>=0?'（本月 '+now+' 月为成熟月份）':'（本月 '+now+' 月不是成熟月份）'):'')+'"><span class="vm-lab">月份印记</span><span class="vm-cells">'+cells+'</span>'+(ms.length?'<span class="vm-sum">'+varietyMonthLabel(v)+'</span>':'')+'</span>';
 }
 /* 品种科普页：苹果 / 梨 / 柑橘 / 桃 / 葡萄 / 草莓常见品种图鉴，每条附来源与证据等级（入口在首页「探索更多」与品牌卡页顶部，不新增顶部 tab） */
+/* ===== v3.13：采购月历（仅复用既有 freshMonths / storageMonths / priceBand / pro.sources） ===== */
+function procureState(b,m){
+  m=Number(m)||month;
+  if(Array.isArray(b.freshMonths)&&b.freshMonths.indexOf(m)>=0)return 'fresh';
+  if(Array.isArray(b.storageMonths)&&b.storageMonths.indexOf(m)>=0)return 'storage';
+  return '';
+}
+function procureMonthCount(m,cat){
+  let fresh=0,storage=0;const cats={};
+  Object.keys(FRUITS).forEach(function(k){
+    if(cat&&cat!=='all'&&k!==cat)return;
+    FRUITS[k].brands.forEach(function(b){
+      const st=procureState(b,m);
+      if(!st)return;
+      if(st==='fresh')fresh++;else storage++;
+      cats[k]=1;
+    });
+  });
+  return {fresh:fresh,storage:storage,total:fresh+storage,cats:Object.keys(cats).length};
+}
+function procureItems(m,cat,status){
+  const out=[];
+  Object.keys(FRUITS).forEach(function(k){
+    if(cat&&cat!=='all'&&k!==cat)return;
+    const list=[];
+    FRUITS[k].brands.forEach(function(b){
+      const st=procureState(b,m);
+      if(!st)return;
+      if(status&&status!=='all'&&st!==status)return;
+      list.push({b:b,st:st});
+    });
+    list.sort(function(a,b){return (a.st==='fresh'?0:1)-(b.st==='fresh'?0:1);});
+    if(list.length)out.push({k:k,f:FRUITS[k],items:list});
+  });
+  return out;
+}
+function procureItemHTML(b,st,emoji){
+  const aSrc=((b.pro&&b.pro.sources)||[]).filter(function(s){return s.level==='A';}).length;
+  const f=industryMonthsCompact(b.freshMonths)||'—';
+  const sd=industryMonthsCompact(b.storageMonths)||'未标注';
+  const badge=st==='fresh'?'<span class="chip fresh">本月鲜果</span>':'<span class="chip store">本月贮藏</span>';
+  return '<button type="button" class="proc-item" onclick="goDetail(\''+b.id+'\')">'
+    +'<span class="pe" aria-hidden="true">'+emoji+'</span>'
+    +'<span class="pm"><span class="pn">'+escHTML(b.name)+badge+'</span>'
+    +'<span class="ps"><span>'+escHTML(b.regionShort)+' · '+escHTML(b.mainVariety)+'</span><span>鲜果 '+escHTML(f)+' · 贮藏 '+escHTML(sd)+' · 相对价格带 '+industryPriceBand(b)+' · A 级依据 '+aSrc+' 条</span></span></span>'
+    +'<span class="pgo" aria-hidden="true">›</span></button>';
+}
+function copyProcureList(){
+  const m=procureMonth,cat=procureCat||'all',status=procureStatus||'all';
+  const groups=procureItems(m,cat,status);
+  if(!groups.length){toast('当前筛选下没有可复制的品牌');return;}
+  const lines=['果知 · 采购月历｜'+m+' 月'+(cat==='all'?'':(' · '+FRUITS[cat].name))+(status==='fresh'?' · 鲜果应季':(status==='storage'?' · 贮藏期':''))];
+  groups.forEach(function(g){
+    lines.push('');lines.push('【'+g.f.name+'】'+g.items.length+' 个品牌');
+    g.items.forEach(function(it){
+      const b=it.b;
+      const f=industryMonthsCompact(b.freshMonths)||'—';
+      const sd=industryMonthsCompact(b.storageMonths)||'未标注';
+      const a=((b.pro&&b.pro.sources)||[]).filter(function(s){return s.level==='A';}).length;
+      lines.push('- '+b.name+'（'+b.regionShort+'｜'+b.mainVariety+'）'+(it.st==='fresh'?'本月鲜果':'本月贮藏')+'｜鲜果 '+f+'｜贮藏 '+sd+'｜相对价格带 '+industryPriceBand(b)+'｜A 级依据 '+a+' 条');
+    });
+  });
+  lines.push('','说明：按已收录品牌公开鲜果/贮藏供应期整理，不代表当年实际产量、库存或报价；相对价格带为编辑档位，非官方定价。');
+  const txt=lines.join('\n');
+  const done=function(){toast('已复制 '+m+' 月采购清单');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallbackCopy(txt);done();});}else{fallbackCopy(txt);done();}
+}
+function renderProcure(){
+  const m=procureMonth,cat=procureCat||'all',stFilter=procureStatus||'all';
+  const mName=FRUITS[cat]?FRUITS[cat].name:'全部品类';
+  const monthBtns=Array.from({length:12},function(_,i){
+    const mm=i+1;const c=procureMonthCount(mm,cat);
+    return '<button type="button" class="proc-mbtn'+(mm===m?' on':'')+(mm===month?' cur':'')+'" aria-pressed="'+(mm===m)+'" aria-label="'+mm+' 月：鲜果 '+c.fresh+' 个，贮藏 '+c.storage+' 个" onclick="procureMonth='+mm+';render()"><b>'+mm+' 月</b><span>'+c.total+' 个</span></button>';
+  }).join('');
+  const catBtns=[['all','全部']].concat(Object.keys(FRUITS).map(function(k){return [k,FRUITS[k].emoji+' '+FRUITS[k].name];})).map(function(x){
+    return '<button type="button" class="'+(cat===x[0]?'on':'')+'" aria-pressed="'+(cat===x[0])+'" onclick="procureCat=\''+x[0]+'\';render()">'+x[1]+'</button>';
+  }).join('');
+  const stBtns=[['all','全部'],['fresh','鲜果应季'],['storage','贮藏期']].map(function(x){
+    return '<button type="button" class="'+(stFilter===x[0]?'on':'')+'" aria-pressed="'+(stFilter===x[0])+'" onclick="procureStatus=\''+x[0]+'\';render()">'+x[1]+'</button>';
+  }).join('');
+  const mc=procureMonthCount(m,cat);
+  const groups=procureItems(m,cat,stFilter);
+  const shown=groups.reduce(function(n,g){return n+g.items.length;},0);
+  const list=groups.length?groups.map(function(g){
+    return '<div class="proc-cat-group"><div class="proc-cat-head"><span>'+g.f.emoji+' '+g.f.name+'</span><small>'+g.items.length+' 个品牌</small></div><div class="proc-list">'+g.items.map(function(it){return procureItemHTML(it.b,it.st,g.f.emoji);}).join('')+'</div></div>';
+  }).join(''):'<div class="proc-empty">这个月份在当前筛选下没有已收录品牌。</div>';
+  return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'brands\')">‹ 返回品牌列表</a></div>'
+  +'<div class="hero"><div class="eyebrow">采购月历 · 📅</div><h1 style="font-size:22px">按月看产区供应</h1><p>按已收录品牌的公开供应期整理，可切换月份、品类和供应状态；不代表实时产量或报价。</p></div>'
+  +'<div class="card"><h2>全年供应概览 <small>当月在供品牌数 · 鲜果 + 贮藏</small></h2><div class="proc-overview">'+monthBtns+'</div><p class="proc-boundary">数字为当月有供应记录的已收录品牌数（同一品牌按鲜果优先归类，不重复计数）；'+(cat==='all'?'当前为全部品类':('当前为'+FRUITS[cat].name))+'。</p></div>'
+  +'<div class="card"><h2>'+m+' 月采购清单 <small>'+mName+'</small></h2>'
+  +'<div class="filter-row wrap" style="margin-top:10px">'+catBtns+'</div>'
+  +'<div class="filter-row wrap" style="margin-top:0">'+stBtns+'</div>'
+  +'<div class="proc-summary"><div class="proc-stat"><span>鲜果应季</span><b>'+mc.fresh+'<small>个品牌</small></b></div><div class="proc-stat"><span>贮藏期</span><b>'+mc.storage+'<small>个品牌</small></b></div><div class="proc-stat"><span>覆盖品类</span><b>'+mc.cats+'<small>个</small></b></div></div>'
+  +'<div class="proc-tools"><button type="button" class="btn ghost" onclick="copyProcureList()">📋 复制当月清单</button><span class="proc-count">当前显示 '+shown+' 个品牌</span></div>'
+  +list
+  +'<p class="proc-boundary">鲜果/贮藏月份按已收录品牌的公开供应期整理；相对价格带为编辑相对档位（非官方定价）；A 级依据为该品牌数据身份证中的标准/公告/政府公开资料条数。完整来源见各品牌详情页。</p></div>';
+}
 function renderVarieties(){
   const V=VARIETIES[fruit];const F0=F();
   const items=V.items.map(v=>{
@@ -3922,10 +4057,10 @@ function renderAccount(){
   +installCard
   +'<div class="quiz-nav" style="margin-top:16px"><button class="btn ghost" onclick="restartQuiz()">再测一次</button><button class="btn ghost" onclick="exportBackup()">⬇️ 导出本机备份</button><button class="btn ghost" onclick="logout()">退出登录</button></div>';
 }
-const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer,buylist:renderBuyList};
+const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,procure:renderProcure,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer,buylist:renderBuyList};
 function render(){
   document.body.setAttribute('data-fruit',fruit);
-  document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+svgIcon(t.ic)+'<span>'+t.t+'</span></a>').join('');
+  document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'||view==='procure'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+svgIcon(t.ic)+'<span>'+t.t+'</span></a>').join('');
   document.getElementById('app').innerHTML=VIEWS[view]();
   Object.keys(FRUITS).forEach(function(k){
     const el=document.getElementById('fs'+k.charAt(0).toUpperCase()+k.slice(1));
