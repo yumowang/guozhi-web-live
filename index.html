@@ -1071,6 +1071,33 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
   .origin-input{flex-basis:100%}
   .origin-input-row .btn{width:100%}
 }
+/* v3.16：首页 60 秒评审入口、场景前置、全部工具折叠与同品种跨产区对比 */
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.demo-pill{appearance:none;font:inherit;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;letter-spacing:0;white-space:nowrap}
+.demo-pill .ui-ico{width:14px;height:14px}
+.demo-pill:hover{border-color:var(--brand)}
+.more-tools>summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.more-tools>summary::-webkit-details-marker{display:none}
+.more-tools>summary small{font-weight:400;font-size:11.5px;color:var(--ink3)}
+.more-tools>summary:after{content:'展开 ▾';margin-left:auto;font-size:11.5px;font-weight:400;color:var(--ink3)}
+.more-tools[open]>summary:after{content:'收起 ▴'}
+.more-tools .entry-grid{margin-top:12px}
+.cross-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.cross-home-item{appearance:none;font:inherit;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:12px;color:var(--ink2);cursor:pointer;min-width:0;transition:border-color .15s,box-shadow .15s}
+.cross-home-item:hover{border-color:var(--brand);box-shadow:var(--shadow)}
+.cross-home-item:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.cross-home-item b{display:block;font-size:12.5px;color:var(--ink);line-height:1.4}
+.cross-home-item small{display:block;font-size:11px;color:var(--ink3);line-height:1.45;margin-top:3px}
+.cross-presets{margin-bottom:12px}
+.origin-scope-note{font-size:12px;line-height:1.7;margin-top:10px;padding:8px 10px;border-radius:10px;background:var(--brand-soft);border:1px solid var(--line);color:var(--ink2)}
+.origin-scope-note.fallback{background:rgba(191,67,16,.07);border-color:rgba(191,67,16,.22)}
+.origin-others-title{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line)}
+.origin-others .origin-item{opacity:.92}
+#originResult{scroll-margin-top:205px}
+@media (max-width:380px){
+  .cross-home-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body data-fruit="apple" data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
@@ -1095,7 +1122,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.15</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.16</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1151,7 +1178,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.15',
+  version:'v3.16',
   verifiedAt:'2026-12-26',
   cultureVerifiedAt:'2026-12-26',
   toolsVerifiedAt:'2026-12-26',
@@ -1169,6 +1196,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-28',ver:'v3.16',scope:'产地精度、首页信息层级与农经对比展示层',target:'产地特色市级优先、首页场景入口与 60 秒评审入口、同品种跨产区对比、当地品牌关键词',change:'产地特色新增市级优先：内置 52 个品牌的产地城市映射（按所属地级市/直辖市；胶东秋月梨同时匹配烟台与青岛），自动定位与手动输入命中城市后先列同城品牌并单列统计，同城无已收录品牌时明确提示并展示全省品牌作参考，省内其他产区列在第二组；首页首屏 hero 眉题新增「60 秒评审演示」入口，把「当地产地特色」「本月采购月历」「同品种比产区」移到七品类总览前作为场景入口，并把探索更多 12 个入口折叠为「全部工具」；新增「同品种比产区」5 组预设（红富士苹果、脐橙、水蜜桃、红颜草莓、徐香猕猴桃），一键带入对比页并排看标准门槛、供应窗口、参考价带与耐储性；产地结果「当地风味关键词」更名为「当地品牌关键词」；全部复用既有品牌字段与对比视图，品牌 / 品种 / 文化 / 价格 / 来源和 15 项巡检清单 0 改动。',basis:'不改任何品牌/品种/文化/价格原始数值与来源：市级归属按既有 brand.region 文本整理为城市映射，仅用于同城优先排序与提示；同品种跨产区预设只引用既有品牌 id，对比表沿用现有对比字段与口径；首页只调整入口顺序与折叠，不删功能、不新增顶部 tab；sw.js 缓存升 guozhi-v38。'},
   {date:'2026-12-28',ver:'v3.15',scope:'产地特色与本地化展示层',target:'首页「当地产地特色」卡、产地特色内部视图（自动定位/手动输入）、品牌卡页入口与 60 秒演示路线',change:'新增「当地产地特色」内部视图（不新增顶部 tab）：首页新增「当地产地特色」卡，支持「自动定位我附近」与「输入地区查特色」两种入口，并展示热门产地快捷入口；品牌卡页增加入口，60 秒演示路线第 4 步增加「看本地特色」按钮（保持 6 步）；按省份归并既有 52 个品牌的产地字段，展示当地已收录品牌、覆盖品类、本月鲜果/贮藏/非主供期、当地风味关键词、本月鲜果、供应期与参考价，可复制当地特色清单；自动定位用浏览器定位取省市名（坐标仅用于匹配，不保存/不展示），失败或未授权时可手动输入省份/城市，未收录省份友好提示并给出就近已收录产区；全部复用既有 brand.region / regionShort / freshMonths / storageMonths / priceBand / tags，品牌、品种、文化、价格与来源 0 改动；sw.js 缓存升 guozhi-v36。',basis:'只做既有产地与供应字段的归并展示：省份由 brand.region 匹配既有 34 个省级名称得到；本月状态直接复用 procureState() 与既有 freshMonths / storageMonths；参考价沿用既有 priceBand 相对档位（非官方定价）；风味关键词取既有 brand.tags；自动定位仅把坐标交给公开地理编码服务换取省市名，失败时按省级中心近似匹配，手动输入仅匹配省份/城市表与既有品牌产地文本；不新增任何未核实数据，不表示当地全部水果、具体批次、实时库存或授权门店。'},
   {date:'2026-12-27',ver:'v3.14',scope:'农林经济管理特色与供应信息层',target:'首页「本月采购月历」速览卡、采购月历「跨品类供应对比」、首页探索入口与 60 秒演示路线',change:'首页新增「本月采购月历」速览卡：按当前月份展示七品类鲜果应季 / 贮藏期品牌数，点击品类直达该品类采购月历，点击「打开采购月历」查看全部；采购月历页新增「跨品类供应对比」条形清单，按同一尺度对比七品类当月鲜果/贮藏品牌数，点击行切换品类筛选；首页探索更多新增「采购月历」入口，60 秒演示路线第 4 步增加「看采购月历」按钮与说明（保持 6 步）；全部复用既有 freshMonths / storageMonths 与采购月历统计函数，不新增顶部 tab，品牌 / 品种 / 文化 / 价格 / 来源与 15 项巡检清单 0 改动；sw.js 缓存升 guozhi-v35。',basis:'只做既有采购月历统计的入口前置与跨品类对比展示：当月鲜果/贮藏品牌数由 procureMonthCount() 从既有 freshMonths / storageMonths 按鲜果优先、同月同品牌不重复计数计算；相对价格带与 A 级依据沿用既有字段，不新增未核实数据，不表示实时产量、库存或报价。'},
   {date:'2026-12-27',ver:'v3.13',scope:'农林经济管理特色与供应信息层',target:'品牌卡页入口「采购月历」与采购月历内部视图',change:'新增「采购月历」内部视图（不新增顶部 tab）：品牌卡页顶部增加入口；可按 12 个月切换查看当月在供品牌数、鲜果应季/贮藏期品牌数与覆盖品类数，支持全部/七品类筛选、全部/鲜果应季/贮藏期筛选，按品类分组列出品牌并展示鲜果期、贮藏期、相对价格带与 A 级依据条数，可一键复制当月采购清单；全部复用既有 freshMonths / storageMonths / priceBand / pro.sources，品牌、品种、文化、价格、来源与 15 项巡检清单 0 改动；sw.js 缓存升 guozhi-v34。',basis:'只重组既有公开供应期与相对价格带：鲜果/贮藏月份直接取既有 freshMonths / storageMonths，同一品牌按鲜果优先归类不重复计数；相对价格带取既有 priceBand 编辑档位（非官方定价）；A 级依据条数按既有 pro.sources 中 level=A 计数；不新增或改写任何原始数值，不表示实时产量、库存或报价。'},
@@ -2294,6 +2322,54 @@ const ORIGIN_PROVINCES=[
 const ORIGIN_PROV_MAP={};ORIGIN_PROVINCES.forEach(function(p){ORIGIN_PROV_MAP[p.s]=p;});
 const ORIGIN_CITY_RAW='石家庄市:河北|石家庄:河北|唐山市:河北|唐山:河北|秦皇岛市:河北|秦皇岛:河北|邯郸市:河北|邯郸:河北|邢台市:河北|邢台:河北|保定市:河北|保定:河北|张家口市:河北|张家口:河北|承德市:河北|承德:河北|沧州市:河北|沧州:河北|廊坊市:河北|廊坊:河北|衡水市:河北|衡水:河北|太原市:山西|太原:山西|大同市:山西|大同:山西|阳泉市:山西|阳泉:山西|长治市:山西|长治:山西|晋城市:山西|晋城:山西|朔州市:山西|朔州:山西|晋中市:山西|晋中:山西|运城市:山西|运城:山西|忻州市:山西|忻州:山西|临汾市:山西|临汾:山西|吕梁市:山西|吕梁:山西|呼和浩特市:内蒙古|呼和浩特:内蒙古|包头市:内蒙古|包头:内蒙古|乌海市:内蒙古|乌海:内蒙古|赤峰市:内蒙古|赤峰:内蒙古|通辽市:内蒙古|通辽:内蒙古|鄂尔多斯市:内蒙古|鄂尔多斯:内蒙古|呼伦贝尔市:内蒙古|呼伦贝尔:内蒙古|巴彦淖尔市:内蒙古|巴彦淖尔:内蒙古|乌兰察布市:内蒙古|乌兰察布:内蒙古|兴安盟:内蒙古|兴安:内蒙古|锡林郭勒盟:内蒙古|锡林郭勒:内蒙古|阿拉善盟:内蒙古|阿拉善:内蒙古|沈阳市:辽宁|沈阳:辽宁|大连市:辽宁|大连:辽宁|鞍山市:辽宁|鞍山:辽宁|抚顺市:辽宁|抚顺:辽宁|本溪市:辽宁|本溪:辽宁|丹东市:辽宁|丹东:辽宁|锦州市:辽宁|锦州:辽宁|营口市:辽宁|营口:辽宁|阜新市:辽宁|阜新:辽宁|辽阳市:辽宁|辽阳:辽宁|盘锦市:辽宁|盘锦:辽宁|铁岭市:辽宁|铁岭:辽宁|朝阳市:辽宁|朝阳:辽宁|葫芦岛市:辽宁|葫芦岛:辽宁|长春市:吉林|长春:吉林|吉林市:吉林|吉林:吉林|四平市:吉林|四平:吉林|辽源市:吉林|辽源:吉林|通化市:吉林|通化:吉林|白山市:吉林|白山:吉林|松原市:吉林|松原:吉林|白城市:吉林|白城:吉林|延边朝鲜族自治州:吉林|延边:吉林|哈尔滨市:黑龙江|哈尔滨:黑龙江|齐齐哈尔市:黑龙江|齐齐哈尔:黑龙江|鸡西市:黑龙江|鸡西:黑龙江|鹤岗市:黑龙江|鹤岗:黑龙江|双鸭山市:黑龙江|双鸭山:黑龙江|大庆市:黑龙江|大庆:黑龙江|伊春市:黑龙江|伊春:黑龙江|佳木斯市:黑龙江|佳木斯:黑龙江|七台河市:黑龙江|七台河:黑龙江|牡丹江市:黑龙江|牡丹江:黑龙江|黑河市:黑龙江|黑河:黑龙江|绥化市:黑龙江|绥化:黑龙江|大兴安岭地区:黑龙江|大兴安岭:黑龙江|南京市:江苏|南京:江苏|无锡市:江苏|无锡:江苏|徐州市:江苏|徐州:江苏|常州市:江苏|常州:江苏|苏州市:江苏|苏州:江苏|南通市:江苏|南通:江苏|连云港市:江苏|连云港:江苏|淮安市:江苏|淮安:江苏|盐城市:江苏|盐城:江苏|扬州市:江苏|扬州:江苏|镇江市:江苏|镇江:江苏|泰州市:江苏|泰州:江苏|宿迁市:江苏|宿迁:江苏|杭州市:浙江|杭州:浙江|宁波市:浙江|宁波:浙江|温州市:浙江|温州:浙江|嘉兴市:浙江|嘉兴:浙江|湖州市:浙江|湖州:浙江|绍兴市:浙江|绍兴:浙江|金华市:浙江|金华:浙江|衢州市:浙江|衢州:浙江|舟山市:浙江|舟山:浙江|台州市:浙江|台州:浙江|丽水市:浙江|丽水:浙江|合肥市:安徽|合肥:安徽|芜湖市:安徽|芜湖:安徽|蚌埠市:安徽|蚌埠:安徽|淮南市:安徽|淮南:安徽|马鞍山市:安徽|马鞍山:安徽|淮北市:安徽|淮北:安徽|铜陵市:安徽|铜陵:安徽|安庆市:安徽|安庆:安徽|黄山市:安徽|黄山:安徽|滁州市:安徽|滁州:安徽|阜阳市:安徽|阜阳:安徽|宿州市:安徽|宿州:安徽|六安市:安徽|六安:安徽|亳州市:安徽|亳州:安徽|池州市:安徽|池州:安徽|宣城市:安徽|宣城:安徽|福州市:福建|福州:福建|厦门市:福建|厦门:福建|莆田市:福建|莆田:福建|三明市:福建|三明:福建|泉州市:福建|泉州:福建|漳州市:福建|漳州:福建|南平市:福建|南平:福建|龙岩市:福建|龙岩:福建|宁德市:福建|宁德:福建|南昌市:江西|南昌:江西|景德镇市:江西|景德镇:江西|萍乡市:江西|萍乡:江西|九江市:江西|九江:江西|新余市:江西|新余:江西|鹰潭市:江西|鹰潭:江西|赣州市:江西|赣州:江西|吉安市:江西|吉安:江西|宜春市:江西|宜春:江西|抚州市:江西|抚州:江西|上饶市:江西|上饶:江西|济南市:山东|济南:山东|青岛市:山东|青岛:山东|淄博市:山东|淄博:山东|枣庄市:山东|枣庄:山东|东营市:山东|东营:山东|烟台市:山东|烟台:山东|潍坊市:山东|潍坊:山东|济宁市:山东|济宁:山东|泰安市:山东|泰安:山东|威海市:山东|威海:山东|日照市:山东|日照:山东|临沂市:山东|临沂:山东|德州市:山东|德州:山东|聊城市:山东|聊城:山东|滨州市:山东|滨州:山东|菏泽市:山东|菏泽:山东|郑州市:河南|郑州:河南|开封市:河南|开封:河南|洛阳市:河南|洛阳:河南|平顶山市:河南|平顶山:河南|安阳市:河南|安阳:河南|鹤壁市:河南|鹤壁:河南|新乡市:河南|新乡:河南|焦作市:河南|焦作:河南|濮阳市:河南|濮阳:河南|许昌市:河南|许昌:河南|漯河市:河南|漯河:河南|三门峡市:河南|三门峡:河南|南阳市:河南|南阳:河南|商丘市:河南|商丘:河南|信阳市:河南|信阳:河南|周口市:河南|周口:河南|驻马店市:河南|驻马店:河南|济源市:河南|济源:河南|武汉市:湖北|武汉:湖北|黄石市:湖北|黄石:湖北|十堰市:湖北|十堰:湖北|宜昌市:湖北|宜昌:湖北|襄阳市:湖北|襄阳:湖北|鄂州市:湖北|鄂州:湖北|荆门市:湖北|荆门:湖北|孝感市:湖北|孝感:湖北|荆州市:湖北|荆州:湖北|黄冈市:湖北|黄冈:湖北|咸宁市:湖北|咸宁:湖北|随州市:湖北|随州:湖北|恩施土家族苗族自治州:湖北|恩施土家族:湖北|仙桃市:湖北|仙桃:湖北|潜江市:湖北|潜江:湖北|天门市:湖北|天门:湖北|神农架林区:湖北|神农架:湖北|长沙市:湖南|长沙:湖南|株洲市:湖南|株洲:湖南|湘潭市:湖南|湘潭:湖南|衡阳市:湖南|衡阳:湖南|邵阳市:湖南|邵阳:湖南|岳阳市:湖南|岳阳:湖南|常德市:湖南|常德:湖南|张家界市:湖南|张家界:湖南|益阳市:湖南|益阳:湖南|郴州市:湖南|郴州:湖南|永州市:湖南|永州:湖南|怀化市:湖南|怀化:湖南|娄底市:湖南|娄底:湖南|湘西土家族苗族自治州:湖南|湘西土家族:湖南|广州市:广东|广州:广东|韶关市:广东|韶关:广东|深圳市:广东|深圳:广东|珠海市:广东|珠海:广东|汕头市:广东|汕头:广东|佛山市:广东|佛山:广东|江门市:广东|江门:广东|湛江市:广东|湛江:广东|茂名市:广东|茂名:广东|肇庆市:广东|肇庆:广东|惠州市:广东|惠州:广东|梅州市:广东|梅州:广东|汕尾市:广东|汕尾:广东|河源市:广东|河源:广东|阳江市:广东|阳江:广东|清远市:广东|清远:广东|东莞市:广东|东莞:广东|中山市:广东|中山:广东|潮州市:广东|潮州:广东|揭阳市:广东|揭阳:广东|云浮市:广东|云浮:广东|南宁市:广西|南宁:广西|柳州市:广西|柳州:广西|桂林市:广西|桂林:广西|梧州市:广西|梧州:广西|北海市:广西|北海:广西|防城港市:广西|防城港:广西|钦州市:广西|钦州:广西|贵港市:广西|贵港:广西|玉林市:广西|玉林:广西|百色市:广西|百色:广西|贺州市:广西|贺州:广西|河池市:广西|河池:广西|来宾市:广西|来宾:广西|崇左市:广西|崇左:广西|海口市:海南|海口:海南|三亚市:海南|三亚:海南|三沙市:海南|三沙:海南|儋州市:海南|儋州:海南|五指山市:海南|五指山:海南|琼海市:海南|琼海:海南|文昌市:海南|文昌:海南|万宁市:海南|万宁:海南|东方市:海南|东方:海南|定安县:海南|屯昌县:海南|澄迈县:海南|临高县:海南|白沙黎族自治县:海南|昌江黎族自治县:海南|乐东黎族自治县:海南|陵水黎族自治县:海南|保亭黎族苗族自治县:海南|琼中黎族苗族自治县:海南|成都市:四川|成都:四川|自贡市:四川|自贡:四川|攀枝花市:四川|攀枝花:四川|泸州市:四川|泸州:四川|德阳市:四川|德阳:四川|绵阳市:四川|绵阳:四川|广元市:四川|广元:四川|遂宁市:四川|遂宁:四川|内江市:四川|内江:四川|乐山市:四川|乐山:四川|南充市:四川|南充:四川|眉山市:四川|眉山:四川|宜宾市:四川|宜宾:四川|广安市:四川|广安:四川|达州市:四川|达州:四川|雅安市:四川|雅安:四川|巴中市:四川|巴中:四川|资阳市:四川|资阳:四川|阿坝藏族羌族自治州:四川|阿坝藏族:四川|甘孜藏族自治州:四川|甘孜:四川|凉山彝族自治州:四川|凉山:四川|贵阳市:贵州|贵阳:贵州|六盘水市:贵州|六盘水:贵州|遵义市:贵州|遵义:贵州|安顺市:贵州|安顺:贵州|毕节市:贵州|毕节:贵州|铜仁市:贵州|铜仁:贵州|黔西南布依族苗族自治州:贵州|黔西南布依族:贵州|黔东南苗族侗族自治州:贵州|黔东南苗族:贵州|黔南布依族苗族自治州:贵州|黔南布依族:贵州|昆明市:云南|昆明:云南|曲靖市:云南|曲靖:云南|玉溪市:云南|玉溪:云南|保山市:云南|保山:云南|昭通市:云南|昭通:云南|丽江市:云南|丽江:云南|普洱市:云南|普洱:云南|临沧市:云南|临沧:云南|楚雄彝族自治州:云南|楚雄:云南|红河哈尼族彝族自治州:云南|红河哈尼族:云南|文山壮族苗族自治州:云南|文山壮族:云南|西双版纳傣族自治州:云南|西双版纳:云南|大理白族自治州:云南|大理:云南|德宏傣族景颇族自治州:云南|德宏傣族:云南|怒江傈僳族自治州:云南|怒江:云南|迪庆藏族自治州:云南|迪庆:云南|拉萨市:西藏|拉萨:西藏|日喀则市:西藏|日喀则:西藏|昌都市:西藏|昌都:西藏|林芝市:西藏|林芝:西藏|山南市:西藏|山南:西藏|那曲市:西藏|那曲:西藏|阿里地区:西藏|阿里:西藏|西安市:陕西|西安:陕西|铜川市:陕西|铜川:陕西|宝鸡市:陕西|宝鸡:陕西|咸阳市:陕西|咸阳:陕西|渭南市:陕西|渭南:陕西|延安市:陕西|延安:陕西|汉中市:陕西|汉中:陕西|榆林市:陕西|榆林:陕西|安康市:陕西|安康:陕西|商洛市:陕西|商洛:陕西|兰州市:甘肃|兰州:甘肃|嘉峪关市:甘肃|嘉峪关:甘肃|金昌市:甘肃|金昌:甘肃|白银市:甘肃|白银:甘肃|天水市:甘肃|天水:甘肃|武威市:甘肃|武威:甘肃|张掖市:甘肃|张掖:甘肃|平凉市:甘肃|平凉:甘肃|酒泉市:甘肃|酒泉:甘肃|庆阳市:甘肃|庆阳:甘肃|定西市:甘肃|定西:甘肃|陇南市:甘肃|陇南:甘肃|临夏回族自治州:甘肃|临夏:甘肃|甘南藏族自治州:甘肃|甘南:甘肃|西宁市:青海|西宁:青海|海东市:青海|海东:青海|海北藏族自治州:青海|海北:青海|黄南藏族自治州:青海|黄南:青海|海南藏族自治州:青海|海南:青海|果洛藏族自治州:青海|果洛:青海|玉树藏族自治州:青海|玉树:青海|海西蒙古族藏族自治州:青海|海西蒙古族:青海|银川市:宁夏|银川:宁夏|石嘴山市:宁夏|石嘴山:宁夏|吴忠市:宁夏|吴忠:宁夏|固原市:宁夏|固原:宁夏|中卫市:宁夏|中卫:宁夏|乌鲁木齐市:新疆|乌鲁木齐:新疆|克拉玛依市:新疆|克拉玛依:新疆|吐鲁番市:新疆|吐鲁番:新疆|哈密市:新疆|哈密:新疆|昌吉回族自治州:新疆|昌吉:新疆|博尔塔拉蒙古自治州:新疆|博尔塔拉蒙古:新疆|巴音郭楞蒙古自治州:新疆|巴音郭楞蒙古:新疆|阿克苏地区:新疆|阿克苏:新疆|克孜勒苏柯尔克孜自治州:新疆|克孜勒苏柯尔克孜:新疆|喀什地区:新疆|喀什:新疆|和田地区:新疆|和田:新疆|伊犁哈萨克自治州:新疆|伊犁哈萨克:新疆|塔城地区:新疆|塔城:新疆|阿勒泰地区:新疆|阿勒泰:新疆|石河子市:新疆|石河子:新疆|阿拉尔市:新疆|阿拉尔:新疆|图木舒克市:新疆|图木舒克:新疆|五家渠市:新疆|五家渠:新疆|北屯市:新疆|北屯:新疆|铁门关市:新疆|铁门关:新疆|双河市:新疆|双河:新疆|可克达拉市:新疆|可克达拉:新疆|昆玉市:新疆|昆玉:新疆|胡杨河市:新疆|胡杨河:新疆';
 const ORIGIN_CITY_PROVINCE=(function(){const o={};ORIGIN_CITY_RAW.split('|').forEach(function(x){const i=x.indexOf(':');if(i>0)o[x.slice(0,i)]=x.slice(i+1);});return o;})();
+/* v3.16：同品种跨产区对比预设（只引用既有品牌 id，不新增/不改写数值） */
+const CROSS_REGION_PRESETS=[
+  {key:'apple_fuji',fk:'apple',label:'红富士苹果',desc:'烟台 · 洛川 · 阿克苏',ids:['yantai','luochuan','akesu']},
+  {key:'citrus_navel',fk:'citrus',label:'脐橙',desc:'赣州 · 奉节 · 秭归',ids:['gannan','fengjie','zigui']},
+  {key:'peach_honey',fk:'peach',label:'水蜜桃',desc:'阳山 · 奉化 · 龙泉驿',ids:['yangshan','fenghua','longquanyi']},
+  {key:'strawberry_hongyan',fk:'strawberry',label:'红颜草莓',desc:'丹东 · 长丰 · 建德',ids:['dandong','changfeng','jiande']},
+  {key:'kiwi_xuxiang',fk:'kiwi',label:'徐香猕猴桃',desc:'周至 · 眉县 · 西峡',ids:['zhouzhi','meixian','xixia']}
+];
+function openCrossRegion(key){
+  const p=CROSS_REGION_PRESETS.find(function(x){return x.key===key;});if(!p||!FRUITS[p.fk])return;
+  fruit=p.fk;compareSel=p.ids.slice(0,3);brandFilter='all';brandQuery='';activePersona=F().personas[0].id;resExclude=[];srcLevel='all';cultureType='all';cultureOpen='';openVariety='';
+  setView('compare');
+}
+function crossRegionHomeCardHTML(){
+  return '<div class="card" id="homeCrossRegion"><h2>同品种比产区 <small>5 组跨产区对比</small></h2><p class="origin-lead">同一品种在不同产区怎么选？把标准门槛、供应窗口与参考价带并排看。</p><div class="cross-home-grid">'
+    +CROSS_REGION_PRESETS.map(function(p){return '<button type="button" class="cross-home-item" onclick="openCrossRegion(\''+p.key+'\')"><b>'+p.label+'</b><small>'+p.desc+'</small></button>';}).join('')
+    +'</div><div class="proc-home-foot"><span>只复用已收录品牌字段，不代表该品种全部产区或具体批次实测。</span><button type="button" class="btn ghost" onclick="setView(\'compare\')">看当前品类对比 ›</button></div></div>';
+}
+function crossRegionComparePresetsHTML(){
+  const ps=CROSS_REGION_PRESETS.filter(function(p){return p.fk===fruit;});if(!ps.length)return '';
+  return '<div class="card cross-presets" id="comparePresets"><h2>同品种比产区 <small>一键带入 3 个产区</small></h2><div class="cross-home-grid">'
+    +ps.map(function(p){return '<button type="button" class="cross-home-item" onclick="openCrossRegion(\''+p.key+'\')"><b>'+p.label+'</b><small>'+p.desc+'</small></button>';}).join('')
+    +'</div><p class="proc-boundary">同一品种在不同产区的标准门槛、供应窗口与参考价带并排看；只复用已收录品牌字段，不代表该品种全部产区或具体批次实测。</p></div>';
+}
+/* v3.16：品牌所属地级市（按既有 region 文本整理；多产区品牌用、分隔） */
+const ORIGIN_BRAND_CITY={
+  'apple:luochuan':'延安','apple:yantai':'烟台','apple:akesu':'阿克苏','apple:jingning':'平凉','apple:lingbao':'三门峡','apple:huaniu':'天水','apple:qingyang':'庆阳','apple:zhaotong':'昭通','apple:yanyuan':'凉山','apple:jixian':'临汾',
+  'pear:korla':'巴音郭楞','pear:dangshan':'宿州','pear:qiuyue':'烟台、青岛','pear:huangguan':'石家庄','pear:laiyang':'烟台','pear:nanguo':'鞍山','pear:xixian':'临汾','pear:zhaoxian':'石家庄',
+  'citrus:gannan':'赣州','citrus:fengjie':'重庆','citrus:zigui':'宜昌','citrus:lianjiang':'湛江','citrus:nanfeng':'抚州','citrus:huangyan':'台州','citrus:sihui':'肇庆','citrus:wuming':'南宁',
+  'peach:pinggu':'北京','peach:yangshan':'无锡','peach:fenghua':'宁波','peach:longquanyi':'成都','peach:yanling':'株洲','peach:feicheng':'泰安','peach:fengxian':'上海','peach:lianping':'河源',
+  'grape:tlf':'吐鲁番','grape:dunhuang':'酒泉','grape:dazeshan':'青岛','grape:xiaoxian':'宿州','grape:pujiang':'金华','grape:binchuan':'大理',
+  'strawberry:dandong':'丹东','strawberry:changfeng':'合肥','strawberry:jiande':'杭州','strawberry:changping':'北京','strawberry:shuangliu':'成都','strawberry:mancheng':'保定',
+  'kiwi:zhouzhi':'西安','kiwi:meixian':'宝鸡','kiwi:cangxi':'广元','kiwi:xiuwen':'贵阳','kiwi:pujiang':'成都','kiwi:xixia':'南阳'
+};
+const ORIGIN_CITY_ALIAS={'凉山彝族自治州':'凉山','凉山州':'凉山','大理白族自治州':'大理','大理州':'大理','巴音郭楞蒙古自治州':'巴音郭楞','巴音郭楞州':'巴音郭楞'};
+function originCityShort(name){let s=String(name||'').replace(/\s+/g,'');if(!s)return '';if(ORIGIN_CITY_ALIAS[s])return ORIGIN_CITY_ALIAS[s];return s.replace(/市$/,'').replace(/地区$/,'').replace(/自治州$/,'');}
+function originBrandCities(x){const k=(x.fk||'')+':'+(x.b&&x.b.id||'');return String(ORIGIN_BRAND_CITY[k]||'').split('、').map(originCityShort).filter(Boolean);}
+function originScopeData(prov,city){
+  const all=originProvinceBrands(prov);
+  const cs=originCityShort(city);
+  if(!prov||!cs)return {scope:'province',all:all,primary:all,others:[],city:'',cityMatched:false};
+  const primary=all.filter(function(x){return originBrandCities(x).indexOf(cs)>=0;});
+  if(primary.length){
+    const others=all.filter(function(x){return primary.indexOf(x)<0;});
+    return {scope:'city',all:all,primary:primary,others:others,city:cs,cityMatched:true};
+  }
+  return {scope:'province_fallback',all:all,primary:all,others:[],city:cs,cityMatched:false};
+}
 function originProvinceOfBrand(b){const s=String(b&&b.region||'');let hit='';ORIGIN_PROVINCES.forEach(function(p){if(s.indexOf(p.s)>=0&&p.s.length>hit.length)hit=p.s;});return hit;}
 function originCoveredCounts(){const o={};Object.keys(FRUITS).forEach(function(fk){FRUITS[fk].brands.forEach(function(b){const p=originProvinceOfBrand(b);if(p)o[p]=(o[p]||0)+1;});});return o;}
 function originTopProvinces(n){const counts=originCoveredCounts();const order=ORIGIN_PROVINCES.map(function(p){return p.s;});return Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||order.indexOf(a)-order.indexOf(b);}).slice(0,n||5).map(function(s){return {s:s,n:counts[s]};});}
@@ -2305,7 +2381,8 @@ function originProvinceBrands(prov){
   return out;
 }
 function originStatusOf(b){const st=procureState(b,month);return st==='fresh'?'fresh':(st==='storage'?'storage':'');}
-function originStats(prov){const list=originProvinceBrands(prov);const cats=[];let fresh=0,storage=0;list.forEach(function(x){const st=originStatusOf(x.b);if(st==='fresh')fresh++;else if(st==='storage')storage++;if(cats.indexOf(x.fk)<0)cats.push(x.fk);});return {list:list,cats:cats,fresh:fresh,storage:storage,total:list.length};}
+function originStatsList(list){const cats=[];let fresh=0,storage=0;list.forEach(function(x){const st=originStatusOf(x.b);if(st==='fresh')fresh++;else if(st==='storage')storage++;if(cats.indexOf(x.fk)<0)cats.push(x.fk);});return {list:list,cats:cats,fresh:fresh,storage:storage,total:list.length};}
+function originStats(prov){return originStatsList(originProvinceBrands(prov));}
 function originHaversine(a,b,c,d){const R=6371,r=Math.PI/180,dLat=(c-a)*r,dLon=(d-b)*r,x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dLon/2)*Math.sin(dLon/2);return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
 function originNearestProvince(lat,lon){let best='',bd=Infinity;ORIGIN_PROVINCES.forEach(function(p){if(p.out)return;const d=originHaversine(lat,lon,p.lat,p.lon);if(d<bd){bd=d;best=p.s;}});return best;}
 function originNearestCovered(prov){const p=ORIGIN_PROV_MAP[prov];if(!p)return [];const counts=originCoveredCounts();const arr=[];Object.keys(counts).forEach(function(k){if(k===prov)return;const q=ORIGIN_PROV_MAP[k];if(!q)return;arr.push({s:k,n:counts[k],d:originHaversine(p.lat,p.lon,q.lat,q.lon)});});arr.sort(function(a,b){return a.d-b.d;});return arr.slice(0,3);}
@@ -2416,14 +2493,16 @@ function goOriginBrand(fk,id){
 }
 function copyOriginList(){
   const prov=originProvince;if(!prov){toast('请先选择地区');return;}
-  const st=originStats(prov);if(!st.total){toast('当前省份暂无可复制的产地品牌');return;}
-  const lines=['果知 · 当地产地特色｜'+prov+(originCity?' · '+originCity:''),'已收录 '+st.total+' 个产地品牌，覆盖 '+st.cats.length+' 个品类；本月鲜果 '+st.fresh+' 个、贮藏 '+st.storage+' 个。',''];
+  const sc=originScopeData(prov,originCity),st=originStatsList(sc.primary);if(!st.total){toast('当前省份暂无可复制的产地品牌');return;}
+  const sub=sc.scope==='city'?(originCity+'已收录 '+st.total+' 个产地品牌，覆盖 '+st.cats.length+' 个品类；本月鲜果 '+st.fresh+' 个、贮藏 '+st.storage+' 个。'):(sc.scope==='province_fallback'?(originCity+'暂无已收录品牌；以下为'+prov+'内已收录 '+st.total+' 个产地品牌，覆盖 '+st.cats.length+' 个品类；本月鲜果 '+st.fresh+' 个、贮藏 '+st.storage+' 个。'):('已收录 '+st.total+' 个产地品牌，覆盖 '+st.cats.length+' 个品类；本月鲜果 '+st.fresh+' 个、贮藏 '+st.storage+' 个。'));
+  const lines=['果知 · 当地产地特色｜'+prov+(originCity?' · '+originCity:''),sub,''];
   st.list.forEach(function(x,i){
     const b=x.b,s=originStatusOf(b);const stTxt=s==='fresh'?'本月鲜果':(s==='storage'?'本月贮藏':'非主供期');
     lines.push((i+1)+'. '+b.name+'（'+x.f.name+'｜'+b.region+'）');
     lines.push('   '+stTxt+'｜鲜果 '+(industryMonthsCompact(b.freshMonths)||'—')+'｜贮藏 '+(industryMonthsCompact(b.storageMonths)||'未标注')+'｜参考价 '+industryPriceBand(b));
     lines.push('   关键词：'+b.tags.slice(0,3).join('、'));
   });
+  if(sc.scope==='city'&&sc.others.length)lines.push('','同省其他产区另有 '+sc.others.length+' 个已收录品牌，可在页面查看。');
   lines.push('','说明：按已收录品牌的公开产地与供应期整理，不代表当地全部水果、具体批次、库存或授权门店；定位只用于匹配省市，不保存坐标。');
   const txt=lines.join('\n');
   const done=function(){toast('已复制当地特色清单');};
@@ -2441,9 +2520,10 @@ function originLocatorHTML(){
     +(status?'<div class="origin-status'+stCls+'" role="status">'+status+'</div>':'')
     +'<p class="proc-boundary">自动定位需浏览器授权与 HTTPS；坐标仅用于匹配所在省市（可能调用公开地理编码服务换取省市名），本产品不保存、不展示。定位失败或不在中国境内时可手动输入。产地推荐只基于已收录的 7 个品类、52 个品牌，不代表当地全部水果或附近有现货/授权门店。</p></div>';
 }
+function originItemHTML(x,extra){const b=x.b,s=originStatusOf(b);const chip=s==='fresh'?'<span class="chip fresh">本月鲜果</span>':(s==='storage'?'<span class="chip store">本月贮藏</span>':'<span class="chip">非主供期</span>');const fresh=industryMonthsCompact(b.freshMonths)||'—',stor=industryMonthsCompact(b.storageMonths)||'未标注';return '<button type="button" class="proc-item origin-item'+(extra?' '+extra:'')+'" onclick="goOriginBrand(\''+x.fk+'\',\''+b.id+'\')" aria-label="查看 '+escAttr(b.name)+' 品质卡"><span class="pe" aria-hidden="true">'+x.f.emoji+'</span><span class="pm"><span class="pn">'+escHTML(b.name)+chip+'</span><span class="ps"><span>'+escHTML(b.region)+' · '+escHTML(b.mainVariety)+'</span><span>'+escHTML(b.tags.slice(0,3).join(' · '))+'</span><span>鲜果 '+escHTML(fresh)+' · 贮藏 '+escHTML(stor)+' · 参考价 '+escHTML(industryPriceBand(b))+'</span></span></span><span class="pgo" aria-hidden="true">›</span></button>';}
 function originResultHTML(){
   const prov=originProvince;if(!prov)return '';
-  const st=originStats(prov);
+  const sc=originScopeData(prov,originCity),st=originStatsList(sc.primary);
   const label=originSource==='locate'?'自动定位':originSource==='approx'?'自动定位 · 近似匹配':originSource==='manual'?(originCity?'手动输入':(originMatchNote?'手动输入 · '+originMatchNote:'手动输入')):originSource==='chip'?'手动选择':'上次查看';
   const small=(originCity?escHTML(originCity)+' · ':'')+escHTML(label);
   let body='';
@@ -2456,25 +2536,22 @@ function originResultHTML(){
   }else{
     const tags=[];st.list.forEach(function(x){x.b.tags.forEach(function(t){if(tags.indexOf(t)<0&&tags.length<8)tags.push(t);});});
     const freshList=st.list.filter(function(x){return originStatusOf(x.b)==='fresh';});
-    const items=st.list.map(function(x){
-      const b=x.b,s=originStatusOf(b);
-      const chip=s==='fresh'?'<span class="chip fresh">本月鲜果</span>':(s==='storage'?'<span class="chip store">本月贮藏</span>':'<span class="chip">非主供期</span>');
-      const fresh=industryMonthsCompact(b.freshMonths)||'—',stor=industryMonthsCompact(b.storageMonths)||'未标注';
-      return '<button type="button" class="proc-item origin-item" onclick="goOriginBrand(\''+x.fk+'\',\''+b.id+'\')" aria-label="查看 '+escAttr(b.name)+' 品质卡"><span class="pe" aria-hidden="true">'+x.f.emoji+'</span><span class="pm"><span class="pn">'+escHTML(b.name)+chip+'</span><span class="ps"><span>'+escHTML(b.region)+' · '+escHTML(b.mainVariety)+'</span><span>'+escHTML(b.tags.slice(0,3).join(' · '))+'</span><span>鲜果 '+escHTML(fresh)+' · 贮藏 '+escHTML(stor)+' · 参考价 '+escHTML(industryPriceBand(b))+'</span></span></span><span class="pgo" aria-hidden="true">›</span></button>';
-    }).join('');
-    body='<div class="origin-summary"><div class="proc-stat"><span>已收录产地品牌</span><b>'+st.total+'<small>个</small></b></div><div class="proc-stat"><span>覆盖品类</span><b>'+st.cats.length+'<small>个</small></b></div><div class="proc-stat"><span>本月鲜果 / 贮藏</span><b>'+st.fresh+' / '+st.storage+'<small>个</small></b></div></div>'
+    const items=st.list.map(function(x){return originItemHTML(x,'');}).join('');
+    const others=sc.others.length?'<div class="origin-list-title origin-others-title"><b>'+escHTML(prov)+'内其他已收录品牌</b><small>'+sc.others.length+' 个</small></div><div class="proc-list origin-others">'+sc.others.map(function(x){return originItemHTML(x,'other');}).join('')+'</div>':'';
+    const scopeNote=sc.scope==='city'?'<div class="origin-scope-note city">已优先显示 <b>'+escHTML(originCity||sc.city)+'</b> 已收录的 <b>'+st.total+'</b> 个产地品牌；同省其他已收录产区见下方。</div>':(sc.scope==='province_fallback'?'<div class="origin-scope-note fallback">⚠️ <b>'+escHTML(originCity||sc.city)+'</b> 暂无已收录的产地品牌；下面展示的是 <b>'+escHTML(prov)+'</b> 内已收录的 <b>'+st.total+'</b> 个产地品牌，供就近参考。</div>':'');
+    body='<div class="origin-summary"><div class="proc-stat"><span>已收录产地品牌</span><b>'+st.total+'<small>个</small></b></div><div class="proc-stat"><span>覆盖品类</span><b>'+st.cats.length+'<small>个</small></b></div><div class="proc-stat"><span>本月鲜果 / 贮藏</span><b>'+st.fresh+' / '+st.storage+'<small>个</small></b></div></div>'+scopeNote
       +(freshList.length?'<div class="origin-highlight"><b>本月鲜果</b>'+freshList.map(function(x){return '<span class="chip fresh">'+x.f.emoji+' '+escHTML(x.b.name)+'</span>';}).join('')+'</div>':'<div class="origin-highlight off"><b>本月暂无已收录品牌处于鲜果期</b></div>')
-      +(tags.length?'<div class="origin-flavor"><b>当地风味关键词</b>'+tags.map(function(t){return '<span class="chip">'+escHTML(t)+'</span>';}).join('')+'</div>':'')
-      +'<div class="origin-list-title"><b>当地已收录产地品牌</b><small>按本月供应状态排序</small></div><div class="proc-list">'+items+'</div>'
+      +(tags.length?'<div class="origin-flavor"><b>当地品牌关键词</b>'+tags.map(function(t){return '<span class="chip">'+escHTML(t)+'</span>';}).join('')+'</div>':'')
+      +'<div class="origin-list-title"><b>'+(sc.scope==='city'?'同城已收录产地品牌':'当地已收录产地品牌')+'</b><small>按本月供应状态排序</small></div><div class="proc-list">'+items+'</div>'+others
       +'<div class="origin-tools"><button type="button" class="btn ghost" onclick="copyOriginList()">📋 复制当地特色清单</button></div>'
-      +'<p class="proc-boundary">按已收录品牌公开产地字段匹配到省级；排序先本月鲜果、再贮藏期、再非主供期；鲜果/贮藏期与参考价来自既有品牌档案，不代表具体批次、当前库存或官方定价。同省品牌可点开看完整品质卡。</p>';
+      +'<p class="proc-boundary">按已收录品牌公开产地字段匹配；'+(sc.scope==='city'?'已优先列出同城品牌，同省其他产区列在下方；':(sc.scope==='province_fallback'?'当前城市暂无已收录品牌，已列出全省品牌供参考；':''))+'排序先本月鲜果、再贮藏期、再非主供期；鲜果/贮藏期与参考价来自既有品牌档案，不代表具体批次、当前库存或官方定价。同省品牌可点开看完整品质卡。</p>';
   }
   return '<div class="card" id="originResult"><div class="origin-result-head"><div><div class="origin-kicker">已选地区</div><h2>'+escHTML(prov)+' <small>'+small+'</small></h2></div><button type="button" class="btn ghost origin-change" onclick="goOriginInput()">换个地区</button></div>'+body+'</div>';
 }
 function renderOrigin(){
   const covered=Object.keys(originCoveredCounts()).length;
   return '<div style="margin:14px 0"><a href="javascript:void(0)" onclick="setView(\'home\')">‹ 返回首页</a></div>'
-    +'<div class="hero"><div class="eyebrow">当地产地特色 · 📍</div><h1 style="font-size:22px">你的附近，出什么好果？</h1><p>自动定位当前所在省份，或手动输入任意省市，看当地已收录的产地品牌、本月当季与选购要点；目前覆盖 '+covered+' 个省份、52 个品牌。</p></div>'
+    +'<div class="hero"><div class="eyebrow">当地产地特色 · 📍</div><h1 style="font-size:22px">你的附近，出什么好果？</h1><p>自动定位当前所在省市，或手动输入任意省市，优先看同城已收录的产地品牌、本月当季与选购要点；目前覆盖 '+covered+' 个省份、52 个品牌。</p></div>'
     +originLocatorHTML()+originResultHTML();
 }
 function originHomeCardHTML(){
@@ -2482,7 +2559,7 @@ function originHomeCardHTML(){
   const top=originTopProvinces(5);
   const last=(originProvince&&!top.some(function(x){return x.s===originProvince;}))?'<button type="button" class="origin-chip" onclick="openOriginProvince(\''+originProvince+'\')">上次：'+escHTML(originProvince)+'</button>':'';
   return '<div class="card" id="homeOrigin"><h2>当地产地特色 <small>覆盖 '+provCount+' 个省份 · '+total+' 个产地品牌</small></h2>'
-    +'<p class="origin-lead">你所在的地区，有哪些叫得响的水果产地？自动定位当前省份，或输入任意省市，看当地已收录的产地品牌与本月当季。</p>'
+    +'<p class="origin-lead">你所在的地区，有哪些叫得响的水果产地？自动定位当前所在省市，或输入任意省市，先看同城已收录的产地品牌；同城暂无收录时给出全省参考。</p>'
     +'<div class="origin-actions"><button type="button" class="btn primary" onclick="goOriginLocate()">📍 自动定位我附近</button><button type="button" class="btn ghost" onclick="goOriginInput()">⌨️ 输入地区查特色</button></div>'
     +'<div class="origin-chips"><span class="origin-chips-label">热门产地</span>'+top.map(function(x){return '<button type="button" class="origin-chip" onclick="openOriginProvince(\''+x.s+'\')">'+x.s+' <small>'+x.n+'</small></button>';}).join('')+last+'</div>'
     +'<div class="proc-home-foot"><span>只列已收录的 7 个品类、'+total+' 个产地品牌；定位只用于匹配省市，不保存坐标。</span><button type="button" class="btn ghost" onclick="setView(\'origin\')">更多省份 ›</button></div></div>';
@@ -3335,6 +3412,7 @@ function renderCompare(){
     table='<div class="card">从上面选择 <b>2-3 个品牌</b>，这里会出现一张并排比较表：口感风格、SSC / TA / '+(F().firmLabel==='紧实'?'紧实度':'硬度')+'、价格、耐储性，全部标注来源。</div>';
   }
   return '<div class="hero"><div class="eyebrow">品牌对比 · ⚖️</div><h1 style="font-size:22px">把候选放在一起看</h1><p>选 2-3 个'+F().name+'品牌并排比较。</p></div>'
+  +crossRegionComparePresetsHTML()
   +'<div class="filter-row">'+chips+'</div>'
   +table;
 }
@@ -3408,14 +3486,15 @@ function renderHome(){
   const totalBrands=Object.keys(FRUITS).reduce(function(n,k){return n+FRUITS[k].brands.length;},0);
   const totalVarieties=Object.keys(VARIETIES).reduce(function(n,k){return n+(VARIETIES[k]?VARIETIES[k].items.length:0);},0);
   const preview=seasonFirst(F().brands).map(b=>'<div class="brand-mini" role="button" tabindex="0" aria-label="'+escAttr(b.name)+' 品质卡" onclick="goDetail(\''+b.id+'\')"><div class="n">'+b.name+'</div><div class="r">'+b.regionShort+'</div><div class="d2">'+brief(b.traits,30)+'</div><div class="g">'+(isInSeason(b)?'<span class="chip fresh">本月当季</span>':'')+'<span class="chip">'+b.tags[0]+'</span></div></div>').join('');
-  return '<div class="hero"><div class="eyebrow">GUOZHI · 果知</div><h1>懂品牌，也懂你的口味</h1><p>'+F().emoji+' '+F().name+'篇 · 产区风格与口感速览。</p></div>'
+  return '<div class="hero"><div class="hero-top"><div class="eyebrow">GUOZHI · 果知</div><button type="button" class="demo-pill" onclick="setView(\'demo\')">'+svgIcon('play')+'60 秒评审演示 ›</button></div><h1>懂品牌，也懂你的口味</h1><p>'+F().emoji+' '+F().name+'篇 · 产区风格与口感速览。</p></div>'
   +(savedProfile?'<div class="card profile-card"><h2>🧭 我的口味档案 <small>'+(sessionUser?'已存云端':'仅存本机')+'</small></h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">'+new Date(savedProfile.date).toLocaleDateString('zh-CN')+' 测过一次（'+(FRUITS[savedProfile.fruit]?FRUITS[savedProfile.fruit].name:'')+'），当时最合拍的是 <b>'+(savedProfile.top||[]).map(t=>t.name).join('、')+'</b>。</p>'+(sessionUser?'':(cloudEnabled?'<p style="font-size:12px;color:var(--ink3);margin-top:6px">☁️ <span class="link" style="font-size:12px" onclick="showAuthModal(\'login\')">登录后可同步到云端</span>，换设备不丢。</p>':'<p style="font-size:12px;color:var(--ink3);margin-top:6px">📱 测评记录只保存在本机浏览器（当前预览地址为纯静态模式，未启用云端同步）。</p>'))+'<div style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="restoreProfile()">查看上次结果</button> <button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="clearProfile()">清除</button></div></div>':'')
   +'<div class="hero-grad"><span class="big">'+F().emoji+'</span><h2>站在货架前，<br>30 秒先挑出 2-3 个候选</h2><p>只问 3 件事：买来做什么、爱什么口感、回家能放多久。按产区风格、当月供应与耐储性缩小范围；无实时价格/库存。</p><div class="cta-row"><button class="cta" onclick="setView(\'shelf\')">'+svgIcon('cart')+' 货架前 30 秒速查</button><button class="cta ghost" onclick="setView(\'mixer\')">'+svgIcon('sliders')+' 调口味看排序</button><button class="cta ghost" onclick="setView(\'quiz\')">'+svgIcon('compass')+' 6 道题测口味</button></div><div class="hero-trust"><span><b>'+totalBrands+'</b> 个区域品牌</span><span><b>'+totalVarieties+'</b> 个品种</span><span>每条数据带来源</span><span>PWA 离线可用</span></div></div>'
-  +'<div class="card" id="catOverview"><h2>七品类总览 <small>'+month+' 月 · 52 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">数字为已收录品牌 / 品种 / 当月当季品牌数；当季按公开采收期标注，不代表具体批次。</p></div>'
-  +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">当季</span></div><p>'+mi.l+'</p><div style="margin-top:10px">'+sea+'</div></div>'
   +originHomeCardHTML()
   +procureHomeCardHTML()
-  +'<div class="card"><h2>探索更多</h2><div class="entry-grid">'
+  +crossRegionHomeCardHTML()
+  +'<div class="card" id="catOverview"><h2>七品类总览 <small>'+month+' 月 · 52 品牌 / '+VCOUNT+' 品种</small></h2><div class="cat-grid">'+categoryOverviewHTML()+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">数字为已收录品牌 / 品种 / 当月当季品牌数；当季按公开采收期标注，不代表具体批次。</p></div>'
+  +'<div class="season"><div class="head"><span class="month">'+month+' 月 · '+mi.s+'</span><span class="badge">当季</span></div><p>'+mi.l+'</p><div style="margin-top:10px">'+sea+'</div></div>'
+  +'<div class="card"><details class="more-tools"><summary>探索更多 · 全部工具 <small>12 个入口</small></summary><div class="entry-grid">'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'buylist\')"><div class="left"><span class="ico">'+svgIcon('receipt')+'</span><div><div class="t">我的买前清单</div><div class="d">把候选装进一张清单（最多 3 个品牌）：参考价、价格自查、怎么挑/怎么放与 6 项核对，可保存图片、打印或复制文字'+(buyList.length?' · 已有 '+buyList.length+' 个':'')+'</div></div></div><span class="go">'+(buyList.length?'查看 '+buyList.length+'/3 ›':'去清单 ›')+'</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'mixer\')"><div class="left"><span class="ico">'+svgIcon('sliders')+'</span><div><div class="t">选果调音台</div><div class="d">拖动甜度、酸度、口感、香气、实惠 5 个滑杆，Top3 实时重排并给出理由与反事实提示</div></div></div><span class="go">去调口味 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'shelf\')"><div class="left"><span class="ico">'+svgIcon('cart')+'</span><div><div class="t">货架前 30 秒速查</div><div class="d">3 个小问题，按场景/口感/存放给出 2-3 个候选，每个都带三行结论</div></div></div><span class="go">去速查 ›</span></div>'
@@ -3428,7 +3507,7 @@ function renderHome(){
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'keep\')"><div class="left"><span class="ico">'+svgIcon('basket')+'</span><div><div class="t">存储与挑选</div><div class="d">宿舍/家庭怎么存、怎么挑好果、什么情况不能吃</div></div></div><span class="go">查看 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'culture\')"><div class="left"><span class="ico">'+svgIcon('book')+'</span><div><div class="t">十二月令·果历与文化</div><div class="d">12 个月可翻看：每月文化主卡、农谚歌谣、当月供应品牌与'+F().name+'的前世今生（史料/文学/传说分级）</div></div></div><span class="go">看看 ›</span></div>'
   +'<div class="entry" role="button" tabindex="0" onclick="setView(\'people\')"><div class="left"><span class="ico">'+svgIcon('users')+'</span><div><div class="t">按人群选果</div><div class="d">健身、控糖、孕产、老人孩子，营养信息全部标注出处</div></div></div><span class="go">选人群 ›</span></div>'
-  +'</div></div><div class="card"><h2>已收录的 '+F().brands.length+' 个区域品牌 <small>'+month+' 月当季优先</small></h2><div class="brand-mini-grid">'+preview+'</div></div>'
+  +'</div></details></div><div class="card"><h2>已收录的 '+F().brands.length+' 个区域品牌 <small>'+month+' 月当季优先</small></h2><div class="brand-mini-grid">'+preview+'</div></div>'
   +'<div class="footer-note">所有数据均标注来源与证据等级，完整出处见「数据来源」页。</div>';
 }
 function renderQuiz(){
