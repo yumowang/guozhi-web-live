@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>隐私政策 · 果知选果指南</title>
+<meta name="description" content="果知·选果指南隐私政策：不收集个人身份信息、数据只存本机、定位权限可选、无广告无追踪。">
+<meta name="theme-color" content="#bf4310">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#faf6f0;--card:#fffdf9;--ink:#2b2118;--ink2:#5c4b3c;--ink3:#8a7767;--line:#eadfce;--brand:#bf4310;--brand-soft:#fbe7dd;--green:#2f6b3a;--green-soft:#e6f2e5;--amber:#8a4b12;--amber-soft:#fbe9cf}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1612;--card:#241e18;--ink:#f4eadc;--ink2:#cbb9a6;--ink3:#9a8774;--line:#3c3127;--brand:#f08a55;--brand-soft:#4a2a1c;--green:#8fd39a;--green-soft:#223b27;--amber:#f0b26a;--amber-soft:#432f18}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}
+header{padding:16px 18px 6px;max-width:780px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);text-decoration:none;font-size:16px}
+.brand img{width:32px;height:32px;border-radius:9px}
+.back{font-size:13px;color:var(--brand);text-decoration:none;font-weight:700}
+main{max-width:780px;margin:0 auto;padding:4px 18px 30px}
+h1{font-size:25px;line-height:1.4;margin:12px 0 4px}
+.sub{color:var(--ink3);font-size:12.5px;margin-bottom:18px}
+h2{font-size:17px;margin:26px 0 8px}
+p,li{color:var(--ink2);font-size:14px}
+ul{padding-left:20px;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(60,35,10,.04)}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:520px){.summary{grid-template-columns:1fr}h1{font-size:22px}}
+.s-item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;color:var(--ink);font-weight:700}
+.s-item small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px;margin-top:2px}
+a{color:var(--brand)}
+footer{max-width:780px;margin:0 auto;padding:0 18px 34px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;color:var(--ink3);font-size:12px}
+footer a{color:var(--ink2)}
+@media print{header .back,footer{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body data-page="privacy">
+<header>
+  <a class="brand" href="./"><img src="icon.svg" alt=""><span>果知 · 选果指南</span></a>
+  <a class="back" href="./">← 返回应用</a>
+</header>
+<main>
+  <h1>隐私政策与数据安全说明</h1>
+  <p class="sub">版本 v3.31 · 生效日期 2026-12-30 · 适用产品：果知 · 选果指南（PWA 网页应用）</p>
+
+  <div class="card">
+    <strong>一页看懂</strong>
+    <div class="summary">
+      <div class="s-item">不收集个人身份信息<small>无需注册或登录，不收集姓名、手机号、邮箱、通讯录、设备标识</small></div>
+      <div class="s-item">数据只存本机<small>口味档案、测评历史、收藏与买前清单保存在当前浏览器</small></div>
+      <div class="s-item">定位权限可选<small>仅点击「定位当地」时请求，可拒绝或改为手动输入</small></div>
+      <div class="s-item">无广告、无追踪<small>不接入第三方统计、广告或社交 SDK，不做用户画像</small></div>
+    </div>
+  </div>
+
+  <h2>1. 我们收集哪些信息</h2>
+  <p>果知是纯前端静态应用，没有自建后端服务器，也不要求注册账号。我们<strong>不收集</strong>可识别你个人身份的信息（如姓名、手机号、邮箱、通讯录、照片、设备唯一标识）。</p>
+  <p>你在本机产生的以下内容仅保存在当前浏览器（localStorage），不会上传给我们：</p>
+  <ul>
+    <li>口味测试答案、口味档案与最多 20 条测评历史；</li>
+    <li>品牌收藏、买前清单与对比选择；</li>
+    <li>你手动输入或定位后匹配到的所在省市名称；</li>
+    <li>主题偏好等界面设置。</li>
+  </ul>
+
+  <h2>2. 定位权限与反地理编码</h2>
+  <p>「产地特色」中的自动定位是<strong>可选功能</strong>，只有你主动点击「定位当地」时才会调用浏览器定位权限，默认只取大致位置、不要求高精度。为了把坐标换算成省市名称，坐标会发送给第三方反地理编码服务 <strong>BigDataCloud</strong>（<code>api.bigdatacloud.net</code>）处理一次；本应用不保存坐标，只在本机保存换算得到的省市名称。若反地理编码服务不可用，会用本地省份边界做近似匹配；你拒绝定位、定位失败或在国内境外时，都可以手动输入省市，其他功能不受影响。</p>
+
+  <h2>3. 我们如何使用数据</h2>
+  <p>上述本机数据只用于在浏览器内展示你的档案、收藏、清单与本地化产地内容，不用于广告推送、用户画像或出售给第三方。应用内「本机档案」支持导出为 JSON 备份与重新导入，导出文件由你自行保管。</p>
+
+  <h2>4. 数据保存、删除与安全</h2>
+  <ul>
+    <li><strong>保存位置：</strong>数据保存在你当前使用的浏览器站点数据中；应用可能请求浏览器「持久存储」权限，以减少空间紧张时被自动清理的概率。</li>
+    <li><strong>删除方式：</strong>在「本机档案」清空测评历史或清单，或在浏览器设置中清除本站点数据；卸载/移除应用后浏览器也可能清除站点数据。</li>
+    <li><strong>离线缓存：</strong>Service Worker 会缓存应用页面、图标与数据文件，以便离线查看；缓存不含个人身份信息，清除站点数据时一并清除。</li>
+    <li><strong>无云端账号：</strong>GitHub Pages 纯静态公开版不启用账号登录与云同步；仅本机开发调试环境保留内部调试通道，不属于公开版服务。</li>
+  </ul>
+
+  <h2>5. 第三方服务与外部链接</h2>
+  <p>公开版不嵌入第三方统计、广告或社交 SDK；字体、图标、脚本随应用本地提供。以下情形会访问外部服务：</p>
+  <ul>
+    <li>你主动点击「定位当地」时的 BigDataCloud 反地理编码；</li>
+    <li>你主动点击官方来源外链时（如国家知识产权局、农业农村部、标准全文公开系统等，受对应网站隐私政策约束）；</li>
+    <li>你主动点击反馈入口时打开 GitHub Issues（受 GitHub 隐私声明约束）。</li>
+  </ul>
+  <p>应用内容本身不加载远程图片、远程字体或广告脚本；页面底部的版本号与来源页外链均不自动请求。</p>
+
+  <h2>6. 未成年人保护</h2>
+  <p>本应用不面向儿童定向收集信息，也不保存任何个人身份信息与精确位置记录；如监护人发现异常，可通过下方反馈渠道联系处理。</p>
+
+  <h2>7. 政策更新与联系方式</h2>
+  <p>本政策随应用版本更新；重大变更会在应用内「应用信息与隐私」页说明。对隐私、数据或内容有疑问，可通过 <a href="https://github.com/yumowang/guozhi-web-live/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈，或在应用内复制纠错模板发给维护者。</p>
+
+  <div class="card">
+    <strong>应用信息摘要</strong>
+    <p style="margin:6px 0 0">应用名称：果知 · 选果指南　版本：v3.31　运行方式：PWA 网页应用（可安装到桌面/主屏幕）<br>数据边界：11 大品类 · 76 个区域品牌 · 145 个品种 · 110 条文化；价格参考非实时报价，品牌数据均标注来源与证据等级。</p>
+  </div>
+</main>
+<footer>
+  <a href="./">返回果知应用</a><span>·</span><a href="./#/about">应用信息与隐私</a><span>·</span><span>v3.31</span>
+</footer>
+</body>
+</html>

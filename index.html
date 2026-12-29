@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" data-page-node-id="BoecUQl7mfkqUJIsBe8err">
 <title>果知 · 区域品牌选果指南</title>
 <meta name="theme-color" content="#bf4310" data-page-node-id="ZETEErajxoT4vVuM4eSTqc">
+<meta name="application-name" content="果知">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="果知 · 选果指南：把产区品牌、地理标志、供应窗口与参考价带翻译成看得懂的选购结论；覆盖苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃、樱桃、荔枝、西瓜、芒果 11 大品类 10/8/8/8/6/6/6/6/6/6/6 共 76 个区域品牌，附 145 个品种科普、6 道题测口味、跨产区决策摘要、本机买前清单与可核验来源。">
 <meta property="og:title" content="果知 · 区域品牌选果指南">
 <meta property="og:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃/樱桃/荔枝/西瓜/芒果产区品牌；76 个品牌 + 145 个品种全局搜索，数据均标注来源与证据等级。">
@@ -1259,9 +1261,43 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
   .src-list>details.src-item summary{line-height:1.55}
 }
 
+
+/* ===== v3.31 应用商店上架标准：应用信息 / 无障碍 / 离线提示 / 全局页脚 ===== */
+.skip-link{position:fixed;left:12px;top:-90px;z-index:3000;background:var(--brand);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;border:0;cursor:pointer;box-shadow:var(--shadow-lg);transition:top .15s}
+.skip-link:focus{top:10px}
+.net-bar{display:none;align-items:center;justify-content:center;gap:8px;padding:7px 12px;background:#8a4b12;color:#fff;font-size:12.5px;line-height:1.5;text-align:center}
+.net-bar.on{display:flex}
+.app-foot{max-width:680px;margin:0 auto;padding:10px 16px 26px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;color:var(--ink3);font-size:11.5px;line-height:1.8}
+.app-foot a,.app-foot .foot-link{color:var(--ink2);text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.app-foot .sep{opacity:.55}
+[data-theme="dark"] .net-bar{background:#7a3e0e}
+@media print{.skip-link,.net-bar,.app-foot{display:none!important}}
+@media (min-width:1024px){.app-foot{max-width:1120px;padding:12px 28px 30px}}
+.app-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.app-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--green-soft);color:var(--green);font-size:11.5px;font-weight:700;white-space:nowrap}
+.app-badge.warn{background:var(--amber-soft);color:var(--amber)}
+.app-badge.neutral{background:var(--brand-soft);color:var(--brand)}
+.app-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:420px){.app-meta-grid{grid-template-columns:1fr}}
+.app-meta-item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.app-meta-item b{display:block;font-size:11px;color:var(--ink3);font-weight:600}
+.app-meta-item span{display:block;font-size:13px;color:var(--ink);font-weight:700;margin-top:2px;word-break:break-word}
+.app-safety-list{display:grid;gap:8px;margin-top:10px}
+.app-safety-item{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.app-safety-item .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--green-soft);color:var(--green);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-top:1px}
+.app-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.app-actions .btn{padding:8px 14px;font-size:12.5px;text-decoration:none}
+.app-release{display:grid;gap:10px;margin-top:10px}
+.app-release-item{border-left:3px solid var(--brand-soft);padding-left:11px}
+.app-release-item b{font-size:13px}
+.app-release-item small{color:var(--ink3);font-size:11px;margin-left:6px}
+.app-release-item p{font-size:12.5px;color:var(--ink2);margin-top:3px;line-height:1.65}
+[data-theme="dark"] .app-meta-item{background:#241e18;border-color:#3c3127}
+@media print{.app-foot,.net-bar,.skip-link{display:none!important}}
 </style>
 </head>
 <body data-fruit="apple" data-page-node-id="vsp7kkd2GzAKdpvs1ZA7bi">
+<button type="button" class="skip-link" onclick="focusMain()">跳到主要内容</button>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.8 9.7V20.5h12.4V9.7"/><path d="M9.7 20.5v-5.8h4.6v5.8"/></symbol>
   <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/></symbol>
@@ -1283,7 +1319,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.30</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.31</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1307,7 +1343,9 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
   </div>
   <nav class="tabs" id="tabs" aria-label="主导航" data-page-node-id="g6NXOWahS66wp2DH97roC6"></nav>
 </header>
-<div class="wrap" id="app" data-page-node-id="0j9MXvck66V7OyHvm2mEzK"></div>
+<div id="netBar" class="net-bar" role="status" aria-live="polite"></div>
+<main class="wrap" id="app" tabindex="-1" data-page-node-id="0j9MXvck66V7OyHvm2mEzK"></main>
+<footer class="app-foot" aria-label="应用信息"><span>果知 · 选果指南 <span>v3.31</span></span><span class="sep">·</span><a href="#/about">关于与隐私</a><a href="privacy.html" target="_blank" rel="noopener">隐私政策</a><button type="button" class="foot-link" onclick="installApp()">安装应用</button><span class="sep">·</span><span>仅本机数据 · 无广告无追踪</span></footer>
 <script>
 /* 云 SDK 已锁定 0.1.4 稳定版（原为 @dev，2026-12-22 改）；升级前请先确认登录与云端读写回归通过 */
 /* ================= 云服务（WorkBuddy 云：账号登录 + 数据保存） ================= */
@@ -1343,7 +1381,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示复核，不自动写入未经核对的数值。 */
 const DATA_META={
-  version:'v3.30',
+  version:'v3.31',
   verifiedAt:'2026-12-29',
   cultureVerifiedAt:'2026-12-29',
   toolsVerifiedAt:'2026-12-26',
@@ -1361,6 +1399,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-30',ver:'v3.31',scope:'应用商店上架标准升级（应用信息/隐私/安装更新/离线/无障碍）',target:'manifest.json 元数据与 launch_handler；#/about 应用信息与隐私页；privacy.html 独立隐私政策页；全局页脚与跳到主要内容；离线状态条与 Service Worker 回退；持久存储/检查更新入口；sw缓存 guozhi-v54→v55',change:'仅做应用上架与运行体验层升级，不改任何品牌、品种、文化、价格、来源、统计口径与推荐算法：① manifest 补 id/dir/orientation/display_override/prefer_related_applications/launch_handler，截图 label 升 v3.31；② 新增 #/about 应用信息与隐私页（版本/运行方式/离线缓存/安装按钮/检查更新/持久存储/隐私与数据安全/版本更新/反馈支持），不新增顶部 tab（保持 8 个）；③ 新增独立 privacy.html 隐私政策页，说明不收集身份信息、定位与 BigDataCloud 反地理编码、本机存储与导出删除、无广告追踪、云端未启用；④ 全站增加全局页脚（关于与隐私/隐私政策/安装应用）与跳到主要内容按钮，导航激活项补 aria-current=page；⑤ 新增离线状态条、Service Worker 单资源容错预缓存与页面导航 3.5s 超时回退/离线兜底页；⑥ 新增持久存储申请与检查更新入口；版本 v3.31、缓存 guozhi-v55、台账 35→36 行；重制 og-image 与 wide/mobile 首页截图；更新说明书、域名清单、巡检说明、应用上架说明与 Obsidian/桌面/工作台同步。',basis:'仅改展示层、manifest、Service Worker 缓存策略与隐私/应用信息文案：所有品牌/品种/文化/来源数据与 A233/B61/C0=294、聚合 A259/B78/C1=338 不变；11 品类 / 76 品牌 / 145 品种 / 110 文化 / 9 预设不变；无新增顶部 tab、无后端、无第三方统计/广告；定位仅在用户主动点击时请求。'},
   {date:'2026-12-30',ver:'v3.30',scope:'界面与响应式设计升级（桌面二级页工作台）',target:'货架速查 .shelf-stage/.shelf-opts/.shelf-result-grid；品牌卡列表 .brand-grid；品牌对比 .cmp-visual-row；60 秒演示 .demo-route-grid；数据来源 .src-list；sw缓存 guozhi-v53→v54；OG 与 wide/mobile 首页截图',change:'仅调整 >=1024px 桌面端二级页展示层与布局，不改任何品牌、品种、文化、价格、来源、统计口径、文案、功能与手机/平板布局：① 货架速查步骤 1–3 改为左 4 栏说明（吸顶）+右 8 栏答题卡，场景/口味/存放选项卡桌面 2 列（奇数末项通栏）；结果态改为左说明+右摘要+下方 3 列候选结果卡，操作按钮在卡片底部对齐；② 品牌卡页卡片包入 .brand-grid 桌面 2 列等宽，note 留在网格外，页脚「收藏/加入对比」对齐底部；③ 品牌对比选中 2–3 个品牌时雷达图与 3 张关键卡并排（左 300px 雷达+右三卡）；④ 60 秒演示的「演示路线」与「演示要点」包入 .demo-route-grid，桌面左 8 栏路线+右 4 栏要点吸顶；⑤ 数据来源页 #brandSources 与 #sourceList 的折叠条目包入 .src-list，桌面双列排布（展开详情保持列内不跨列）；版本 v3.30、缓存 guozhi-v54、台账 34→35 行；重制 og-image 与 wide/mobile 首页截图；更新说明书、域名切换清单、巡检说明、设计记录与 Obsidian/桌面/工作台同步。',basis:'仅改 CSS 媒体查询、容器包装与类名：所有 id、onclick、文案、数据字段、来源统计、11 品类 / 76 品牌 / 145 品种 / 110 条文化口径与既有台账记录不变；无新增数据、无新增顶部 tab、无后端。'},
   {date:'2026-12-29',ver:'v3.29',scope:'界面与响应式设计升级（桌面宽屏工作台 + 首页双栏布局）',target:'header.top / nav.tabs / .wrap 桌面宽度；首页 .home-dash 12 栏网格与 Hero/场景卡/品类总览/月历/工具/品牌卡片重排；桌面版首页截图与 OG；sw缓存 guozhi-v52→v53',change:'仅调整展示层与响应式布局，不改任何品牌、品种、文化、价格、来源或统计口径。桌面端（≥1024px）内容宽度由 680px 扩至 1120px：顶部搜索/主题/档案栏、11 品类切换（11 列单行）与 8 个主导航（8 列单行）对齐到同一内容宽度；首页改为 12 栏工作台网格——首行左 5 栏为编辑式标题卡（「懂品牌，也懂你的口味」桌面分两行）、右 7 栏为主 CTA 卡；第二行「当地产地特色」「本月采购月历」「同品种比产区」三张决策入口卡等宽 4 栏并底部对齐；随后「11 品类总览」改为 4 列卡阵、「12 月 · 大雪 · 冬至」当季品牌改为双列、「全部工具」改为 3 列 12 入口、已收录品牌预览改为 4 列；手机与平板（<1024px）布局与信息顺序保持原样，仅移动端不显示桌面换行。首页 DOM 增加 .home-dash 包装与 .home-tools/.home-brands 语义类，profile-card 在 DOM 中移到 hero-grad 之后，全部 id、onclick、文本与数据字段不变。版本 v3.29、缓存 guozhi-v53、台账 33→34 行；重制 og-image 与 wide/mobile 首页截图；更新说明书、域名切换清单、巡检说明、设计记录与 Obsidian/桌面/工作台同步。',basis:'仅改 CSS 媒体查询与 renderHome 的容器包装/类名/顺序：所有功能入口、数据字段、事件函数、来源统计与 11/76/145/110/33（升版后 34）口径不变；桌面验收基于 1440×900 与 1024×768 视口，移动端继续跑 360/390×844 全量回归；无新增数据、无新增顶部 tab、无后端。'},
   {date:'2026-12-29',ver:'v3.28',scope:'全站待核口径收尾与营养/文化来源校准（梨·柑橘·桃·西瓜）',target:'DATA_META / 来源页图例/筛选/方法说明 / 梨·柑橘·桃·西瓜营养与梨文化条目 / 推荐页脚 / 桃边界说明；sw缓存 guozhi-v51→v52',change:'① 全站来源页与说明文案收尾：C 级由“待核实”统一改称“线索参考（未取得原文或不参与评分）”，筛选按钮/图例/方法说明/推荐页脚/自动巡检 policy 中不再出现“待核实/未核实”等占位措辞；历史 DATA_CHANGE_LEDGER 保留不改。② 梨“百果之宗”：按《宋书·张邵传》原文改写为张敷答宋文帝“梨为百果之宗，查何可比”，来源由“科普媒体引述、原文待核”升级为《宋书·张邵传》（并注《南史·张邵传》亦载）；“一梨润三秋”来源改为传统食养文献+现代证据有限边界。③ 梨营养：膳食纤维 3.1g/100g 改引科普中国 2026-07-06 转引《中国食物成分表 标准版（第6版/第一册）》（B 级）；山梨糖醇改为“暂无权威量化值”+C 级线索说明。④ 柑橘 β-隐黄质：删除未证实的“温州蜜柑 1800、南丰蜜柑 861 μg/100g”，改用《食品与发酵工业》2019 年 34 个宽皮柑橘样品：果肉平均 8.44 mg/kg 鲜重（约 844 μg/100g）、南丰蜜桔 11.16 mg/kg（约 1116 μg/100g）、温州蜜柑 8.92–14.29 mg/kg（约 892–1429 μg/100g）；蜜橘纤维 1.4g 来源去掉待核措辞并标 B 级。⑤ 桃 GI：日期由 2026-04-20 更正为 2026-07-23（东莞市卫健局原文页），GI 28 与 200g GL 6 为科普转引，GL 3.1/100g 并列 WS/T 601—2018 附录 A 级依据；桃纤维 0.6/1.2g 来源去掉待核措辞。⑥ 西瓜瓜氨酸约 200mg/100g 来源去掉待核措辞并注明品种部位差异；同步更新梨/柑橘/桃来源页摘要与桃边界说明。未新增品类/品牌/品种数量。',basis:'《宋书·张邵传》《南史·张邵传》原文（识典古籍 https://www.shidianguji.com/mid-page/7470643945031548979 、https://www.shidianguji.com/zh/mid-page/7459880492688457779）；科普中国 2026-07-06 转引《中国食物成分表 标准版（第6版/第一册）》（https://piyao.kepuchina.cn/h5/rumordetail?id=bXow）；《食品与发酵工业》2019《我国主要宽皮柑橘品种中类胡萝卜素物质的检测及差异性分析》（http://sf1970.cnif.cn/fileup/0253-990X/HTML/2019-21-250.shtml）；东莞市卫生健康局 2026-07-23《夏日抗炎好物!稳血糖、控体重、益肠道》（http://dghb.dg.gov.cn/zsjg/dzsjbyfkzzx/jkzt/mxbfz/content/post_4564846.html）；国家卫生健康委 WS/T 601—2018 附录 GL 表（https://www.nhc.gov.cn/wjw/yingyang/201805/aa6da5f40b1947cc975e30327551fae9/files/1739783529477_71826.pdf）；西瓜瓜氨酸沿用科普中国/腾讯医典及政务科普转载（B 级）。'},
@@ -1414,6 +1453,13 @@ const METHOD_REFS=[
    - 官方查询入口只链接公开官网，本站不抓取、不伪造实时价格/库存/批次检测；
    - 速查规则只复用既有的 bestFor / profile / freshMonths / storageMonths / cap。 */
 const FEEDBACK_REPO='yumowang/guozhi-web-live';
+const APP_CACHE='guozhi-v55';
+const APP_RELEASES=[
+  {ver:'v3.31',date:'2026-12-30',title:'应用信息与隐私、安装与离线体验升级',points:['新增「应用信息与隐私」页与独立隐私政策页，集中说明权限、数据保存与反馈渠道','安装、检查更新、持久存储集中到应用信息页，离线状态更清楚、离线回退更稳','新增跳到主要内容、导航当前页标记等无障碍细节']},
+  {ver:'v3.30',date:'2026-12-30',title:'桌面二级页工作台',points:['桌面端货架速查、品牌卡、品牌对比、60 秒演示与数据来源改为多栏布局','来源页双列后页高降低约 42.6%，手机端布局保持']},
+  {ver:'v3.29',date:'2026-12-29',title:'桌面宽屏与首页双栏',points:['桌面端内容区扩展到 1120px，首页改为 12 栏工作台','手机端保持原布局与信息顺序']},
+  {ver:'v3.28',date:'2026-12-29',title:'信息校准与边界说明',points:['梨、柑橘、桃、西瓜营养与文化来源校准，C 级统一标为线索参考','边界与口径说明更清楚']}
+];
 const OFFICIAL_QUERIES=[
   {t:'地理标志产品检索（国家知识产权局）',url:'https://ggfw.cnipa.gov.cn/dlbzsq/dbQuery'},
   {t:'地理标志专用标志使用企业检索',url:'https://ggfw.cnipa.gov.cn/dlbzsq/zybzqyQuery'},
@@ -3335,7 +3381,7 @@ function originHomeCardHTML(){
     +'<div class="proc-home-foot"><span>只列已收录的 '+CATCOUNT+' 个品类、'+total+' 个产地品牌；定位只用于匹配省市，不保存坐标。</span><button type="button" class="btn ghost" onclick="setView(\'origin\')">更多省份 ›</button></div></div>';
 }
 /* ================= 应用状态与渲染 ================= */
-let view='home',month=new Date().getMonth()+1,answers={},quizStep=0,cataSel=[],brandFilter='all',brandQuery='',globalQuery='',activePersona='fitness',cultureType='all',cultureOpen='',qPro=false,compareSel=[],keepMode='official',keepScene='home',quizResumed=false,resExclude=[],srcLevel='all',deferredInstallPrompt=null,shelfStep=1,shelfAns={scene:'',taste:'',store:''},procureMonth=month,procureCat='all',procureStatus='all';
+let view='home',month=new Date().getMonth()+1,answers={},quizStep=0,cataSel=[],brandFilter='all',brandQuery='',globalQuery='',activePersona='fitness',cultureType='all',cultureOpen='',qPro=false,compareSel=[],keepMode='official',keepScene='home',quizResumed=false,resExclude=[],srcLevel='all',deferredInstallPrompt=null,persistState='unknown',shelfStep=1,shelfAns={scene:'',taste:'',store:''},procureMonth=month,procureCat='all',procureStatus='all';
 /* v3.15：产地特色状态（只存省市名与来源，不存坐标） */
 let originProvince='',originCity='',originSource='',originMatchNote='',originLocStatus='',originErr='',originQuery='',originReqId=0;
 (function(){try{const d=JSON.parse(localStorage.getItem(ORIGIN_STORAGE_KEY)||'null');if(d&&d.province&&ORIGIN_PROV_MAP[d.province]){originProvince=d.province;originCity=d.city||'';originSource=d.source||'saved';}}catch(e){}})();
@@ -3400,7 +3446,7 @@ function restoreQuizDraft(d){answers=d.answers||{};quizStep=d.quizStep||0;cataSe
 function resetQuizState(){answers={};quizStep=0;cataSel=[];qPro=false;quizResumed=false;}
 function restartQuiz(){clearQuizDraft();resetQuizState();resExclude=[];setView('quiz');}
 /* Hash 路由：#/brand/luochuan 等，支持刷新、后退与深链分享 */
-const HASH_VIEWS=['home','quiz','brands','varieties','procure','origin','compare','culture','people','keep','sources','account','search','shelf','demo','mixer','buylist'];
+const HASH_VIEWS=['home','quiz','brands','varieties','procure','origin','compare','culture','people','keep','sources','account','about','search','shelf','demo','mixer','buylist'];
 function setHash(h){try{if(location.hash!==h)location.hash=h;}catch(e){}}
 function applyHash(){
   let raw='';try{raw=decodeURIComponent((location.hash||'').replace(/^#\/?/,''));}catch(e){raw=(location.hash||'').replace(/^#\/?/,'');}
@@ -5395,7 +5441,7 @@ function installApp(){
       p.prompt();
       if(p.userChoice&&p.userChoice.then)p.userChoice.then(function(c){toast(c&&c.outcome==='accepted'?'已开始安装，完成后桌面 / 主屏会出现「果知」图标':'已取消安装');});
     }catch(e){toast('安装提示暂不可用，请按下方手动步骤操作');}
-    try{if(view==='account')render();}catch(e){}
+    try{if(view==='account'||view==='about')render();}catch(e){}
     return;
   }
   toast('当前浏览器未弹出安装提示，请按下方手动步骤安装');
@@ -5410,11 +5456,13 @@ function renderAccount(){
   const hist=hl.map((h,i)=>{const dt=new Date(h.date),dstr=isNaN(dt.getTime())?'时间未知':dt.toLocaleString('zh-CN');return '<div class="season-item clickable hist-row" role="button" tabindex="0" aria-label="回看这次测评结果" onclick="openHistory('+i+')"><div><b style="color:var(--ink)">'+dstr+'</b><div class="w">'+(FRUITS[h.fruit]?FRUITS[h.fruit].name:'')+' · '+(h.top||[]).map(t=>t.name).join('、')+'</div></div><span class="hist-go">回看 ›</span></div>';}).join('')||'<p style="font-size:13px;color:var(--ink3)">还没有测试记录，去测一次吧。</p>';
   const prof=savedProfile?'<div class="card profile-card"><h2>🧭 我的口味档案</h2><p style="font-size:13px;color:var(--ink2);margin-top:8px">最近一次测试：'+new Date(savedProfile.date).toLocaleDateString('zh-CN')+'（'+(FRUITS[savedProfile.fruit]?FRUITS[savedProfile.fruit].name:'')+'），最合拍：<b>'+(savedProfile.top||[]).map(t=>t.name).join('、')+'</b></p><div style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="restoreProfile()">查看结果</button> <button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="clearProfile()">清除档案</button></div></div>':'<div class="card">还没有口味档案，测一次就会自动保存到这里。</div>';
   const installCard=installCardHTML();
+  const aboutCard='<div class="card"><h2>应用信息与隐私 <small>版本 · 权限 · 安装更新</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:8px">查看应用版本、数据安全说明、隐私政策，以及安装到桌面、检查更新与持久存储入口。</p><div class="app-actions"><button class="btn ghost" onclick="setView(\'about\')">打开应用信息与隐私</button></div></div>';
   if(!u){
     return '<div class="hero"><div class="eyebrow">我的档案 · 👤 本机</div><h1 style="font-size:24px">本机口味档案</h1><p>当前是纯静态预览地址，账号登录与云端同步未开启；口味档案和最近 20 条测评历史保存在这台设备的浏览器里，换设备或清理浏览器数据会丢失。</p></div>'
     +prof
     +'<div class="card"><h2>本机测评历史 <small>'+hl.length+' 条</small></h2><div style="margin-top:8px">'+hist+'</div><p style="font-size:11.5px;color:var(--ink3);margin-top:10px">历史记录只保存在本机浏览器（最多 20 条）。</p></div>'
     +installCard
+    +aboutCard
     +'<div class="card"><h2>备份与迁移 <small>导出 / 导入</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:8px">把本机的口味档案、测评历史和收藏导出成一个 JSON 文件；换设备或清理浏览器前先导出，在新设备上导入即可恢复。备份只在本机读写，不上传云端。</p><div class="detail-actions" style="margin-top:10px"><button class="btn primary" style="padding:9px 18px;font-size:13px" onclick="exportBackup()">⬇️ 导出备份</button><button class="btn ghost" style="padding:9px 18px;font-size:13px" onclick="document.getElementById(\'importFile\').click()">⬆️ 导入备份</button><input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></div><p style="font-size:11.5px;color:var(--ink3);margin-top:8px">导入会覆盖本机当前的档案、历史与收藏；文件只含答案摘要、推荐品牌 id 与收藏品牌 id。</p></div>'
     +'<div class="quiz-nav" style="margin-top:16px"><button class="btn ghost" onclick="restartQuiz()">再测一次</button><button class="btn ghost" onclick="setView(\'home\')">回首页</button></div>';
   }
@@ -5422,13 +5470,78 @@ function renderAccount(){
   +prof
   +'<div class="card"><h2>口味测试历史 <small>'+hl.length+' 条</small></h2><div style="margin-top:8px">'+hist+'</div></div>'
   +installCard
+  +aboutCard
   +'<div class="quiz-nav" style="margin-top:16px"><button class="btn ghost" onclick="restartQuiz()">再测一次</button><button class="btn ghost" onclick="exportBackup()">⬇️ 导出本机备份</button><button class="btn ghost" onclick="logout()">退出登录</button></div>';
 }
-const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,procure:renderProcure,origin:renderOrigin,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer,buylist:renderBuyList};
+
+/* ===== v3.31 应用信息与隐私页（不新增顶部 tab，入口在页脚与本机档案） ===== */
+function focusMain(){const m=document.getElementById('app');if(m){try{m.focus({preventScroll:false});}catch(e){try{m.focus();}catch(err){}}}}
+function persistLabel(st){return st==='granted'?'已开启持久存储':(st==='unsupported'?'浏览器不支持申请':'未开启（建议定期导出备份）');}
+async function refreshPersistState(){
+  let st='unsupported';
+  try{if(typeof navigator!=='undefined'&&navigator.storage&&navigator.storage.persisted){st=(await navigator.storage.persisted())?'granted':'default';}}catch(e){st='unsupported';}
+  persistState=st;
+  const el=document.getElementById('persistStatus');
+  if(el){el.textContent=persistLabel(st);el.className='app-badge '+(st==='granted'?'':(st==='unsupported'?'neutral':'warn'));}
+  return st;
+}
+async function requestPersistStorage(){
+  if(typeof navigator==='undefined'||!navigator.storage||typeof navigator.storage.persist!=='function'){toast('当前浏览器不支持持久存储申请，建议定期导出备份');return;}
+  try{
+    const ok=await navigator.storage.persist();
+    persistState=ok?'granted':'denied';
+    toast(ok?'已启用持久存储：浏览器在空间紧张时优先保留本机档案':'浏览器暂未授予持久存储，建议定期导出备份');
+    await refreshPersistState();
+  }catch(e){toast('持久存储申请失败，请继续使用导出备份');}
+}
+function checkAppUpdate(){
+  if(!swReg||typeof swReg.update!=='function'){toast('当前浏览器不支持在线检查更新');return;}
+  toast('正在检查更新…');
+  swReg.update().then(function(){
+    if(swReg.waiting||swWaitingWorker){if(swReg.waiting)swWaitingWorker=swReg.waiting;showSwUpdateBar();toast('发现新版本，请点「立即更新」');}
+    else toast('已检查更新：当前已是最新版本');
+  }).catch(function(){toast('检查更新失败，请稍后重试');});
+}
+function updateNetBar(){
+  const bar=document.getElementById('netBar');if(!bar)return;
+  const off=typeof navigator!=='undefined'&&navigator.onLine===false;
+  bar.classList.toggle('on',off);
+  bar.textContent=off?'当前离线：已缓存的页面与数据仍可查看，外链与定位暂不可用':'';
+}
+function renderAbout(){
+  const online=typeof navigator==='undefined'||navigator.onLine!==false;
+  const stand=isStandaloneApp();
+  const swReady=!!(typeof navigator!=='undefined'&&navigator.serviceWorker&&navigator.serviceWorker.controller);
+  const ver=DATA_META.version;
+  const item=(k,v)=>'<div class="app-meta-item"><b>'+k+'</b><span>'+v+'</span></div>';
+  const safety=(t,x)=>'<div class="app-safety-item"><span class="dot">✓</span><div><b>'+t+'</b>：'+x+'</div></div>';
+  const releases=APP_RELEASES.map(r=>'<div class="app-release-item"><b>'+r.ver+' · '+escHTML(r.title)+'</b><small>'+r.date+'</small><p>'+r.points.map(p=>'· '+escHTML(p)).join('<br>')+'</p></div>').join('');
+  const hero='<div class="hero"><div class="eyebrow">应用信息 · 关于果知</div><h1 style="font-size:24px">装在口袋里的选果指南</h1><p>果知把区域公用品牌的品质卡、供应窗口、价格参考与可核验来源，整理成买果前看得懂的结论。下面是版本、数据安全、安装与更新说明。</p></div>';
+  const appCard='<div class="card"><div class="app-card-head"><h2 style="margin:0">应用信息</h2><span class="app-badge '+(online?'':'warn')+'">'+(online?'在线可用':'离线模式')+'</span></div>'
+    +'<div class="app-meta-grid">'+item('版本',ver)+item('更新日期','2026-12-30')+item('运行方式',stand?'独立应用窗口':'浏览器 · 可安装 PWA')+item('离线缓存',swReady?'已接管 · '+APP_CACHE:'首次加载后自动启用')+'</div>'
+    +'<p style="font-size:12px;color:var(--ink3);margin-top:9px">数据覆盖 11 大品类 · 76 个区域品牌 · 145 个品种 · 110 条文化；品牌数据均标注来源与证据等级，价格参考非实时报价。</p>'
+    +'<div class="app-actions"><button class="btn primary" id="aboutInstallBtn" onclick="installApp()">'+installBtnLabel()+'</button><button class="btn ghost" onclick="checkAppUpdate()">检查更新</button><button class="btn ghost" onclick="requestPersistStorage()">启用持久存储</button></div>'
+    +'<p style="font-size:11.5px;color:var(--ink3);margin-top:8px">'+installHintText()+'</p>'
+    +'<p style="font-size:11.5px;color:var(--ink3);margin-top:4px">持久存储：<span id="persistStatus" class="app-badge neutral">'+persistLabel(persistState)+'</span></p></div>';
+  const privacyCard='<div class="card"><h2>隐私与数据安全 <small>Data safety</small></h2><div class="app-safety-list">'
+    +safety('不收集个人身份信息','无需注册或登录；不收集姓名、手机号、邮箱、通讯录或设备标识')
+    +safety('定位权限可选','只有你点击「定位当地」才请求浏览器定位，并将坐标发送给 BigDataCloud 反地理编码服务换算为省市；本应用不保存坐标，只在本机保存省市名称，拒绝定位不影响其他功能')
+    +safety('数据只存本机','口味档案、最多 20 条测评历史、收藏与买前清单保存在当前浏览器；可在「本机档案」导出或导入 JSON 备份，清除浏览器站点数据会同时删除')
+    +safety('无广告、无追踪','不接入第三方统计、广告或社交 SDK；字体、图标、脚本随应用本地提供，外链仅在你点击后打开')
+    +safety('公开版未启用云端账号','GitHub Pages 纯静态公开版不启用账号登录与云同步；仅本机开发调试环境保留内部通道')
+    +'</div><div class="app-actions"><a class="btn ghost" href="privacy.html" target="_blank" rel="noopener">阅读完整隐私政策</a><button class="btn ghost" onclick="setView(\'account\')">管理本机数据</button></div></div>';
+  const releaseCard='<div class="card"><h2>版本更新 <small>What\'s new</small></h2><div class="app-release">'+releases+'</div></div>';
+  const supportCard='<div class="card"><h2>反馈与支持 <small>GitHub Issues</small></h2><p style="font-size:12.5px;color:var(--ink2);margin-top:8px">发现数据错误、标准更新或页面问题，可提交预填的 GitHub Issue，或复制纠错模板发给维护者；反馈时请附问题页面链接与官方原文线索，方便核对。</p>'+correctionLinksHTML(null,false)+'</div>';
+  return hero+appCard+privacyCard+releaseCard+supportCard+'<div class="quiz-nav" style="margin-top:16px"><button class="btn ghost" onclick="setView(\'home\')">回首页</button><button class="btn ghost" onclick="setView(\'sources\')">查看数据来源</button></div>';
+}
+
+const VIEWS={home:renderHome,quiz:renderQuiz,result:renderResult,brands:renderBrands,brand:renderBrandDetail,varieties:renderVarieties,procure:renderProcure,origin:renderOrigin,compare:renderCompare,culture:renderCulture,people:renderPeople,keep:renderKeep,sources:renderSources,account:renderAccount,about:renderAbout,search:renderSearch,demo:renderDemo,shelf:renderShelf,mixer:renderMixer,buylist:renderBuyList};
 function render(){
   document.body.setAttribute('data-fruit',fruit);
   document.getElementById('tabs').innerHTML=TABS.map(t=>'<a href="javascript:void(0)" class="'+(view===t.k||(view==='demo'&&t.k==='home')||(view==='shelf'&&t.k==='home')||(view==='mixer'&&t.k==='home')||(view==='buylist'&&t.k==='home')||(t.k==='brands'&&(view==='brand'||view==='varieties'||view==='procure'||view==='origin'))||(t.k==='quiz'&&view==='result')?'on':'')+'" onclick="setView(\''+t.k+'\')">'+svgIcon(t.ic)+'<span>'+t.t+'</span></a>').join('');
+  const activeTab=document.querySelector('#tabs a.on');if(activeTab)activeTab.setAttribute('aria-current','page');
   document.getElementById('app').innerHTML=VIEWS[view]();
+  if(view==='about'){try{refreshPersistState();}catch(e){}}
   Object.keys(FRUITS).forEach(function(k){
     const el=document.getElementById('fs'+k.charAt(0).toUpperCase()+k.slice(1));
     if(el&&el.classList)el.classList.toggle('on',fruit===k);
@@ -5523,7 +5636,7 @@ function runSelfCheck(){
 }
 window.runSelfCheck=runSelfCheck;
 /* ===== v3.4：PWA 更新提示（发现新版本由用户确认后刷新） ===== */
-let swWaitingWorker=null,swReloading=false,swUpdateFallback=null,swHadController=false;
+let swWaitingWorker=null,swReloading=false,swUpdateFallback=null,swHadController=false,swReg=null;
 function showSwUpdateBar(){
   if(typeof document==='undefined'||!document.body)return;
   let bar=document.getElementById('swUpdateBar');
@@ -5541,6 +5654,7 @@ function initSwUpdate(){
   if(typeof navigator==='undefined'||!navigator.serviceWorker)return;
   swHadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('sw.js').then(function(reg){
+    swReg=reg;
     if(reg.waiting&&swHadController){swWaitingWorker=reg.waiting;showSwUpdateBar();}
     reg.addEventListener('updatefound',function(){
       const nw=reg.installing;if(!nw)return;
@@ -5570,10 +5684,13 @@ function initSwUpdate(){
       }
     });
     window.addEventListener('hashchange',function(){try{applyHash();}catch(e){console.warn('[guozhi] hash',e);}});
-    window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault();}catch(err){}deferredInstallPrompt=e;try{if(view==='account')render();}catch(err){}});
-    window.addEventListener('appinstalled',function(){deferredInstallPrompt=null;toast('已安装「果知」，可从桌面或主屏幕启动');});
+    window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault();}catch(err){}deferredInstallPrompt=e;try{if(view==='account'||view==='about')render();}catch(err){}});
+    window.addEventListener('appinstalled',function(){deferredInstallPrompt=null;toast('已安装「果知」，可从桌面或主屏幕启动');try{if(view==='account'||view==='about')render();}catch(err){}});
+    window.addEventListener('offline',function(){updateNetBar();});
+    window.addEventListener('online',function(){updateNetBar();toast('网络已恢复');});
   }
   applyThemeIcon();
+  updateNetBar();
   refreshSession().then(async()=>{
     if(sessionUser){await loadCloudData();await mergeLocalProfile();}
     if(location.hash&&location.hash.length>1)applyHash();else render();
