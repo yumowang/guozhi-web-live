@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="果知 · 选果指南：懂品牌，也懂你的口味；苹果、梨、柑橘、桃、葡萄、草莓、猕猴桃、樱桃、荔枝、西瓜、芒果 11 大品类，76 个区域品牌与 145 个品种。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="果知 · 区域品牌选果指南">
-<meta name="twitter:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃/樱桃/荔枝/西瓜产区品牌；70 个区域品牌 + 123 个品种，附跨产区决策摘要与可核验来源。">
+<meta name="twitter:description" content="6 道题测出你的口味，找到最合拍的苹果/梨/柑橘/桃/葡萄/草莓/猕猴桃/樱桃/荔枝/西瓜/芒果产区品牌；76 个区域品牌 + 145 个品种，附跨产区决策摘要与可核验来源。">
 <meta name="twitter:image" content="https://yumowang.github.io/guozhi-web-live/og-image.png">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json" data-page-node-id="Q6ZTDsMVKbAVmLwN4gT6o8">
@@ -1197,7 +1197,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.25</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.26</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1257,7 +1257,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示待核，不自动写入未核实数值。 */
 const DATA_META={
-  version:'v3.25',
+  version:'v3.26',
   verifiedAt:'2026-12-29',
   cultureVerifiedAt:'2026-12-29',
   toolsVerifiedAt:'2026-12-26',
@@ -1275,6 +1275,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-29',ver:'v3.26',scope:'社交分享元数据一致性修复（twitter:description 旧计数与缺芒果）',target:'<meta name="twitter:description">；全站品牌/品种计数口径；sw缓存 guozhi-v49→v50',change:'将 twitter:description 中的旧口径“70 个区域品牌 + 123 个品种”更正为与页面一致的“76 个区域品牌 + 145 个品种”，并补回缺失的“芒果”品类名；其余 meta description、og:description、og:image:alt 复核均已是 11 品类 76 品牌 145 品种，无改动。',basis:'页面当前数据为 11 品类 / 76 品牌 / 145 品种（meta description 与 og:description 已写全 11 品类与 76/145）；本轮发布后复核静态 meta 发现 twitter:description 停留在 v3.20 西瓜扩容时口径且未列芒果，属过期元数据；检索 index.html 仅此一处旧计数；未改动任何品牌数据、来源与证据等级；sw缓存 guozhi-v49→v50。'},
   {date:'2026-12-29',ver:'v3.25',scope:'全站数值复核纠错与文案清理（52 个非 640/646 品牌审计）',target:'11个品类 / 76个品牌；修正赵县雪花梨、增城荔枝、静宁苹果 3 个品牌；清理 15 个品牌 traits 残留“核心看点”摘要；来源页新增第640/646号公告原文回核品牌列表；sw缓存 guozhi-v48→v49',change:'① 赵县雪花梨：原页把地方标准 DB13/T 2652-2018 二等品门槛写作通用门槛且硬度误写“≥7.0 kg/cm²”；按标准原文改为果实硬度 5.0–9.0 kg/cm²（各等级相同），SSC/总酸/固酸比按优等品、一等品、二等品分列（优12%/≤0.25%/≥48.0，一11.5%/≤0.28%/≥41.1，二11.0%/≤0.30%/≥36.7），补充国家公告质量特色未设硬度指标；uncertainty 同步注明分等级门槛。② 增城荔枝：DB4401/T 298-2024 与 DB4401/T 297-2024 发布/实施日期由“2024-12-02/2025-01-01”更正为“2024-12-04/2025-01-04”，并把桂味/糯米糍/水晶球/仙进奉/挂绿 SSC 与总酸原文值写入来源摘要。③ 静宁苹果：去皮硬度“≥8.0 kg/cm²”改为“8 kg/cm²（检测值，去皮硬度；非标准门槛）”，与检测报告口径一致。④ 清理增城/茂名/合江/南山/莆田荔枝、大兴/开封/昌乐/东台西瓜、百色/三亚/攀枝花/华坪/元江/覃斗芒果共15个品牌 traits 末尾残留的“核心看点”编辑式摘要；全站品牌 traits 不再含该占位。⑤ 来源页核验概况新增“国家知识产权局第 640/646 号公告原文回核 24 个品牌”折叠卡，列出回核品牌与口径；sw缓存 guozhi-v48→v49。',basis:'河北省地方标准 DB13/T 2652-2018《地理标志产品 赵县雪花梨(赵州雪花梨)》官方 PDF 表2（全国标准信息公共服务平台 dbba.sacinfo.org.cn/portal/online/59753a6e1d73847b25857249c25bfc6c；官方下载 PDF 第7页：硬度5.0–9.0 kg/cm²、SSC优≥12/一≥11.5/二≥11、总酸优≤0.25/一≤0.28/二≤0.30、固酸比优≥48.0/一≥41.1/二≥36.7）、国家质检总局2017年第98号公告质量特色（SSC≥11.0%、固酸比≥36.7:1、总酸≤0.30%，未设硬度）；广州市市场监督管理局标准页 DB4401/T 298-2024（发布2024-12-04、实施2025-01-04）与 DB4401/T 297-2024（发布2024-12-04、实施2025-01-04）及标准 PDF 表1（增城荔枝四品种、增城挂绿理化值）；静宁苹果质量特色公开页（国家果品及苗木质量监督检验测试中心（郑州）检测：去皮硬度8kg/cm²，非门槛）；本轮另对盐源苹果2010年第108号公告、莱阳梨2009年第108号公告、庆阳苹果2014年第39号公告、静宁苹果官网数据做外部检索核对，均与页面一致；sw缓存 guozhi-v48→v49。'},
   {date:'2026-12-29',ver:'v3.24',scope:'修订：来源页聚合去重口径修复（按规范化全文而非前24字）',target:'数据来源页「品牌品质数据来源」聚合卡片；结构化品牌来源与原始数据不变',change:'来源页聚合去重由「等级+文本前24字」改为「等级+去空白规范化的完整文本」，修复不同官方公告因前缀相同被误合并为一组、展开只显示第一条原文的问题；聚合来源修正为259A/78B/1C（338条）；旧口径下v3.23记录233A/78B/1C（312条）、v3.24初版因补齐公告前缀一度显示229A/78B/1C（308条），均因前缀截断误合并；结构化品牌来源仍233A/61B/0C（294条），76/76品牌至少1条A级；sw缓存 guozhi-v47→v48',basis:'聚合键由 String(text).slice(0,24) 改为 normSrc(全文)；完全相同文本（如同一公告/标准/食物成分表）仍合并并保留多品牌列表，不同公告分别展示各自原文；未改动任何品牌来源文本或证据等级。'},
   {date:'2026-12-29',ver:'v3.24',scope:'第三批官方原文核验与来源升级（国家知识产权局第640/646号公告剩余11个品牌）',target:'11个品类 / 76个品牌；完成第640/646号公告命中24个品牌中的最后11个（昭通苹果、奉化水蜜桃、肥城桃、浦江葡萄、丹东草莓、建德草莓、眉县猕猴桃、秦州大樱桃、灵山荔枝、中卫硒砂瓜、靖远旱砂西瓜）原文复核；官方来源清单 scope 补奉化水蜜桃、昭通苹果并升 1.6',change:'完成第640/646号公告命中24个品牌中的最后11个原文复核：昭通苹果（第646号第640项）补保护范围11乡镇、感官与品种，删除“公告采收8月中旬-10月中旬”误写，改为公告未列具体日期、并列2021名特优新与2022糖心研究采摘期；奉化水蜜桃（第640号第401项）补保护范围、单果重与数据年，硬度改“标准未设”，并把名特优新0.326%与公告0.268g/100mL改为“不同单位不宜直接比较”；肥城桃（第646号第327项）将4处“单果重≥250g”全部改为“一般300g以上、最大900g”，补保护范围/矿质指标/8-10月分期采收与85%-90%成熟采摘，T/SDYY 102-2022补全标准名；浦江葡萄（第640号第417项）补保护范围15乡镇；丹东草莓（第646号第124项）保护范围补振兴区（5区县34乡镇303村），“总酸≤1.0%”改为“可滴定酸＜1.0%”、固酸比标“粗算 >8.5”，补单果重/可溶性糖/着色/畸形果；建德草莓（第640号第410项）补感官与数据年；眉县猕猴桃（第646号第700项）将保护范围改为“6镇1街道73行政村”、徐香采收改9月下旬-10月中旬、补生理成熟/软熟全指标并与DB61/T 2161-2026并列；秦州大樱桃（第640号第1346项）合并重复来源、补品种/保护范围/感官与水分、明确可滴定酸以柠檬酸计；灵山荔枝（第640号第1137项）补18镇、按品种展开SSC/可食率/酸、删除“核心看点”内部摘要；中卫硒砂瓜（第640号第1406项）采收期改7月中旬-9月下旬并同步月历，补公告原文与保护范围、删除“核心看点”；靖远旱砂西瓜（第640号第1305项）删除“SSC中心”误写为可溶性固形物9.0%-9.9%、补品种与完整指标、删除“核心看点”；11品牌 verifiedAt 统一为2026-12-29；来源结构仍 A233/B61/C0（294）、聚合去重 A233/B78/C1（312）；官方来源清单 scope 补齐、版本1.5→1.6，25项巡检21 unchanged/4 manual/0 changed/0 errors；sw缓存 guozhi-v46→v47',basis:'国家知识产权局公告第640号（2025-08-13）附件第401（奉化水蜜桃）、410（建德草莓）、417（浦江葡萄）、1137（灵山荔枝）、1305（靖远旱砂西瓜）、1346（秦州大樱桃）、1406（中卫硒砂瓜）项；第646号（2025-09-23）附件第124（丹东草莓）、327（肥城桃）、640（昭通苹果）、700（眉县猕猴桃）项；以上均按官网公告附件原文核对，标准门槛与检测/研究口径分列，不互相换算；T/SDYY 102-2022、DB61/T 2161-2026仅作为并列标准依据核对名称与口径；昭通2021全国名特优新收获时间与2022糖心研究仅作说明性引用，不改公告门槛；sw缓存 guozhi-v46→v47。'},

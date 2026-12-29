@@ -19,14 +19,14 @@
       "sizes": "540x1170",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "果知首页：货架前 30 秒速查与十一大品类切换总览（v3.25）"
+      "label": "果知首页：货架前 30 秒速查与十一大品类切换总览（v3.26）"
     },
     {
       "src": "screenshot-wide-home.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "果知首页：十一大品类 76 个区域品牌与 145 个品种总览（v3.25）"
+      "label": "果知首页：十一大品类 76 个区域品牌与 145 个品种总览（v3.26）"
     }
   ],
   "shortcuts": [
