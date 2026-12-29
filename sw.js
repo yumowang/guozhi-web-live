@@ -1,4 +1,4 @@
-const CACHE = 'guozhi-v43';
+const CACHE = 'guozhi-v44';
 const ASSETS = ['./', 'index.html', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'og-image.png', 'screenshot-mobile-home.png', 'screenshot-wide-home.png'];
 self.addEventListener('install', e => {
   e.waitUntil(
