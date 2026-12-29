@@ -1,4 +1,4 @@
-const CACHE = 'guozhi-v55';
+const CACHE = 'guozhi-v56';
 const ASSETS = ['./', 'index.html', 'privacy.html', 'manifest.json', 'icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'og-image.png', 'screenshot-mobile-home.png', 'screenshot-wide-home.png'];
 
 /* v3.31：逐资源容错预缓存 —— 单个资源失败不再让整次安装失败；首次安装直接接管，旧版本等待用户点「立即更新」 */
