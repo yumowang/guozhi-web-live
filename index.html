@@ -383,6 +383,18 @@ details.probox .inner{padding:2px 16px 16px;border-top:1px dashed #e8dcc9}
 .ex-chip:hover{border-color:var(--brand)}
 .ex-chip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
 .ex-note{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.6}
+/* v3.33：结果页条件放宽面板 */
+.relax-panel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px}
+.relax-panel h3{font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:6px;margin:0}
+.relax-lead{font-size:12px;color:var(--ink3);line-height:1.65;margin:5px 0 0}
+.relax-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.relax-actions .btn{padding:8px 14px;font-size:12.5px;border-radius:999px}
+.relax-state{font-size:12px;color:var(--ink2);line-height:1.7;margin-top:10px;padding:9px 11px;border-radius:11px;background:var(--brand-soft);border:1px solid var(--line)}
+.relax-state b{color:var(--brand-deep)}
+.relax-state .relax-undo{padding:5px 11px;font-size:12px;margin-left:6px}
+.relax-empty{font-size:12px;color:var(--ink3);line-height:1.7;margin:8px 0 0}
+.relax-alt{font-size:12px;color:var(--ink3);line-height:1.7;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.relax-alt .link{color:var(--brand-deep);font-weight:600;cursor:pointer}
 .keep-item.current{background:var(--brand-soft);border-radius:14px;padding-left:12px;padding-right:12px;border-top-color:transparent}
 .keep-cur-chip{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:var(--brand-ink);background:var(--brand);border-radius:999px;padding:1px 8px;vertical-align:middle}
 .keep-tip.clickable{cursor:pointer;transition:border-color .15s}
@@ -1319,7 +1331,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </svg>
 <header class="top" data-page-node-id="Zi69IarNzJ84phLGjZPJft">
   <div class="top-inner" data-page-node-id="z330d20s5O9hL3BZwNX3NH">
-    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.32</small></div>
+    <div class="logo" data-page-node-id="thwVgfUrH6zL1eQcDnJPEl"><span class="apple" data-page-node-id="P0UwOHejhiDWIAqnDD18iZ">🍎</span>果知 · 选果指南 <small data-page-node-id="YeVEoxvd2gACm1QDM5x3wK">v3.33</small></div>
     <div class="top-right" data-page-node-id="ovMDjA5KlMj37Oj7lRRTBy">
       <button class="theme-btn" id="searchBtn" onclick="openSearch()" aria-label="跨品类全局搜索" title="跨品类全局搜索" data-page-node-id="gSearchBtn"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></button>
       <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切换深色模式" title="切换深色模式" data-page-node-id="cSwfrjYHeNKaalsCei1CfE"><svg class="ui-ico" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg></button>
@@ -1345,7 +1357,7 @@ nav.tabs a.on:hover{background:linear-gradient(135deg,var(--brand-deep) 0%,var(-
 </header>
 <div id="netBar" class="net-bar" role="status" aria-live="polite"></div>
 <main class="wrap" id="app" tabindex="-1" data-page-node-id="0j9MXvck66V7OyHvm2mEzK"></main>
-<footer class="app-foot" aria-label="应用信息"><span>果知 · 选果指南 <span>v3.32</span></span><span class="sep">·</span><a href="#/about">关于与隐私</a><a href="privacy.html" target="_blank" rel="noopener">隐私政策</a><button type="button" class="foot-link" onclick="installApp()">安装应用</button><span class="sep">·</span><span>仅本机数据 · 无广告无追踪</span></footer>
+<footer class="app-foot" aria-label="应用信息"><span>果知 · 选果指南 <span>v3.33</span></span><span class="sep">·</span><a href="#/about">关于与隐私</a><a href="privacy.html" target="_blank" rel="noopener">隐私政策</a><button type="button" class="foot-link" onclick="installApp()">安装应用</button><span class="sep">·</span><span>仅本机数据 · 无广告无追踪</span></footer>
 <script>
 /* 云 SDK 已锁定 0.1.4 稳定版（原为 @dev，2026-12-22 改）；升级前请先确认登录与云端读写回归通过 */
 /* ================= 云服务（WorkBuddy 云：账号登录 + 数据保存） ================= */
@@ -1381,7 +1393,7 @@ if(cloudEnabled){
    - 自动巡检脚本与清单在仓库 scripts/watch-official-sources.mjs、data/official-watchlist.json，
      只负责发现官方页面变更并提示复核，不自动写入未经核对的数值。 */
 const DATA_META={
-  version:'v3.32',
+  version:'v3.33',
   verifiedAt:'2026-12-29',
   cultureVerifiedAt:'2026-12-29',
   toolsVerifiedAt:'2026-12-26',
@@ -1399,6 +1411,7 @@ const DATA_META={
 };
 /* v2.9 字段级变更台账：从 v2.8 起登记；改品牌数值/文化来源必须写明改前→改后与依据，未改数据也如实登记 */
 const DATA_CHANGE_LEDGER=[
+  {date:'2026-12-31',ver:'v3.33',scope:'低匹配一键放宽条件与结果页重排',target:'renderResult/relaxPanelHTML/relaxSetBudget/relaxSetStorage/relaxClearExclude/relaxAll/relaxRestore/copyResult/resetQuizState/restoreProfile/applyHash/selectHistory；sw缓存 guozhi-v56→v57',change:'仅新增结果页条件调整功能与说明，不改任何品牌、品种、文化、价格、来源、统计口径或推荐分值：① 结果页新增「条件太严？一键放宽再看」面板，按当前答案动态提供预算升一档、存放周期缩短一档、清除排除项与一键放宽全部可调条件；每次调整仅修改本次 answers/resExclude，不改已保存档案，Top3 与匹配度即时重排；② 调整前自动记录原始条件、排除项与最高匹配度，面板显示调整前后匹配度并支持「恢复原条件」；③ 低匹配提示同步指向快捷调整面板，复制文字同步注明已调整条件；④ 结果面板提供货架 30 秒速查与选果调音台互跳入口；⑤ 切换视图、重新测、恢复档案、打开历史记录时清空临时调整状态；版本 v3.33、缓存 guozhi-v57、台账 37→38 行。数据与计数 0 改动。',basis:'仅调整本次测评答案中已有的预算/存放约束与排除项，全部沿用 QUIZ 原有选项、EXCLUDES 原有降权逻辑与 recommend() 原算法；匹配度变化由同一 maxScore 公式实时计算，不新增任何数据值、来源或功效结论；11 品类/76 品牌/145 品种/110 文化/9 预设及结构化/聚合来源统计不变；无新增顶部 tab、无后端，公开版隐私边界不变。'},
   {date:'2026-12-30',ver:'v3.32',scope:'功能逻辑修复（账号深链、备份校验、CATA 互斥、推荐口径、产地解析、数据自检）',target:'applyHash/openAuth/renderAccount/restoreProfile/openHistory/parseBackup/applyBackup/importBackupText；sanitizeProfile/sanitizeAnswers/sanitizeHistory；toggleCata/nextStep/cataClean；recommend/renderResult/renderShelf/renderMixer；originMatchRegion；#/about 自检按钮；sw缓存 guozhi-v55→v56',change:'仅修复功能逻辑与说明，不改任何品牌、品种、文化、价格、来源、统计口径或推荐分值：① 修复纯静态公开版直接打开/刷新 #/account 回首页：applyHash 仅在 cloudEnabled 且未登录时拦截，openAuth/showAuthModal 打开本机档案时写入 #/account；② 备份导入增加结构校验：按 QUIZ 标准选项重建 answers，校验 fruit、date、cata 数组与全部 6 题，top 与历史做白名单归一化；parseBackup 对 profile/history 全量校验失败即拒绝，applyBackup 校验通过后才覆盖；本地档案/历史加载与回看同样清洗，坏数据不再抛异常；③ CATA「脆硬有嚼劲」与「软面沙甜」改为互斥，cataClean 统一处理历史矛盾组合，界面加二选一说明；④ 6 道题结果页新增低匹配提示（最高匹配度 <50% 时提示无强匹配，标题改相对接近）与三套推荐口径说明（6 题/3 题速查/调音台），货架与调音台同步加口径说明，复制文字/分享卡片同步显示最高匹配度与低匹配提醒；⑤ originMatchRegion 识别省名后剥离省市前后缀继续解析城市，支持“河南省郑州市/河南 郑州”保留市级；⑥ #/about 新增“运行数据自检”按钮与结果展示，?debug=1 仍保留；版本 v3.32、缓存 guozhi-v56、台账 36→37 行。数据与计数 0 改动。',basis:'修复依据为 v3.31 只读边界审计（D:\\temp\\guozhi-test\\audit_edge.mjs、audit_cata.mjs、audit_engines.mjs、audit_origin.mjs）；所有 answers 归一化只引用 QUIZ 原有选项，不新增数据值与来源；三套推荐分值算法与品牌数据保持不变，仅补口径说明与低匹配提示；11 品类/76 品牌/145 品种/110 文化/9 预设及结构化/聚合来源统计不变；无新增顶部 tab、无后端，公开版隐私边界不变。'},
   {date:'2026-12-30',ver:'v3.31',scope:'应用商店上架标准升级（应用信息/隐私/安装更新/离线/无障碍）',target:'manifest.json 元数据与 launch_handler；#/about 应用信息与隐私页；privacy.html 独立隐私政策页；全局页脚与跳到主要内容；离线状态条与 Service Worker 回退；持久存储/检查更新入口；sw缓存 guozhi-v54→v55',change:'仅做应用上架与运行体验层升级，不改任何品牌、品种、文化、价格、来源、统计口径与推荐算法：① manifest 补 id/dir/orientation/display_override/prefer_related_applications/launch_handler，截图 label 升 v3.31；② 新增 #/about 应用信息与隐私页（版本/运行方式/离线缓存/安装按钮/检查更新/持久存储/隐私与数据安全/版本更新/反馈支持），不新增顶部 tab（保持 8 个）；③ 新增独立 privacy.html 隐私政策页，说明不收集身份信息、定位与 BigDataCloud 反地理编码、本机存储与导出删除、无广告追踪、云端未启用；④ 全站增加全局页脚（关于与隐私/隐私政策/安装应用）与跳到主要内容按钮，导航激活项补 aria-current=page；⑤ 新增离线状态条、Service Worker 单资源容错预缓存与页面导航 3.5s 超时回退/离线兜底页；⑥ 新增持久存储申请与检查更新入口；版本 v3.31、缓存 guozhi-v55、台账 35→36 行；重制 og-image 与 wide/mobile 首页截图；更新说明书、域名清单、巡检说明、应用上架说明与 Obsidian/桌面/工作台同步。',basis:'仅改展示层、manifest、Service Worker 缓存策略与隐私/应用信息文案：所有品牌/品种/文化/来源数据与 A233/B61/C0=294、聚合 A259/B78/C1=338 不变；11 品类 / 76 品牌 / 145 品种 / 110 文化 / 9 预设不变；无新增顶部 tab、无后端、无第三方统计/广告；定位仅在用户主动点击时请求。'},
   {date:'2026-12-30',ver:'v3.30',scope:'界面与响应式设计升级（桌面二级页工作台）',target:'货架速查 .shelf-stage/.shelf-opts/.shelf-result-grid；品牌卡列表 .brand-grid；品牌对比 .cmp-visual-row；60 秒演示 .demo-route-grid；数据来源 .src-list；sw缓存 guozhi-v53→v54；OG 与 wide/mobile 首页截图',change:'仅调整 >=1024px 桌面端二级页展示层与布局，不改任何品牌、品种、文化、价格、来源、统计口径、文案、功能与手机/平板布局：① 货架速查步骤 1–3 改为左 4 栏说明（吸顶）+右 8 栏答题卡，场景/口味/存放选项卡桌面 2 列（奇数末项通栏）；结果态改为左说明+右摘要+下方 3 列候选结果卡，操作按钮在卡片底部对齐；② 品牌卡页卡片包入 .brand-grid 桌面 2 列等宽，note 留在网格外，页脚「收藏/加入对比」对齐底部；③ 品牌对比选中 2–3 个品牌时雷达图与 3 张关键卡并排（左 300px 雷达+右三卡）；④ 60 秒演示的「演示路线」与「演示要点」包入 .demo-route-grid，桌面左 8 栏路线+右 4 栏要点吸顶；⑤ 数据来源页 #brandSources 与 #sourceList 的折叠条目包入 .src-list，桌面双列排布（展开详情保持列内不跨列）；版本 v3.30、缓存 guozhi-v54、台账 34→35 行；重制 og-image 与 wide/mobile 首页截图；更新说明书、域名切换清单、巡检说明、设计记录与 Obsidian/桌面/工作台同步。',basis:'仅改 CSS 媒体查询、容器包装与类名：所有 id、onclick、文案、数据字段、来源统计、11 品类 / 76 品牌 / 145 品种 / 110 条文化口径与既有台账记录不变；无新增数据、无新增顶部 tab、无后端。'},
@@ -1454,8 +1467,9 @@ const METHOD_REFS=[
    - 官方查询入口只链接公开官网，本站不抓取、不伪造实时价格/库存/批次检测；
    - 速查规则只复用既有的 bestFor / profile / freshMonths / storageMonths / cap。 */
 const FEEDBACK_REPO='yumowang/guozhi-web-live';
-const APP_CACHE='guozhi-v56';
+const APP_CACHE='guozhi-v57';
 const APP_RELEASES=[
+  {ver:'v3.33',date:'2026-12-31',title:'低匹配一键放宽与条件重排',points:['结果页新增条件放宽面板：预算升档、存放周期缩短、清除排除项、一键放宽全部','记录调整前后最高匹配度，支持一键恢复原条件，不改已保存档案','低匹配提示直接给出可操作入口，并可跳转货架速查与选果调音台']},
   {ver:'v3.32',date:'2026-12-30',title:'逻辑缺陷修复与推荐口径说明',points:['修复本机档案深链刷新丢失、备份导入缺少结构校验、损坏历史回看报错','CATA 相反口感改为互斥；结果页增加匹配度偏低提示与三套推荐口径说明','手动输入省市保留市级；应用信息页新增运行数据自检入口']},
   {ver:'v3.31',date:'2026-12-30',title:'应用信息与隐私、安装与离线体验升级',points:['新增「应用信息与隐私」页与独立隐私政策页，集中说明权限、数据保存与反馈渠道','安装、检查更新、持久存储集中到应用信息页，离线状态更清楚、离线回退更稳','新增跳到主要内容、导航当前页标记等无障碍细节']},
   {ver:'v3.30',date:'2026-12-30',title:'桌面二级页工作台',points:['桌面端货架速查、品牌卡、品牌对比、60 秒演示与数据来源改为多栏布局','来源页双列后页高降低约 42.6%，手机端布局保持']},
@@ -2862,7 +2876,7 @@ function restoreProfile(){
   if(p.fruit&&FRUITS[p.fruit]&&fruit!==p.fruit){
     fruit=p.fruit;compareSel=[];brandFilter='all';brandQuery='';activePersona=F().personas[0].id;
   }
-  answers=p.answers;cataSel=(answers.cata||[]).slice();quizStep=0;resExclude=[];view='result';setHash('#/result');render();window.scrollTo(0,0);return true;
+  answers=p.answers;cataSel=(answers.cata||[]).slice();quizStep=0;resExclude=[];relaxBackup=null;view='result';setHash('#/result');render();window.scrollTo(0,0);return true;
 }
 /* 云端账户（WorkBuddy 云服务：邮箱验证码登录，会话由 SDK 管理） */
 let sessionUser=null,cloudHistory=[];
@@ -2944,6 +2958,7 @@ function copyResult(){
   const res=recommend(answers,resExclude);
   const topMatch=(res[0]&&typeof res[0].match==='number')?res[0].match:null;
   const lines=['果知 · 我的选果结果（'+F().name+'）'];
+  if(relaxBackup&&relaxBackup.changes&&relaxBackup.changes.length)lines.push('（本次结果已调整条件：'+relaxBackup.changes.map(c=>c.text).join('；')+'）');
   if(resExclude.length)lines.push('（已排除：'+excludeNames(resExclude)+'）');
   if(topMatch!==null&&topMatch<50)lines.push('提醒：最高匹配度 '+topMatch+'%，没有强匹配；以下 Top3 只是相对接近的候选。');
   else if(topMatch!==null&&topMatch<70)lines.push('提醒：最高匹配度 '+topMatch+'%，属于中等接近。');
@@ -3484,6 +3499,8 @@ function originHomeCardHTML(){
 }
 /* ================= 应用状态与渲染 ================= */
 let view='home',month=new Date().getMonth()+1,answers={},quizStep=0,cataSel=[],brandFilter='all',brandQuery='',globalQuery='',activePersona='fitness',cultureType='all',cultureOpen='',qPro=false,compareSel=[],keepMode='official',keepScene='home',quizResumed=false,resExclude=[],srcLevel='all',deferredInstallPrompt=null,persistState='unknown',shelfStep=1,shelfAns={scene:'',taste:'',store:''},procureMonth=month,procureCat='all',procureStatus='all';
+/* v3.33：结果页临时放宽条件的原始快照（仅当前结果有效，不写入档案） */
+let relaxBackup=null;
 /* v3.15：产地特色状态（只存省市名与来源，不存坐标） */
 let originProvince='',originCity='',originSource='',originMatchNote='',originLocStatus='',originErr='',originQuery='',originReqId=0;
 (function(){try{const d=JSON.parse(localStorage.getItem(ORIGIN_STORAGE_KEY)||'null');if(d&&d.province&&ORIGIN_PROV_MAP[d.province]){originProvince=d.province;originCity=d.city||'';originSource=d.source||'saved';}}catch(e){}})();
@@ -3545,7 +3562,7 @@ function saveQuizDraft(){try{localStorage.setItem('guozhi_quiz_draft',JSON.strin
 function loadQuizDraft(){try{const d=JSON.parse(localStorage.getItem('guozhi_quiz_draft')||'null');if(d&&d.fruit===fruit&&d.answers&&(Date.now()-(d.ts||0))<7*864e5)return d;}catch(e){}return null;}
 function clearQuizDraft(){try{localStorage.removeItem('guozhi_quiz_draft')}catch(e){}}
 function restoreQuizDraft(d){answers=(d.answers&&typeof d.answers==='object'&&!Array.isArray(d.answers))?d.answers:{};quizStep=Number(d.quizStep)||0;cataSel=cataClean(d.cataSel);qPro=!!d.qPro;quizResumed=true;}
-function resetQuizState(){answers={};quizStep=0;cataSel=[];qPro=false;quizResumed=false;}
+function resetQuizState(){answers={};quizStep=0;cataSel=[];qPro=false;quizResumed=false;relaxBackup=null;}
 function restartQuiz(){clearQuizDraft();resetQuizState();resExclude=[];setView('quiz');}
 /* Hash 路由：#/brand/luochuan 等，支持刷新、后退与深链分享 */
 const HASH_VIEWS=['home','quiz','brands','varieties','procure','origin','compare','culture','people','keep','sources','account','about','search','shelf','demo','mixer','buylist'];
@@ -3558,7 +3575,7 @@ function applyHash(){
     const p=savedProfile?sanitizeProfile(savedProfile):null;
     if(p){
       if(p.fruit&&FRUITS[p.fruit]&&fruit!==p.fruit){fruit=p.fruit;compareSel=[];brandFilter='all';brandQuery='';activePersona=F().personas[0].id;}
-      answers=p.answers;cataSel=(answers.cata||[]).slice();quizStep=0;resExclude=[];view='result';render();window.scrollTo(0,0);
+      answers=p.answers;cataSel=(answers.cata||[]).slice();quizStep=0;resExclude=[];relaxBackup=null;view='result';render();window.scrollTo(0,0);
     }else{view='home';render();}
     return;
   }
@@ -4619,8 +4636,105 @@ function nextStep(){
   const q=QUIZ.questions[quizStep];
   if(q.multi){const clean=cataClean(cataSel);if(!clean.length)return;cataSel=clean;answers[q.id]=clean.slice();}
   if(!q.multi&&!answers[q.id])return;
-  if(quizStep>=QUIZ.questions.length-1){clearQuizDraft();quizResumed=false;resExclude=[];saveProfile();view='result';setHash('#/result');render();window.scrollTo(0,0);return;}
+  if(quizStep>=QUIZ.questions.length-1){clearQuizDraft();quizResumed=false;resExclude=[];relaxBackup=null;saveProfile();view='result';setHash('#/result');render();window.scrollTo(0,0);return;}
   quizStep++;qPro=false;saveQuizDraft();render();window.scrollTo(0,0);
+}
+/* ===== v3.33：结果页条件放宽（只改本次 answers / resExclude，不改已保存档案） ===== */
+function topMatchNow(){const r=recommend(answers,resExclude);return r[0]&&typeof r[0].match==='number'?r[0].match:null;}
+function snapshotRelax(){
+  if(!relaxBackup)relaxBackup={answers:JSON.parse(JSON.stringify(answers)),exclude:resExclude.slice(),beforeMatch:topMatchNow(),changes:[]};
+  return relaxBackup;
+}
+function addRelaxChange(kind,text){
+  if(!relaxBackup)return;
+  relaxBackup.changes=relaxBackup.changes.filter(function(c){return c.kind!==kind;});
+  relaxBackup.changes.push({kind:kind,text:text});
+}
+function relaxToastAfter(){
+  const after=topMatchNow();
+  const before=relaxBackup?relaxBackup.beforeMatch:null;
+  if(after===null)toast('条件已调整');
+  else if(before!==null&&after>before)toast('已放宽条件：最高匹配度 '+before+'% → '+after+'%');
+  else if(before!==null&&after===before)toast('已放宽条件；最高匹配度 '+after+'%，与调整前持平');
+  else if(before!==null)toast('已放宽条件；最高匹配度 '+after+'%，低于调整前的 '+before+'%，可换一项或恢复原条件');
+  else toast('已放宽条件；当前最高匹配度 '+after+'%');
+}
+function setBudgetKey(key){
+  const q=quizQuestion('budget'),o=q&&q.options.find(function(x){return x.key===key;});
+  if(!o||!answers.budget||answers.budget.key===key)return false;
+  snapshotRelax();
+  const prev=relaxBackup.answers.budget&&relaxBackup.answers.budget.label?relaxBackup.answers.budget.label:'原预算';
+  answers.budget=JSON.parse(JSON.stringify(o));
+  addRelaxChange('budget','预算「'+prev+'」→「'+o.label+'」');
+  return true;
+}
+function setStorageKey(key){
+  const q=quizQuestion('storage'),o=q&&q.options.find(function(x){return x.key===key;});
+  if(!o||!answers.storage||answers.storage.key===key)return false;
+  snapshotRelax();
+  const prev=relaxBackup.answers.storage&&relaxBackup.answers.storage.label?relaxBackup.answers.storage.label:'原存放周期';
+  answers.storage=JSON.parse(JSON.stringify(o));
+  addRelaxChange('storage','存放「'+prev+'」→「'+o.label+'」');
+  return true;
+}
+function relaxSetBudget(key){if(!setBudgetKey(key))return;render();relaxToastAfter();}
+function relaxSetStorage(key){if(!setStorageKey(key))return;render();relaxToastAfter();}
+function relaxClearExclude(){
+  if(!resExclude.length)return;
+  snapshotRelax();
+  addRelaxChange('exclude','清除排除项「'+excludeNames(resExclude)+'」');
+  resExclude=[];render();relaxToastAfter();
+}
+function relaxAll(){
+  const bk=answers.budget&&answers.budget.key,sk=answers.storage&&answers.storage.key;
+  const hasBudget=bk==='low'||bk==='mid',hasStorage=sk==='slow'||sk==='medium',hasEx=resExclude.length>0;
+  if(!hasBudget&&!hasStorage&&!hasEx){toast('当前条件已经是最宽松设置');return;}
+  snapshotRelax();
+  if(hasBudget)setBudgetKey('high');
+  if(hasStorage)setStorageKey('fast');
+  if(hasEx){addRelaxChange('exclude','清除排除项「'+excludeNames(resExclude)+'」');resExclude=[];}
+  render();relaxToastAfter();
+}
+function relaxRestore(){
+  if(!relaxBackup){toast('当前没有可恢复的原条件');return;}
+  const b=relaxBackup;
+  answers=JSON.parse(JSON.stringify(b.answers));resExclude=(b.exclude||[]).slice();relaxBackup=null;
+  render();toast('已恢复调整前的条件与排除项');
+}
+function relaxPanelHTML(topMatch){
+  const opts=[];
+  if(answers.budget&&answers.budget.key!=='high'){
+    const q=quizQuestion('budget'),keys=['low','mid','high'],i=keys.indexOf(answers.budget.key);
+    const next=i>=0&&i<keys.length-1?q.options.find(function(o){return o.key===keys[i+1];}):null;
+    if(next)opts.push('<button class="btn ghost" id="relaxBudgetBtn" onclick="relaxSetBudget(\''+next.key+'\')">💰 预算放宽到「'+next.label+'」</button>');
+  }
+  if(answers.storage&&answers.storage.key!=='fast'){
+    const q=quizQuestion('storage'),keys=['slow','medium','fast'],i=keys.indexOf(answers.storage.key);
+    const next=i>=0&&i<keys.length-1?q.options.find(function(o){return o.key===keys[i+1];}):null;
+    if(next)opts.push('<button class="btn ghost" id="relaxStorageBtn" onclick="relaxSetStorage(\''+next.key+'\')">⏳ 存放缩短到「'+next.label+'」</button>');
+  }
+  if(resExclude.length)opts.push('<button class="btn ghost" id="relaxExcludeBtn" onclick="relaxClearExclude()">🙅 清除排除项（'+excludeNames(resExclude)+'）</button>');
+  let actionHTML='';
+  if(opts.length){
+    actionHTML='<div class="relax-actions">'+opts.join('')+(opts.length>1?'<button class="btn primary" id="relaxAllBtn" onclick="relaxAll()">✨ 一键放宽全部可调条件</button>':'')+'</div>';
+  }else{
+    actionHTML='<p class="relax-empty">当前预算、存放周期和排除项都已是最宽松设置。如果仍没有强匹配，可以「重新测一次」改变口味或用途，或换下面的入口看看。</p>';
+  }
+  let stateHTML='';
+  if(relaxBackup&&relaxBackup.changes&&relaxBackup.changes.length){
+    const before=relaxBackup.beforeMatch,after=(typeof topMatch==='number'?topMatch:topMatchNow());
+    let delta='条件已调整';
+    if(before!==null&&typeof after==='number'){
+      delta='最高匹配度 '+before+'% → '+after+'%'+(after>before?'（+'+((after-before))+' 个百分点）':(after===before?'（持平）':'（-'+(before-after)+' 个百分点）'));
+    }
+    stateHTML='<div class="relax-state" id="relaxState"><b>已调整：</b>'+relaxBackup.changes.map(function(c){return c.text;}).join('；')+'。<br>'+delta+'。<button class="btn ghost relax-undo" id="relaxRestoreBtn" onclick="relaxRestore()">↩ 恢复原条件</button></div>';
+  }
+  const title=relaxBackup&&relaxBackup.changes&&relaxBackup.changes.length?(opts.length?'🔧 还要再调条件？':'🔧 已调整到最宽松设置'):'🔧 条件太严？一键放宽再看';
+  return '<div class="relax-panel" id="relaxPanel"><h3>'+title+'</h3>'
+    +'<p class="relax-lead">只调整本次结果的计算条件，Top3 与匹配度立即重排；不会改动你已保存的口味档案。</p>'
+    +actionHTML+stateHTML
+    +'<div class="relax-alt">想换种方式？<span class="link" role="button" tabindex="0" onclick="setView(\'shelf\')">货架 30 秒速查</span> · <span class="link" role="button" tabindex="0" onclick="setView(\'mixer\')">选果调音台</span></div>'
+    +'</div>';
 }
 function engineExplainHTML(active){
   const rows=[
@@ -4639,7 +4753,8 @@ function renderResult(){
   const hasEx=resExclude.length>0;
   const headline=lowMatch?'这 3 个是当前相对接近的候选':'这 3 个产区和你的口味最合拍';
   const lead=lowMatch?'本次最高匹配度只有 '+topMatch+'%，说明没有产区同时贴近你的全部选择；下面 Top3 只是相对排序，不代表强匹配。':'按甜酸、口感、风味与用途综合匹配'+(hasEx?'，并已按排除项重新排序':'')+'。';
-  const lowNote=lowMatch?'<div class="verify-warn" id="lowMatchNote"><b>匹配度偏低：</b>本次最高匹配度只有 '+topMatch+'%（低于 50%）。下面只是相对接近的候选，建议放宽预算或存放周期、或关掉「这些不要」里的排除项后重测。</div>':(topMatch!==null&&topMatch<70?'<div class="ref-note" id="lowMatchNote">本次最高匹配度 '+topMatch+'%，属于中等接近：Top3 是相对排序，建议结合品质卡与买前清单再比较。</div>':'');
+  const lowNote=lowMatch?'<div class="verify-warn" id="lowMatchNote"><b>匹配度偏低：</b>本次最高匹配度只有 '+topMatch+'%（低于 50%）。下面只是相对接近的候选，可直接用下方「条件太严？一键放宽再看」调整预算、存放周期或排除项，Top3 会立即重排。</div>':(topMatch!==null&&topMatch<70?'<div class="ref-note" id="lowMatchNote">本次最高匹配度 '+topMatch+'%，属于中等接近：Top3 是相对排序，可结合下方条件放宽面板、品质卡与买前清单再比较。</div>':'');
+  const relaxHTML=relaxPanelHTML(topMatch);
   const exRow='<div class="card" style="padding:14px 18px"><div class="ex-row"><span class="lbl">🙅 这些不要：</span>'+EXCLUDES.map(e=>{const on=resExclude.indexOf(e.k)>=0;return '<button class="ex-chip '+(on?'on':'')+'" aria-pressed="'+on+'" onclick="toggleExclude(\''+e.k+'\')">'+(on?'✓ ':'')+excludeLabel(e)+'</button>';}).join('')+'</div>'
     +(hasEx?'<div class="ex-note">已按排除项「<b>'+excludeNames(resExclude)+'</b>」重新排序：产区风格命中的品牌降权、不拉黑；风格为典型参考值，同品牌不同批次会有差异。</div>':'<div class="ex-note">不想吃太酸、太甜或偏'+(F().softWord||'面')+'？点一下上面的选项，Top3 会立刻重新排序。</div>')
     +'</div>';
@@ -4648,7 +4763,7 @@ function renderResult(){
   +'<div class="reasons"><b style="font-size:12px;color:var(--ink3)">为什么推荐它</b><ul>'+r.reasons.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'
   +'<details class="probox"><summary>🔬 专业对照（SSC · TA · '+(F().firmLabel==='紧实'?'紧实度':'硬度')+'）<span class="arrow">▼</span></summary><div class="inner" style="font-size:12.5px;color:var(--ink2);line-height:1.9">可溶性固形物 SSC：'+r.b.pro.ssc+'<br>可滴定酸 TA：'+r.b.pro.ta+'<br>'+(F().firmLabel==='紧实'?'果肉紧实度（参考）':'果实硬度')+'：'+r.b.pro.firmness+'<br><span style="font-size:11px;color:var(--ink3)">'+r.b.pro.sources.map(s=>lvBadge(s.level)+s.text).join('<br>')+'</span></div></details>'
   +'<div class="uncertain"><b>留意</b><br>'+r.b.uncertainty+'</div><div class="detail-actions" style="margin-top:8px"><button class="btn ghost" onclick="goDetail(\''+r.b.id+'\')">看完整品质卡 ›</button>'+buyListBtnHTML(r.b.id)+'</div></div>').join('');
-  return '<div class="hero"><div class="eyebrow">推荐结果 · 🎯</div><h1 style="font-size:22px">'+headline+'</h1><p>'+lead+'</p></div>'+lowNote+exRow+engineExplainHTML('quiz')+cards
+  return '<div class="hero"><div class="eyebrow">推荐结果 · 🎯</div><h1 style="font-size:22px">'+headline+'</h1><p>'+lead+'</p></div>'+lowNote+relaxHTML+exRow+engineExplainHTML('quiz')+cards
   +'<div class="quiz-nav" style="margin-top:18px;flex-wrap:wrap"><button class="btn primary" onclick="restartQuiz()">🔄 重新测一次</button><button class="btn ghost" onclick="compareTop3()">⚖️ 把 Top3 加入对比</button><button class="btn ghost" onclick="shareCard()">🖼️ 保存分享卡片</button><button class="btn ghost" id="copyBtn" onclick="copyResult()">📋 复制文字</button>'+(buyList.length?'<button class="btn ghost" onclick="setView(\'buylist\')">🧾 查看买前清单（'+buyList.length+'/3）</button>':'')+'</div>'
   +'<div class="footer-note">推荐基于编辑整理的风格参考值与公开数据，按透明规则排序，不是经同行评议的预测模型；不代表具体批次品质，购买前建议先小量尝试。</div>';
 }
@@ -5491,7 +5606,7 @@ function openHistory(i){
   if(!h){toast('这条记录不存在或数据不完整，无法回看');return;}
   if(!h.answers||!Object.keys(h.answers).length){toast('这条记录没有保存答题详情，无法回看');return;}
   if(h.fruit&&FRUITS[h.fruit]&&fruit!==h.fruit){fruit=h.fruit;compareSel=[];brandFilter='all';brandQuery='';activePersona=F().personas[0].id;}
-  answers=JSON.parse(JSON.stringify(h.answers));cataSel=(answers.cata||[]).slice();quizStep=0;resExclude=[];view='result';setHash('#/result');render();window.scrollTo(0,0);
+  answers=JSON.parse(JSON.stringify(h.answers));cataSel=(answers.cata||[]).slice();quizStep=0;resExclude=[];relaxBackup=null;view='result';setHash('#/result');render();window.scrollTo(0,0);
 }
 function backupPayload(){
   const hist=(localHistory&&localHistory.length?localHistory:(savedProfile?[savedProfile]:[])).slice(0,20);
